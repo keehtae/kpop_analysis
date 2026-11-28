@@ -22,12 +22,11 @@ combined output is saved in `gold.essentia_and_rankings` within the database
 and is also viewable in this repository.
 
 Silver policy lives in `pipeline/Silver/quality_rules.yml`. The `rules` section
-controls chart eligibility, including the explicit exclusion of BLACKPINK's
-"Ice Cream (with Selena Gomez)". The `recording_mappings` section connects
-12 approved songs (eight BTS songs, plus NU'EST, SEVENTEEN, TXT and I.O.I) to
-exact local audio files after eligibility filtering. It also supplies their
-verified Apple song, artist and album metadata, preserving audio features and
-the original chart identity. Source workbooks are read only.
+controls chart eligibility. The `recording_mappings` section connects
+12 approved songs to exact local audio files after eligibility filtering. 
+It also supplies their verified Apple song, artist and album metadata, 
+preserving audio features and the original chart identity. 
+Source workbooks are read only.
 
 "Butter" maps both chart album entries to one recording. The original `Butter`
 single's scores take precedence in overlapping weeks; other weeks are merged
