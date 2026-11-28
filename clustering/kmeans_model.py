@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 from scipy.stats import rankdata
+from scipy.spatial.distance import pdist, squareform
 from sklearn.cluster import KMeans
 from sklearn.metrics import davies_bouldin_score, silhouette_samples, silhouette_score
 from sklearn.preprocessing import StandardScaler
@@ -83,13 +84,16 @@ class KMeansAnalysis:
                       n_init=self.settings["n_init"], max_iter=self.settings["max_iter"],
                       tol=self.settings["tol"]).fit(values)
 
-    def evaluate_k(self, values):
+    def evaluate_k(self, values, *, baseline=True, precomputed=False):
+        """Rank candidate K values; optionally reuse distances for subset searches."""
         ks = [k for k in self.k_values if 2 <= k <= min(len(values) - 1, len(np.unique(values, axis=0)))]
         if not ks:
             raise ValueError("No valid candidate K.")
-        candidates = {k: self.fit_kmeans(values, k) for k in [1, *ks]}
+        candidates = {k: self.fit_kmeans(values, k) for k in ([1, *ks] if baseline else ks)}
+        distances = squareform(pdist(values)) if precomputed else values
         diagnostics = [dict(k=k, inertia=candidates[k].inertia_,
-                            silhouette=silhouette_score(values, candidates[k].labels_),
+                            silhouette=silhouette_score(distances, candidates[k].labels_,
+                                                        metric="precomputed" if precomputed else "euclidean"),
                             davies_bouldin=davies_bouldin_score(values, candidates[k].labels_)) for k in ks]
         ranks = rankdata([-row["silhouette"] for row in diagnostics]) + rankdata(
             [row["davies_bouldin"] for row in diagnostics])

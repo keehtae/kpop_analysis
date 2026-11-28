@@ -2,6 +2,8 @@
 The first matching condition supplies the quarantine reason.
 """
 
+from pathlib import PurePosixPath
+
 import yaml
 
 
@@ -24,6 +26,33 @@ def load_rules(path):
     if not rules:
         raise ValueError("At least one quality rule is required.")
     return rules
+
+
+def load_recording_mappings(path):
+    """Read explicit recordings separately from the SQL eligibility rules."""
+    with path.open(encoding="utf-8") as handle:
+        config = yaml.safe_load(handle)
+    mappings = config.get("recording_mappings", []) if isinstance(config, dict) else None
+    if not isinstance(mappings, list):
+        raise ValueError("recording_mappings must be a list.")
+    for mapping in mappings:
+        if not isinstance(mapping, dict) or not {"chart", "recording"}.issubset(mapping):
+            raise ValueError("Each recording mapping needs chart and recording identities.")
+        chart, recording = mapping["chart"], mapping["recording"]
+        if not isinstance(chart, dict) or not isinstance(recording, dict):
+            raise ValueError("Chart and recording identities must be mappings.")
+        fields = [chart.get("song"), chart.get("artist"),
+                  *(recording.get(key) for key in ("path", "song", "artist", "album"))]
+        albums = chart.get("albums")
+        if (not isinstance(albums, list) or not albums
+                or any(not isinstance(value, str) or not value.strip() for value in [*fields, *albums])):
+            raise ValueError("Recording mappings need nonempty identity fields and a chart albums list.")
+        relative = PurePosixPath(recording["path"])
+        if relative.is_absolute() or ".." in relative.parts or len(relative.parts) < 3:
+            raise ValueError("Recording paths must be relative artist/album/file paths.")
+        if "preferred_chart_album" in mapping and mapping["preferred_chart_album"] not in albums:
+            raise ValueError("preferred_chart_album must be one of the mapped chart albums.")
+    return mappings
 
 
 def apply_quality_rules(connection, rules):

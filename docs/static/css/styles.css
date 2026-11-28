@@ -843,11 +843,12 @@ body[data-page="music"] .hero-panel .lede {
 }
 
 .clustering-model,
-#model-comparison {
+.combination-results {
   scroll-margin-top: 120px;
 }
 
-.clustering-model + .clustering-model {
+.combination-results + .combination-results,
+.combination-results + .clustering-model {
   margin-top: 64px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
@@ -966,6 +967,27 @@ body[data-page="music"] .hero-panel .lede {
 .model-table-scroll th,
 .model-table-scroll td {
   min-width: 110px;
+}
+
+.combination-table-scroll {
+  max-height: 680px;
+}
+
+.combination-table th,
+.combination-table td {
+  min-width: 105px;
+}
+
+.combination-table th:nth-child(3),
+.combination-table td:nth-child(3) {
+  min-width: 300px;
+  max-width: 420px;
+  white-space: normal;
+}
+
+.combination-table td:last-child {
+  min-width: 220px;
+  white-space: normal;
 }
 
 .model-details {

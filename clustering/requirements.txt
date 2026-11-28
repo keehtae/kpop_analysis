@@ -3,3 +3,4 @@ polars
 scipy
 scikit-learn
 threadpoolctl
+joblib

@@ -7,12 +7,13 @@
   const diverging = [[0, "#526b80"], [0.5, "#fbf8f2"], [1, accent]];
   const labels = {danceability: "Danceability", spectral_flux_mean: "Spectral Flux", spectral_centroid_mean: "Spectral Centroid",
     loudness_ebu128_loudness_range: "Loudness Range", tempo_bpm: "Tempo", dissonance_mean: "Dissonance",
-    k: "K", within_cluster_SSE: "Within-cluster SSE", covariance_eigenvalue_ratio: "Covariance Eigenvalue Ratio",
+    spectral_rolloff_mean: "Spectral Rolloff Mean", combined_rank: "Rank", model_id: "Model ID",
+    n_songs: "Songs", counts: "Cluster Counts", next_best_ks: "Next K Choices",
+    rank_sum: "Rank Sum", silhouette_rank: "Silhouette Rank", davies_bouldin_rank: "DB Rank", k: "K", within_cluster_SSE: "Within-cluster SSE", covariance_eigenvalue_ratio: "Covariance Eigenvalue Ratio",
     p95_distance: "95th Percentile Distance", song_id: "Song ID", davies_bouldin: "Davies–Bouldin"};
   const label = (key) => labels[key] || key.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
   const number = (value) => value == null ? "—" : Number(value).toLocaleString(undefined, {maximumFractionDigits: 4});
   const config = {responsive: true, displaylogo: false, scrollZoom: false};
-  const states = new Map();
   const $ = (root, selector) => root.querySelector(selector);
   const select = (state, key) => $(state.root, `[data-control="${key}"]`);
   const run = (state) => state.report.runs[state.dataset];
@@ -60,9 +61,19 @@
       const row = document.createElement("tr");
       for (const column of columns) {
         const cell = document.createElement("td"), value = record[column];
+        if (column === "next_best_ks") {
+          const details = document.createElement("details"), summary = document.createElement("summary");
+          summary.textContent = value.map((choice) => `K=${choice.k}`).join(", "); details.append(summary);
+          for (const choice of value) {
+            const text = document.createElement("p");
+            text.textContent = `K=${choice.k} · Silhouette ${number(choice.silhouette)} · DB ${number(choice.davies_bouldin)} · Counts: ${choice.counts.join(", ")}`;
+            details.append(text);
+          }
+          cell.append(details); row.append(cell); continue;
+        }
         cell.textContent = value == null ? "—" : column === "proportion" ? `${number(value * 100)}%` :
           column === "feature" || column === "feature_1" || column === "feature_2" ? label(value) :
-          typeof value === "number" ? number(value) : Array.isArray(value) ? value.map(label).join(", ") :
+          typeof value === "number" ? number(value) : Array.isArray(value) ? value.map((item) => typeof item === "string" ? label(item) : item).join(", ") :
           typeof value === "boolean" ? (value ? "Yes" : "No") : String(value);
         row.append(cell);
       }
@@ -74,7 +85,7 @@
   function csvDownload(rows, filename) {
     if (!rows.length) return;
     const columns = Object.keys(rows[0]);
-    const quote = (value) => '"' + String(value == null ? "" : Array.isArray(value) ? value.join("; ") : value).replaceAll('"', '""') + '"';
+    const quote = (value) => '"' + String(value == null ? "" : Array.isArray(value) ? (value.some((item) => typeof item === "object") ? JSON.stringify(value) : value.join("; ")) : value).replaceAll('"', '""') + '"';
     const content = [columns.map(quote).join(","), ...rows.map((row) => columns.map((column) => quote(row[column])).join(","))].join("\r\n");
     const url = URL.createObjectURL(new Blob(["\ufeff", content], {type: "text/csv;charset=utf-8"}));
     const anchor = document.createElement("a"); anchor.href = url; anchor.download = filename; anchor.click();
@@ -111,17 +122,8 @@
     }
   }
 
-  function correlation(state) {
-    const result = run(state), features = state.report.features.map(label);
-    draw(state, "correlation", [{type: "heatmap", z: result.correlation, x: features, y: features,
-      zmin: -1, zmax: 1, zmid: 0, colorscale: diverging, texttemplate: "%{z:.2f}",
-      textfont: {size: 14}, colorbar: {title: {text: "Pearson r"}},
-      hovertemplate: "%{y}<br>%{x}<br>r = %{z:.4f}<extra></extra>"}],
-      {...layout("Correlation Matrix"), xaxis: {...axis(), tickangle: -30}, yaxis: {...axis(), autorange: "reversed"}});
-  }
-
   function distributions(state) {
-    const result = run(state), feature = select(state, "distribution-feature").value;
+    const result = run(state), feature = state.report.features[0];
     const index = state.report.features.indexOf(feature), histogram = result.distributions[feature];
     const widths = histogram.edges.slice(1).map((value, i) => value - histogram.edges[i]);
     draw(state, "histogram", [{type: "bar", x: widths.map((width, i) => histogram.edges[i] + width / 2),
@@ -134,40 +136,26 @@
       {...layout("Boxplot"), showlegend: false, xaxis: axis(label(feature)), yaxis: {...axis(), visible: false}});
   }
 
-  function scatterplots(state) {
+  function scatterplot(state) {
     const result = run(state), points = result.points, scale = select(state, "scale").value;
     const values = points[scale], colored = select(state, "color").value === "clusters";
-    const [first, second] = select(state, "pair").value.split(",").map(Number);
-    const featureLabels = state.report.features.map((feature) => label(feature) + (scale === "standardized" ? " (z-score)" : ""));
-    const traces3d = [], traces2d = [];
-    for (const cluster of colored ? result.cluster_summary.map((row) => row.cluster) : [null]) {
-      const indices = points.cluster.map((value, index) => ({value, index})).filter((item) => cluster == null || item.value === cluster).map((item) => item.index);
-      const color = cluster == null ? "#8d8377" : colors[(cluster - 1) % colors.length];
-      const name = `${cluster == null ? "Songs" : "Cluster " + cluster} (n=${indices.length})`;
-      const metadata = indices.map((index) => [points.songs[index].song, points.songs[index].artist, points.songs[index].album]);
-      const common = {mode: "markers", name, legendgroup: String(cluster), customdata: metadata};
-      traces3d.push({...common, type: "scatter3d", x: indices.map((i) => values[i][0]), y: indices.map((i) => values[i][1]), z: indices.map((i) => values[i][2]),
-        marker: {size: 4, opacity: .7, color},
-        hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>%{customdata[2]}<br>${featureLabels[0]}: %{x:.5g}<br>${featureLabels[1]}: %{y:.5g}<br>${featureLabels[2]}: %{z:.5g}<extra>%{fullData.name}</extra>`});
-      traces2d.push({...common, type: "scatter", x: indices.map((i) => values[i][first]), y: indices.map((i) => values[i][second]),
-        marker: {size: 6, opacity: .6, color},
-        hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${featureLabels[first]}: %{x:.5g}<br>${featureLabels[second]}: %{y:.5g}<extra>%{fullData.name}</extra>`});
-      if (colored) {
-        const center = result[`centroids_${scale}`].find((row) => row.cluster === cluster);
-        const coordinates = state.report.features.map((feature) => center[feature]);
-        traces3d.push({type: "scatter3d", mode: "markers", name: `Centroid ${cluster}`, legendgroup: String(cluster), showlegend: false,
-          x: [coordinates[0]], y: [coordinates[1]], z: [coordinates[2]], marker: {size: 9, symbol: "diamond", color, line: {color: ink, width: 2}},
-          hovertemplate: `Centroid ${cluster}<br>${featureLabels[0]}: %{x:.5g}<br>${featureLabels[1]}: %{y:.5g}<br>${featureLabels[2]}: %{z:.5g}<extra></extra>`});
-      }
+    const feature = state.report.features[0], title = label(feature) + (scale === "standardized" ? " (z-score)" : "");
+    const traces = [];
+    for (const cluster of result.cluster_summary.map((row) => row.cluster)) {
+      const indices = points.cluster.flatMap((value, index) => value === cluster ? [index] : []);
+      const color = colored ? colors[(cluster - 1) % colors.length] : muted;
+      traces.push({type: "scatter", mode: "markers", name: `Cluster ${cluster} (n=${indices.length})`,
+        x: indices.map((i) => values[i][0]), y: indices.map(() => cluster),
+        customdata: indices.map((i) => [points.songs[i].song, points.songs[i].artist]),
+        marker: {size: 6, opacity: .55, color}, showlegend: false,
+        hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${title}: %{x:.5g}<br>Cluster %{y}<extra></extra>`});
+      if (colored) traces.push({type: "scatter", mode: "markers", showlegend: false,
+        x: [result[`centroids_${scale}`].find((row) => row.cluster === cluster)[feature]], y: [cluster],
+        marker: {size: 13, symbol: "diamond", color, line: {color: ink, width: 2}},
+        hovertemplate: `Centroid ${cluster}<br>${title}: %{x:.5g}<extra></extra>`});
     }
-    const sceneAxis = (name) => ({...axis(name), backgroundcolor: "rgba(0,0,0,0)", showbackground: false});
-    draw(state, "scatter3d", traces3d, {...layout("3D Clusters"), margin: {l: 0, r: 0, t: 45, b: 100},
-      scene: {xaxis: sceneAxis(featureLabels[0]), yaxis: sceneAxis(featureLabels[1]), zaxis: sceneAxis(featureLabels[2]),
-        aspectmode: scale === "standardized" ? "data" : "cube", uirevision: state.entry.name},
-      uirevision: `${state.dataset}-${scale}`, legend: {...layout("").legend, y: -.05}});
-    draw(state, "scatter2d", traces2d, {...layout("Pairwise Scatterplot"),
-      xaxis: axis(featureLabels[first]), yaxis: axis(featureLabels[second]),
-      uirevision: `${state.dataset}-${scale}-${first}-${second}`});
+    draw(state, "scatter", traces, {...layout("Spectral Rolloff by Cluster"),
+      xaxis: axis(title), yaxis: {...axis("Cluster"), dtick: 1}, uirevision: `${state.dataset}-${scale}`});
   }
 
   function diagnostics(state) {
@@ -208,7 +196,7 @@
   }
 
   function profiles(state) {
-    const result = run(state), feature = select(state, "profile-feature").value;
+    const result = run(state), feature = state.report.features[0];
     const index = state.report.features.indexOf(feature), distribution = result.distributions[feature];
     const edges = distribution.profile_edges, widths = edges.slice(1).map((value, i) => value - edges[i]);
     const density = [], boxes = [];
@@ -233,66 +221,59 @@
     state.root.querySelectorAll("[data-model-table]").forEach((host) => {
       if (host.dataset.modelTable !== "assignments") renderTable(host, state.tables[host.dataset.modelTable]);
     });
-    assignmentsTable(state); correlation(state); distributions(state); scatterplots(state);
+    assignmentsTable(state); distributions(state); scatterplot(state);
     diagnostics(state); clusterCharts(state); profiles(state);
     const p = state.report.preprocessing;
     $(state.root, "[data-preprocessing]").textContent = `Input: ${number(p.input_songs)} · Invalid feature rows: ${number(p.invalid_rows)} · Repeated feature rows: ${number(p.duplicate_feature_rows)} · IQR outliers: ${number(state.report.removed_songs.length)}`;
     await Promise.all(state.pending);
   }
 
-  function options(host, items) {
-    host.replaceChildren();
-    for (const [value, text] of items) { const option = document.createElement("option"); option.value = value; option.textContent = text; host.append(option); }
+  async function loadModel(root, entry) {
+    const state = {root, entry, dataset: "all", page: 0, pending: []};
+    try {
+      state.report = await fetchJson(`data/clustering/${entry.file}`);
+      $(root, "[data-model-features]").textContent = state.report.features.map(label).join(" · ");
+      $(root, ".model-results").hidden = false;
+      await render(state); $(root, "[data-model-status]").hidden = true;
+      select(state, "dataset").addEventListener("change", async () => {
+        state.dataset = select(state, "dataset").value; state.page = 0;
+        const controls = [...root.querySelectorAll("select")]; controls.forEach((control) => {control.disabled = true;});
+        try { await render(state); } finally { controls.forEach((control) => {control.disabled = false;}); }
+      });
+      for (const key of ["scale", "color"]) select(state, key).addEventListener("change", () => {state.pending = []; scatterplot(state);});
+      select(state, "centroid-scale").addEventListener("change", () => {state.tables = tableData(state); renderTable($(root, '[data-model-table="centroids"]'), state.tables.centroids);});
+      select(state, "search").addEventListener("input", () => {state.page = 0; assignmentsTable(state);});
+      $(root, '[data-page="previous"]').addEventListener("click", () => {state.page--; assignmentsTable(state);});
+      $(root, '[data-page="next"]').addEventListener("click", () => {state.page++; assignmentsTable(state);});
+      root.querySelectorAll("[data-download]").forEach((button) => button.addEventListener("click", () => csvDownload(state.tables[button.dataset.download], `${entry.file.replace('.json', '')}-${state.dataset}-${button.dataset.download}.csv`)));
+      root.querySelectorAll("details").forEach((detail) => detail.addEventListener("toggle", () => {if (detail.open) root.querySelectorAll(".model-chart").forEach((host) => {if (host.data) Plotly.Plots.resize(host);});}));
+    } catch (error) {
+      $(root, "[data-model-status]").textContent = error.message;
+      $(root, "[data-model-status]").hidden = false;
+      throw error;
+    }
   }
 
-  async function loadModel(root, entry) {
-    if (states.has(root)) return states.get(root).loading;
-    const state = {root, entry, dataset: "all", page: 0, pending: []}; states.set(root, state);
-    state.loading = (async () => {
-      try {
-        state.report = await fetchJson(`data/clustering/${entry.file}`);
-        $(root, "[data-model-features]").textContent = state.report.features.map(label).join(" · ");
-        for (const key of ["distribution-feature", "profile-feature"]) options(select(state, key), state.report.features.map((feature) => [feature, label(feature)]));
-        const pairs = []; state.report.features.forEach((feature, i) => state.report.features.forEach((other, j) => { if (j > i) pairs.push([`${i},${j}`, `${label(feature)} / ${label(other)}`]); }));
-        options(select(state, "pair"), pairs);
-        $(root, ".model-results").hidden = false;
-        await render(state); $(root, "[data-model-status]").hidden = true;
-        select(state, "dataset").addEventListener("change", async () => {
-          state.dataset = select(state, "dataset").value; state.page = 0;
-          const controls = [...root.querySelectorAll("select")]; controls.forEach((control) => {control.disabled = true;});
-          try { await render(state); } finally { controls.forEach((control) => {control.disabled = false;}); }
-        });
-        for (const key of ["scale", "color", "pair"]) select(state, key).addEventListener("change", () => {state.pending = []; scatterplots(state);});
-        select(state, "distribution-feature").addEventListener("change", () => {state.pending = []; distributions(state);});
-        select(state, "profile-feature").addEventListener("change", () => {state.pending = []; profiles(state);});
-        select(state, "centroid-scale").addEventListener("change", () => {state.tables = tableData(state); renderTable($(root, '[data-model-table="centroids"]'), state.tables.centroids);});
-        select(state, "search").addEventListener("input", () => {state.page = 0; assignmentsTable(state);});
-        $(root, '[data-page="previous"]').addEventListener("click", () => {state.page--; assignmentsTable(state);});
-        $(root, '[data-page="next"]').addEventListener("click", () => {state.page++; assignmentsTable(state);});
-        root.querySelectorAll("[data-download]").forEach((button) => button.addEventListener("click", () => csvDownload(state.tables[button.dataset.download], `${entry.file.replace('.json', '')}-${state.dataset}-${button.dataset.download}.csv`)));
-        root.querySelectorAll("details").forEach((detail) => detail.addEventListener("toggle", () => {if (detail.open) root.querySelectorAll(".model-chart").forEach((host) => {if (host.data) Plotly.Plots.resize(host);});}));
-      } catch (error) {
-        $(root, "[data-model-status]").textContent = error.message;
-        $(root, "[data-model-status]").hidden = false;
-        throw error;
-      }
-    })();
-    return state.loading;
+
+  async function loadRanking(root) {
+    const status = $(root, "[data-ranking-status]");
+    try {
+      const saved = await fetchJson(`data/clustering/combinations_${root.dataset.ranking}.json`);
+      renderTable($(root, "[data-ranking-table]"), saved.rows);
+      status.textContent = `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · ${number(saved.rows[0].n_songs)} songs · Rank 1 is best`;
+      const button = $(root, "[data-ranking-download]"); button.disabled = false;
+      button.addEventListener("click", () => csvDownload(saved.rows, `combinations-${root.dataset.ranking}.csv`));
+    } catch (error) { status.textContent = "Saved rankings could not be loaded."; }
   }
 
   window.initClusteringPage = async () => {
-    const manifest = await fetchJson("data/clustering/manifest.json");
-    renderTable(document.querySelector("#model-comparison-table"), manifest.comparison);
-    document.querySelector("#download-comparison").addEventListener("click", () => csvDownload(manifest.comparison, "model-comparison.csv"));
-    const roots = [...document.querySelectorAll("[data-model]")];
-    await loadModel(roots[0], manifest.models[0]);
-    if (typeof IntersectionObserver !== "undefined") {
-      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) {observer.unobserve(entry.target); const index = roots.indexOf(entry.target); loadModel(entry.target, manifest.models[index]).catch(console.error);}
-      }), {rootMargin: "300px"});
-      roots.slice(1).forEach((root) => observer.observe(root));
-    } else {
-      for (let i = 1; i < roots.length; i++) await loadModel(roots[i], manifest.models[i]);
-    }
+    const model = (async () => {
+      const root = document.querySelector("[data-model]");
+      try {
+        const manifest = await fetchJson("data/clustering/manifest.json");
+        await loadModel(root, manifest.models[0]);
+      } catch (error) { $(root, "[data-model-status]").textContent = error.message; }
+    })();
+    await Promise.all([model, ...[...document.querySelectorAll("[data-ranking]")].map(loadRanking)]);
   };
 })();

@@ -126,7 +126,7 @@ def run_silver(connection, artists_path, rules_path, approve=None, artist=None, 
         if revoke:
             review_row(connection, "revoke", revoke)
         counts = {table: build_table(connection, table, rules) for table in TABLES}
-        joined_counts = run_joined(connection, **joined_options)
+        joined_counts = run_joined(connection, recording_rules_path=rules_path, **joined_options)
         connection.execute("COMMIT")
     except Exception:
         connection.execute("ROLLBACK")

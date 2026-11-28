@@ -1,6 +1,8 @@
 rules:
   - label: missing_artist
     condition: artist IS NULL OR trim(artist) = ''
+  - label: excluded_song
+    condition: artist = 'BLACKPINK' AND _title = 'Ice Cream (with Selena Gomez)'
   - label: featuring_artist
     condition: >-
       regexp_matches(coalesce(artist, '') || ' ' || _title,
@@ -13,3 +15,118 @@ rules:
       AND regexp_matches(artist, '(?i)([,;&/+×]|\s+(x|and|with)\s+)')
   - label: artist_not_listed
     condition: artist NOT IN (SELECT artist FROM artist_list)
+
+# Explicit chart-to-recording connections, applied only after Silver eligibility.
+# Recording metadata comes from the verified Apple file tags, not folder names.
+# Paths are relative to the music library; audio features are kept unchanged.
+recording_mappings:
+  - chart:
+      song: 봄날
+      artist: 방탄소년단
+      albums: [YOU NEVER WALK ALONE]
+    recording:
+      path: Compilations/Proof/1-10 Spring Day.m4a
+      song: Spring Day
+      artist: BTS
+      album: Proof
+  - chart:
+      song: IDOL
+      artist: 방탄소년단
+      albums: ['LOVE YOURSELF 結 `Answer`']
+    recording:
+      path: Compilations/Proof/1-13 IDOL.m4a
+      song: IDOL
+      artist: BTS
+      album: Proof
+  - chart:
+      song: 친구
+      artist: 방탄소년단
+      albums: ['MAP OF THE SOUL : 7']
+    recording:
+      path: BTS/MAP OF THE SOUL _ 7/15 Friends.m4a
+      song: Friends
+      artist: BTS
+      album: 'MAP OF THE SOUL : 7'
+  - chart:
+      song: DNA
+      artist: 방탄소년단
+      albums: ['LOVE YOURSELF 承 `Her`']
+    recording:
+      path: Compilations/Proof/1-11 DNA.m4a
+      song: DNA
+      artist: BTS
+      album: Proof
+  - chart:
+      song: Butter
+      artist: 방탄소년단
+      albums: [Butter, Butter / Permission to Dance]
+    # Prefer the original single's chart scores when both albums chart in a week.
+    preferred_chart_album: Butter
+    recording:
+      path: Compilations/Proof/1-18 Butter.m4a
+      song: Butter
+      artist: BTS
+      album: Proof
+  - chart:
+      song: FAKE LOVE
+      artist: 방탄소년단
+      albums: ['LOVE YOURSELF 轉 `Tear`']
+    recording:
+      path: Compilations/Proof/1-12 FAKE LOVE.m4a
+      song: FAKE LOVE
+      artist: BTS
+      album: Proof
+  - chart:
+      song: 불타오르네 (FIRE)
+      artist: 방탄소년단
+      albums: [화양연화 Young Forever]
+    recording:
+      path: Compilations/Proof/1-08 Burning Up (FIRE).m4a
+      song: Burning Up (FIRE)
+      artist: BTS
+      album: Proof
+  - chart:
+      song: 달려라 방탄
+      artist: 방탄소년단
+      albums: [Proof]
+    recording:
+      path: Compilations/Proof/2-01 Run BTS.m4a
+      song: Run BTS
+      artist: BTS
+      album: Proof
+  - chart:
+      song: 다시, 봄
+      artist: 뉴이스트 (NU`EST)
+      albums: ['The Best Album `Needle & Bubble`']
+    recording:
+      path: Compilations/The Best Album _Needle & Bubble_/10 Again.m4a
+      song: Again
+      artist: NU'EST
+      album: The Best Album ‘Needle & Bubble’
+  - chart:
+      song: 여전히 아름다운지
+      artist: 세븐틴
+      albums: [슬기로운 의사생활 시즌2 OST Part 8]
+    recording:
+      path: Compilations/HOSPITAL PLAYLIST Season2 (Original Television Soundtrack)/1-08 Is It Still Beautiful.m4a
+      song: Is It Still Beautiful
+      artist: SEVENTEEN
+      album: HOSPITAL PLAYLIST Season2 (Original Television Soundtrack)
+  - chart:
+      song: 그날이 오면
+      artist: 투모로우바이투게더
+      albums: [언젠가는 슬기로울 전공의생활 OST Part 9]
+    recording:
+      path: Compilations/Resident Playbook (Original Soundtrack)/1-09 When the Day Comes.m4a
+      song: When the Day Comes
+      artist: TOMORROW X TOGETHER
+      album: Resident Playbook (Original Soundtrack)
+  - chart:
+      song: 갑자기
+      artist: 아이오아이 (I.O.I)
+      albums: ['3rd MINI ALBUM [I.O.I : LOOP]']
+    recording:
+      path: I.O.I/I.O.I 3rd MINI ALBUM (I.O.I _ LOOP) - EP/02 Suddenly.m4a
+      song: Suddenly
+      artist: I.O.I
+      album: 'I.O.I 3rd MINI ALBUM (I.O.I : LOOP) - EP'

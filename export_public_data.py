@@ -106,6 +106,8 @@ def export_public_data(connection, output_dir=None, config_path=None):
         (output_dir / "clustering").mkdir(exist_ok=True)
         for path in (staging / "clustering").iterdir():
             path.replace(output_dir / "clustering" / path.name)
+        for filename in ("model_2.json", "model_3.json"):
+            (output_dir / "clustering" / filename).unlink(missing_ok=True)
         (staging / "manifest.json").replace(output_dir / "manifest.json")
     for item in manifest["tables"]:
         print(f"Public {item['table']}: {item['row_count']:,} rows, {item['column_count']} columns")

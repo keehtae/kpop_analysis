@@ -22,6 +22,8 @@ from pathlib import Path
 import duckdb
 from openpyxl import load_workbook
 
+from pipeline.Silver.quality import load_recording_mappings
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ESSENTIA_ROOT = Path.home() / "Capstone test"
@@ -728,6 +730,59 @@ def apply_approvals(chart, summary, accepted, review, unavailable, decisions):
     return len(targets), stale
 
 
+def apply_recording_mappings(chart, summary, accepted, review, unavailable, rules_path):
+    """Apply Silver's exact recordings without admitting excluded chart songs.
+
+    Bind by the complete chart identity and relative audio path. Correct only
+    the selected recording's display metadata; preserve its extracted features.
+    """
+    charts = {chart_key(row): c for c, row in enumerate(chart)}
+    decisions, metadata, seen = [], {}, set()
+    for mapping in load_recording_mappings(rules_path):
+        source, recording = mapping["chart"], mapping["recording"]
+        targets = []
+        for album in source["albums"]:
+            key = chart_key(dict(source, album=album))
+            if key in seen:
+                raise ValueError(f"Duplicate Silver recording mapping for {source['song']!r}, {album!r}")
+            seen.add(key)
+            if key in charts:
+                targets.append((charts[key], album))
+        if not targets:
+            continue  # Eligibility rules remain authoritative.
+        suffix = "/" + recording["path"]
+        candidates = [s for s, row in enumerate(summary)
+                      if Path(row["file_path"]).as_posix().endswith(suffix)
+                      and str(row.get("status", "success")).casefold() == "success"]
+        if len(candidates) != 1:
+            raise ValueError(f"Silver mapping for {source['song']!r} needs exactly one successful "
+                             f"recording at {recording['path']!r}; found {len(candidates)}")
+        s = candidates[0]
+        if any(normalize(summary[s][field]) != normalize(recording[field]) for field in ("song", "album")):
+            raise ValueError(f"Recording title/album changed for Silver mapping {source['song']!r}")
+        if s in metadata and any(metadata[s][field] != recording[field] for field in FIELDS):
+            raise ValueError("Silver mappings disagree on a recording's metadata.")
+        metadata[s] = recording
+        for c, album in targets:
+            if chart[c]["conflicts"]:
+                raise ValueError(f"Conflicting weekly scores for Silver mapping {source['song']!r}")
+            decisions.append({**{"chart_" + field: chart[c][field] for field in FIELDS},
+                              **{field: summary[s][field] for field in FIELDS},
+                              "file_path": summary[s]["file_path"],
+                              "preferred_chart_identity": album == mapping.get("preferred_chart_album")})
+    validate_shared_recordings(decisions)
+    applied, stale = apply_approvals(chart, summary, accepted, review, unavailable, decisions)
+    if stale:
+        raise ValueError("Could not apply Silver recording mappings: " + ", ".join(stale))
+    for record in decisions:
+        c = charts[chart_key(record, "chart_")]
+        s, _ = accepted[c]
+        accepted[c] = (s, "Explicit Silver recording mapping")
+    for s, recording in metadata.items():
+        summary[s].update({field: recording[field] for field in FIELDS})
+    return applied, decisions
+
+
 def quote_identifier(name):
     return '"' + name.replace('"', '""') + '"'
 
@@ -788,7 +843,7 @@ def resolve_inputs(essentia_root=None, summary_path=None, itunes_paths=None, app
 
 
 def run_joined(connection, *, essentia_root=None, summary_path=None, itunes_paths=None,
-               approvals_file=None, chart_path=None):
+               approvals_file=None, chart_path=None, recording_rules_path=None):
     """Rebuild the four join tables inside the caller's transaction."""
     summary_path, itunes_paths, approvals_file = resolve_inputs(
         essentia_root, summary_path, itunes_paths, approvals_file,
@@ -815,13 +870,18 @@ def run_joined(connection, *, essentia_root=None, summary_path=None, itunes_path
     accepted, review, unavailable = find_matches(chart, summary, mappings)
     decisions = load_approvals(approvals_file)
     applied, stale = apply_approvals(chart, summary, accepted, review, unavailable, decisions)
+    mapped, recording_decisions = apply_recording_mappings(
+        chart, summary, accepted, review, unavailable,
+        Path(recording_rules_path) if recording_rules_path else ROOT / "pipeline/Silver/quality_rules.yml",
+    )
     assert len(accepted) + len(review) + len(unavailable) == len(chart)
     uses = defaultdict(set)
     for c, (s, _) in accepted.items():
         uses[s].add(chart_key(chart[c])[:2])
     assert all(len(groups) == 1 for groups in uses.values())
     tables = build_tables(chart, periods, headers, summary, accepted, review, unavailable)
-    preferred = {chart_key(row, "chart_") for row in decisions if row.get("preferred_chart_identity")}
+    preferred = {chart_key(row, "chart_") for row in [*decisions, *recording_decisions]
+                 if row.get("preferred_chart_identity")}
     tables, removed_duplicates = deduplicate_joined(tables, preferred)
     assert len(tables[0][2]) + removed_duplicates == len(accepted)
     tables = build_removed_tab(tables)
@@ -848,6 +908,7 @@ def run_joined(connection, *, essentia_root=None, summary_path=None, itunes_path
     print(f"Join source: {chart_path or 'silver.rankings'}; {chart_rows:,} weekly rows; {len(periods)} weeks")
     print(f"Saved join approvals applied: {applied}; stale/out-of-scope approvals: {len(stale)}; "
           f"identical chart scores collapsed: {duplicates}")
+    print(f"Explicit Silver recording mappings applied: {mapped} chart identities")
     return counts
 
 

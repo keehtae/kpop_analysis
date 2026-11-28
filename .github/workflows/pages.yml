@@ -38,8 +38,8 @@ jobs:
           test -f docs/data/essentia_exploratory.json
           test -f docs/data/clustering/manifest.json
           test -f docs/data/clustering/model_1.json
-          test -f docs/data/clustering/model_2.json
-          test -f docs/data/clustering/model_3.json
+          test -f docs/data/clustering/combinations_100k.json
+          test -f docs/data/clustering/combinations_spectral.json
           test -f docs/exploratory.html
           test -f docs/models.html
           test -f docs/music.html
