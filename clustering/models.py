@@ -10,7 +10,7 @@ from clustering.kmeans_model import KMeansAnalysis
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FEATURE = "spectral_rolloff_mean"
+FEATURE = "spectral_centroid_stdev"
 SETTINGS = dict(k_values=range(2, 11), seed=42, n_init=25, max_iter=300, tol=1e-8)
 
 
