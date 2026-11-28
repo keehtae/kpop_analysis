@@ -4,7 +4,7 @@ Test all 63 spectral subsets and 100,000 broad subsets: 80,000 balanced across
 subset sizes, then 20,000 guided. Guided search toggles one/two features
 (add/remove/swap) in the top 1,000 retained balanced subsets, then samples
 20,000 untested neighbors with at least three features (seed=43).
-Standardize once; test K=3–8.
+Standardize once; test K=2–10 for spectral subsets and K=3–8 for broad subsets.
 Choose K by silhouette/DB rank sum, retain the broad search's upper silhouette
 half, then rank subsets the same way. Rank 1 is best; ties share a rank.
 Checkpoints resume locally; --save writes the two website ranking snapshots.
@@ -39,6 +39,7 @@ FEATURES = (
 )
 SPECTRAL = tuple(feature for feature in FEATURES if feature.startswith("spectral_"))
 SEARCH_SETTINGS = {**SETTINGS, "k_values": list(range(3, 9))}
+SPECTRAL_SETTINGS = {**SETTINGS, "k_values": list(SETTINGS["k_values"])}
 SEED_MASKS = (328, 800, 2180, 2184, 2192, 2240, 2432, 3200, 4168, 4356,
               4416, 4480, 5376, 6272, 6400, 6528, 8576, 8960, 10368, 12416)
 
@@ -64,11 +65,11 @@ def load_data(input_path, database=None):
     return data
 
 
-def prepare_data(data, features):
+def prepare_data(data, features, settings):
     values = data[:, [FEATURES.index(feature) for feature in features]]
     keep = np.isfinite(values).all(axis=1)
-    if keep.sum() <= max(SEARCH_SETTINGS["k_values"]) or np.any(values[keep].std(axis=0) == 0):
-        raise ValueError("Need more than eight complete songs and nonconstant features.")
+    if keep.sum() <= max(settings["k_values"]) or np.any(values[keep].std(axis=0) == 0):
+        raise ValueError(f"Need more than {max(settings['k_values'])} complete songs and nonconstant features.")
     print(f"{len(features)} features: {keep.sum():,} songs used; {(~keep).sum()} incomplete rows excluded.",
           file=sys.stderr, flush=True)
     return StandardScaler().fit_transform(values[keep])
@@ -78,9 +79,9 @@ def feature_indexes(mask, size):
     return tuple(index for index in range(size) if mask & (1 << index))
 
 
-def evaluate_subset(mask, features, scaled):
+def evaluate_subset(mask, features, scaled, settings):
     indexes = feature_indexes(mask, len(features))
-    analysis = KMeansAnalysis([features[index] for index in indexes], **SEARCH_SETTINGS)
+    analysis = KMeansAnalysis([features[index] for index in indexes], **settings)
     models, scores, _ = analysis.evaluate_k(
         np.ascontiguousarray(scaled[:, indexes]), baseline=False, precomputed=True)
     scores.sort(key=lambda row: (row["rank_sum"], row["k"]))
@@ -156,8 +157,9 @@ def save_checkpoint(frame, path):
 def run_search(data, features, cache_dir, jobs, broad=False, *, balanced_count=80_000,
                guided_count=20_000, seed_masks=SEED_MASKS):
     """Resume exact-data checkpoints; keep scores to avoid notebook recovery fits."""
-    scaled = prepare_data(data, features)
-    settings = dict(features=features, model=SEARCH_SETTINGS, broad=broad,
+    model_settings = SEARCH_SETTINGS if broad else SPECTRAL_SETTINGS
+    scaled = prepare_data(data, features, model_settings)
+    settings = dict(features=features, model=model_settings, broad=broad,
                     balanced_count=balanced_count, guided_count=guided_count, seeds=seed_masks,
                     versions={name: version(name) for name in ("numpy", "scipy", "scikit-learn")},
                     search_version=1)
@@ -189,7 +191,7 @@ def run_search(data, features, cache_dir, jobs, broad=False, *, balanced_count=8
                 plan.extend(guided_plan(plan, records, guided_count))
                 save_checkpoint(pl.DataFrame({"model_id": plan}), plan_path)
                 continue
-            fresh = pl.DataFrame(pool(delayed(evaluate_subset)(mask, features, scaled) for mask in pending))
+            fresh = pl.DataFrame(pool(delayed(evaluate_subset)(mask, features, scaled, model_settings) for mask in pending))
             records = pl.concat([records, fresh]) if records is not None else fresh
             save_checkpoint(records, checkpoint)
             done.update(pending)
@@ -232,7 +234,7 @@ def main(argv=None):
                         source_sha256=source_sha256,
                         data_sha256=hashlib.sha256(data.tobytes()).hexdigest(),
                         search=name, evaluated=100_000 if broad else 63,
-                        settings=SEARCH_SETTINGS, rows=table.to_dicts()),
+                        settings=SEARCH_SETTINGS if broad else SPECTRAL_SETTINGS, rows=table.to_dicts()),
                         ROOT / f"docs/data/clustering/combinations_{name}.json")
                 print_table("Spectral only" if not broad else "100,000 combinations", table)
     except (ValueError, OSError) as exc:

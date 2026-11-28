@@ -16,6 +16,7 @@ python3 -m clustering.combinations --save
 The 100K search runs once and resumes from local checkpoints if interrupted.
 Website visits read the saved rankings; normal model/data builds leave them unchanged.
 Use `--search spectral --save` to refresh just the faster spectral search.
+The spectral search tests K=2–10, matching the standalone model; the 100K search tests K=3–8.
 Rank 1 is best. Both tables include silhouette/DB ranks, their sum and alternate K choices.
 Add commentary in the empty `.note-text` paragraphs in `docs/models.html`.
 

@@ -260,7 +260,8 @@
     try {
       const saved = await fetchJson(`data/clustering/combinations_${root.dataset.ranking}.json`);
       renderTable($(root, "[data-ranking-table]"), saved.rows);
-      status.textContent = `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · ${number(saved.rows[0].n_songs)} songs · Rank 1 is best`;
+      const ks = saved.settings.k_values;
+      status.textContent = `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · ${number(saved.rows[0].n_songs)} songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
       const button = $(root, "[data-ranking-download]"); button.disabled = false;
       button.addEventListener("click", () => csvDownload(saved.rows, `combinations-${root.dataset.ranking}.csv`));
     } catch (error) { status.textContent = "Saved rankings could not be loaded."; }
