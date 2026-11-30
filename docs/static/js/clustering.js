@@ -46,7 +46,7 @@
     state.pending.push(Promise.resolve(promise));
   }
 
-  function renderTable(host, rows) {
+  function renderTable(host, rows, {sortableColumns = [], sort, onSort} = {}) {
     host.replaceChildren();
     if (!rows.length) {
       const row = document.createElement("tr"), cell = document.createElement("td");
@@ -54,7 +54,21 @@
     }
     const columns = Object.keys(rows[0]);
     const head = document.createElement("thead"), header = document.createElement("tr");
-    for (const column of columns) { const cell = document.createElement("th"); cell.scope = "col"; cell.textContent = label(column); header.append(cell); }
+    for (const column of columns) {
+      const cell = document.createElement("th"); cell.scope = "col";
+      if (sortableColumns.includes(column)) {
+        const direction = sort.column === column ? sort.direction : "none";
+        const nextDirection = direction === "ascending" ? "descending" : "ascending";
+        cell.setAttribute("aria-sort", direction);
+        const button = document.createElement("button");
+        button.type = "button"; button.className = "model-column-sort"; button.dataset.sortColumn = column;
+        button.textContent = `${label(column)} ${direction === "ascending" ? "↑" : direction === "descending" ? "↓" : "↕"}`;
+        button.setAttribute("aria-label", `Sort ${label(column)} ${nextDirection}`);
+        button.addEventListener("click", () => onSort(column, nextDirection));
+        cell.append(button);
+      } else cell.textContent = label(column);
+      header.append(cell);
+    }
     head.append(header); host.append(head);
     const content = document.createElement("tbody");
     for (const record of rows) {
@@ -106,8 +120,22 @@
   function assignmentsTable(state) {
     const query = select(state, "search").value.toLocaleLowerCase().trim();
     const rows = state.tables.assignments.filter((row) => !query || `${row.song} ${row.artist} ${row.album}`.toLocaleLowerCase().includes(query));
+    const {column, direction} = state.assignmentSort;
+    rows.sort((a, b) => {
+      const left = a[column], right = b[column];
+      if (!Number.isFinite(left)) return Number.isFinite(right) ? 1 : a.song_id - b.song_id;
+      if (!Number.isFinite(right)) return -1;
+      return (direction === "ascending" ? left - right : right - left) || a.song_id - b.song_id;
+    });
     const pages = Math.max(1, Math.ceil(rows.length / 25)); state.page = Math.min(state.page, pages - 1);
-    renderTable($(state.root, '[data-model-table="assignments"]'), rows.slice(state.page * 25, (state.page + 1) * 25));
+    renderTable($(state.root, '[data-model-table="assignments"]'), rows.slice(state.page * 25, (state.page + 1) * 25), {
+      sortableColumns: ["song_id", "cluster", ...state.report.features, "distance_to_centroid", "silhouette"],
+      sort: state.assignmentSort,
+      onSort: (column, direction) => {
+        state.assignmentSort = {column, direction}; state.page = 0; assignmentsTable(state);
+        $(state.root, `[data-sort-column="${column}"]`).focus({preventScroll: true});
+      }
+    });
     $(state.root, "[data-assignment-page]").textContent = `${number(rows.length)} songs · Page ${state.page + 1} of ${pages}`;
     $(state.root, '[data-page="previous"]').disabled = state.page === 0;
     $(state.root, '[data-page="next"]').disabled = state.page + 1 === pages;
@@ -229,7 +257,7 @@
   }
 
   async function loadModel(root, entry) {
-    const state = {root, entry, dataset: "all", page: 0, pending: []};
+    const state = {root, entry, dataset: "all", page: 0, pending: [], assignmentSort: {column: "song_id", direction: "ascending"}};
     try {
       state.report = await fetchJson(`data/clustering/${entry.file}`);
       $(root, ".model-heading .model-title").textContent = state.report.name;

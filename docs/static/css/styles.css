@@ -969,6 +969,27 @@ body[data-page="music"] .hero-panel .lede {
   min-width: 110px;
 }
 
+.model-column-sort {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.model-column-sort:hover {
+  color: var(--ink);
+}
+
+.model-column-sort:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .combination-table-scroll {
   max-height: 680px;
 }
