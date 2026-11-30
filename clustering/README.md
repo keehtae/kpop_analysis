@@ -36,11 +36,13 @@ python3 -m clustering.combinations --database data/Final_Project.duckdb --save
 
 ## Songs not included in models
 
-Current counts: 1,092 eligible chart songs and 
-**1,087 model songs** (not 1,082).
+Current counts: 1,091 eligible chart songs and 
+**1,087 model songs**.
 
-- BLACKPINK — Ice Cream (with Selena Gomez): explicitly excluded by Silver.
-- BTS — Permission to Dance: no accepted audio match.
-- Seungmin / Stray Kids — Here Always: no accepted audio match for the solo OST.
-- Hearts2Hearts — ICONIC HEART: recording/language version needs verification.
-- SHINee — Poet | Artist: no accepted audio match.
+Incorrect versions:
+- BTS — Permission to Dance (live version)
+- Hearts2Hearts — ICONIC HEART (Korean version)
+
+Song unavailable:
+- Seungmin / Stray Kids — Here Always
+- SHINee — Poet | Artist
