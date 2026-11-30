@@ -1,6 +1,7 @@
 # Clustering
 
-One model uses `spectral_rolloff_mean`; change `FEATURE` in `models.py` to edit it.
+One model uses `spectral_centroid_stdev`; change `FEATURE` in `models.py` to edit it.
+Model names, page headings and chart labels follow the configured feature.
 The Models page switches between all songs and a one-pass 1.5-IQR outlier filter.
 It uses a 1D cluster plot, with the existing distributions, K diagnostics and tables.
 
@@ -11,6 +12,11 @@ python3 -m pip install -r clustering/requirements.txt
 python3 -m clustering.models
 python3 -m clustering.combinations --save
 ```
+
+The Pages workflow rebuilds the standalone model from the committed public Gold
+JSON before deployment. Pushing changes under `clustering/` or `docs/`, or running
+the workflow manually, publishes the current model configuration. To refresh a
+local preview after changing `FEATURE`, run `python3 -m clustering.models`.
 
 `--save` saves both top-20 tables in `docs/data/clustering/combinations_*.json`.
 The 100K search runs once and resumes from local checkpoints if interrupted.

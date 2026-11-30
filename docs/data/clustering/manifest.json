@@ -1,1 +1,1 @@
-{"source":"gold.essentia_and_rankings","source_sha256":"c45ef57af996d9d500a8687f526eebee05e81daebcdc2c3c96f5e712ccf1d59a","models":[{"name":"Spectral Rolloff","file":"model_1.json","features":["spectral_rolloff_mean"]}]}
+{"source":"gold.essentia_and_rankings","source_sha256":"c45ef57af996d9d500a8687f526eebee05e81daebcdc2c3c96f5e712ccf1d59a","models":[{"name":"Spectral Centroid Stdev","file":"model_1.json","features":["spectral_centroid_stdev"]}]}

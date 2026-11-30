@@ -1,4 +1,4 @@
-"""Build the spectral-rolloff model: python3 -m clustering.models."""
+"""Build the configured single-feature model: python3 -m clustering.models."""
 
 import argparse
 import hashlib
@@ -24,17 +24,18 @@ def build_clustering_data(input_path=ROOT / "docs/data/essentia_and_rankings.jso
     if missing:
         raise ValueError("Missing clustering columns: " + ", ".join(sorted(missing)))
     rows = [dict(zip(source["columns"], row)) for row in source["rows"]]
+    name = FEATURE.replace("_", " ").title()
     manifest = dict(source="gold.essentia_and_rankings", source_sha256=hashlib.sha256(source_bytes).hexdigest(),
-                    models=[dict(name="Spectral Rolloff", file="model_1.json", features=[FEATURE])])
+                    models=[dict(name=name, file="model_1.json", features=[FEATURE])])
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="clustering-", dir=output_dir.parent) as temporary:
         staging = Path(temporary)
         analysis = KMeansAnalysis([FEATURE], **SETTINGS)
-        report = analysis.run(rows, "Spectral Rolloff")
+        report = analysis.run(rows, name)
         analysis.save(report, staging / "model_1.json")
         if progress:
             for dataset, result in report["runs"].items():
-                print(f"Spectral Rolloff / {dataset}: {result['songs']} songs; K={result['k_used']}; "
+                print(f"{name} / {dataset}: {result['songs']} songs; K={result['k_used']}; "
                       f"silhouette={result['final_metrics']['silhouette']:.4f}", flush=True)
         KMeansAnalysis.save(manifest, staging / "manifest.json")
         output_dir.mkdir(parents=True, exist_ok=True)

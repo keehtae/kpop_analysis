@@ -6,7 +6,7 @@
     <title>Clustering Models | K-pop Data Atlas</title>
     <link rel="stylesheet" href="static/css/styles.css?v=clustering-2" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=2" defer></script>
+    <script src="static/js/clustering.js?v=3" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -30,7 +30,7 @@
       <main class="page-wrap">
         <header class="model-page-head">
           <h1 class="page-title">Clustering Models</h1>
-          <nav class="model-navigation" aria-label="Models page"><a href="#combinations-100k">100K combinations</a><a href="#combinations-spectral">Spectral combinations</a><a href="#model-1">Spectral rolloff model</a></nav>
+          <nav class="model-navigation" aria-label="Models page"><a href="#combinations-100k">100K combinations</a><a href="#combinations-spectral">Spectral combinations</a><a href="#model-1">Single-feature model</a></nav>
         </header>
         <section class="model-output model-wide-output combination-results" id="combinations-100k" data-ranking="100k">
           <div class="section-head"><h2 class="section-title model-title">100K Combinations</h2><button type="button" class="model-download" data-ranking-download disabled>Download CSV</button></div>
@@ -47,7 +47,7 @@
           <aside class="note-card model-commentary model-commentary-below" aria-label="Spectral-only Combinations commentary"><p class="note-text"></p></aside>
         </section>
         <section class="clustering-model" id="model-1" data-model="1">
-          <div class="section-head model-heading"><h2 class="section-title model-title">Spectral Rolloff</h2>
+          <div class="section-head model-heading"><h2 class="section-title model-title">Single-feature Model</h2>
             <label class="model-control">Dataset<select data-control="dataset"><option value="all">All songs</option><option value="without_outliers">Without outliers</option></select></label>
           </div>
           <p class="section-copy model-features" data-model-features></p>
@@ -57,17 +57,17 @@
           <section class="model-output model-wide-output">
             <div class="section-head"><h3 class="section-title model-output-title">Descriptive Statistics</h3><button type="button" class="model-download" data-download="descriptive">Download CSV</button></div>
             <article class="table-panel"><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="descriptive" ></table></div></article>
-              <!-- Spectral Rolloff: add descriptive commentary in the paragraph below. -->
+              <!-- Model: add descriptive commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="descriptive commentary"><p class="note-text"></p></aside>
           </section>
             <section class="model-output">
               <div class="section-head"><h3 class="section-title model-output-title">Feature Distributions</h3></div>
               <div class="chart-grid model-chart-grid"><article class="chart-card">
 
-                <div class="model-chart" data-chart="histogram" aria-label="Spectral Rolloff feature histogram"></div>
-                <div class="model-chart model-short-chart" data-chart="boxplot" aria-label="Spectral Rolloff feature boxplot"></div>
+                <div class="model-chart" data-chart="histogram" aria-label="Model feature histogram"></div>
+                <div class="model-chart model-short-chart" data-chart="boxplot" aria-label="Model feature boxplot"></div>
               </article>
-              <!-- Spectral Rolloff: add distributions commentary in the paragraph below. -->
+              <!-- Model: add distributions commentary in the paragraph below. -->
               <aside class="note-card model-commentary" aria-label="distributions commentary"><p class="note-text"></p></aside>
               </div>
             </section>
@@ -80,57 +80,57 @@
 
                 </div>
                 <p class="section-copy model-scale-note">K-means is fitted on standardized values. The values selector changes the plot coordinates only.</p>
-                <div class="model-chart model-scatter" data-chart="scatter" aria-label="Spectral rolloff by cluster"></div>
+                <div class="model-chart model-scatter" data-chart="scatter" aria-label="Feature by cluster"></div>
               </article>
-              <!-- Spectral Rolloff: add scatterplots commentary in the paragraph below. -->
+              <!-- Model: add scatterplots commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="scatterplots commentary"><p class="note-text"></p></aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">K Selection</h3><button type="button" class="model-download" data-download="diagnostics">Download CSV</button></div>
-              <article class="chart-card"><div class="model-diagnostics"><div class="model-chart model-short-chart" data-chart="inertia" aria-label="Spectral Rolloff inertia"></div><div class="model-chart model-short-chart" data-chart="silhouette" aria-label="Spectral Rolloff silhouette scores"></div><div class="model-chart model-short-chart" data-chart="davies_bouldin" aria-label="Spectral Rolloff Davies Bouldin scores"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="diagnostics" ></table></div></article>
-              <!-- Spectral Rolloff: add k selection commentary in the paragraph below. -->
+              <article class="chart-card"><div class="model-diagnostics"><div class="model-chart model-short-chart" data-chart="inertia" aria-label="Model inertia"></div><div class="model-chart model-short-chart" data-chart="silhouette" aria-label="Model silhouette scores"></div><div class="model-chart model-short-chart" data-chart="davies_bouldin" aria-label="Model Davies Bouldin scores"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="diagnostics" ></table></div></article>
+              <!-- Model: add k selection commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="k selection commentary"><p class="note-text"></p></aside>
             </section>
             <section class="model-output">
               <div class="section-head"><h3 class="section-title model-output-title">Cluster Counts by K</h3></div>
-              <div class="chart-grid model-chart-grid"><article class="chart-card"><div class="model-chart model-counts" data-chart="candidate-sizes" aria-label="Spectral Rolloff cluster counts for each K"></div><details class="model-details"><summary>Cluster Counts Table</summary><button type="button" class="model-download" data-download="candidate_cluster_sizes">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="candidate_cluster_sizes" ></table></div></details></article>
-              <!-- Spectral Rolloff: add cluster counts commentary in the paragraph below. -->
+              <div class="chart-grid model-chart-grid"><article class="chart-card"><div class="model-chart model-counts" data-chart="candidate-sizes" aria-label="Model cluster counts for each K"></div><details class="model-details"><summary>Cluster Counts Table</summary><button type="button" class="model-download" data-download="candidate_cluster_sizes">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="candidate_cluster_sizes" ></table></div></details></article>
+              <!-- Model: add cluster counts commentary in the paragraph below. -->
               <aside class="note-card model-commentary" aria-label="cluster counts commentary"><p class="note-text"></p></aside>
               </div>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Cluster Profiles</h3></div>
-              <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="centroid-heatmap" aria-label="Spectral Rolloff standardized centroids"></div><div class="model-chart" data-chart="cluster-sizes" aria-label="Spectral Rolloff cluster sizes"></div></div></article>
-              <!-- Spectral Rolloff: add cluster profiles commentary in the paragraph below. -->
+              <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="centroid-heatmap" aria-label="Model standardized centroids"></div><div class="model-chart" data-chart="cluster-sizes" aria-label="Model cluster sizes"></div></div></article>
+              <!-- Model: add cluster profiles commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary"><p class="note-text"></p></aside>
             </section>
           <section class="model-output model-wide-output">
             <div class="section-head"><h3 class="section-title model-output-title">Cluster Summary</h3><button type="button" class="model-download" data-download="cluster_summary">Download CSV</button></div>
             <article class="table-panel"><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="cluster_summary" ></table></div></article>
-              <!-- Spectral Rolloff: add cluster_summary commentary in the paragraph below. -->
+              <!-- Model: add cluster_summary commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="cluster_summary commentary"><p class="note-text"></p></aside>
           </section>
           <section class="model-output model-wide-output">
             <div class="section-head"><h3 class="section-title model-output-title">Centroids</h3><button type="button" class="model-download" data-download="centroids">Download CSV</button></div>
             <article class="table-panel"><label class="model-control">Values<select data-control="centroid-scale"><option value="standardized">Standardized</option><option value="original">Original values</option></select></label><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="centroids" ></table></div></article>
-              <!-- Spectral Rolloff: add centroids commentary in the paragraph below. -->
+              <!-- Model: add centroids commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="centroids commentary"><p class="note-text"></p></aside>
           </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Feature Profiles</h3><button type="button" class="model-download" data-download="feature_profiles">Download CSV</button></div>
-              <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="profile-density" aria-label="Spectral Rolloff cluster feature distributions"></div><div class="model-chart" data-chart="profile-boxes" aria-label="Spectral Rolloff feature boxplots by cluster"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="feature_profiles" ></table></div></article>
-              <!-- Spectral Rolloff: add feature profiles commentary in the paragraph below. -->
+              <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="profile-density" aria-label="Model cluster feature distributions"></div><div class="model-chart" data-chart="profile-boxes" aria-label="Model feature boxplots by cluster"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="feature_profiles" ></table></div></article>
+              <!-- Model: add feature profiles commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="feature profiles commentary"><p class="note-text"></p></aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Song Assignments</h3><button type="button" class="model-download" data-download="assignments">Download CSV</button></div>
               <article class="table-panel"><label class="model-control">Search<input type="search" data-control="search" placeholder="Song or artist" autocomplete="off"></label><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="assignments" ></table></div><div class="model-pagination"><button type="button" data-page="previous">Previous</button><span data-assignment-page role="status"></span><button type="button" data-page="next">Next</button></div></article>
-              <!-- Spectral Rolloff: add assignments commentary in the paragraph below. -->
+              <!-- Model: add assignments commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="assignments commentary"><p class="note-text"></p></aside>
             </section>
             <details class="model-details model-audit"><summary>Scaling and Outliers</summary>
               <article class="table-panel"><h4>Scaling</h4><button type="button" class="model-download" data-download="scaling">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="scaling" ></table></div><h4>Outlier Fences</h4><button type="button" class="model-download" data-download="outlier_fences">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="outlier_fences" ></table></div><h4>Excluded Rows</h4><p class="section-copy" data-preprocessing></p><button type="button" class="model-download" data-download="removed_songs">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="removed_songs" ></table></div></article>
-              <!-- Spectral Rolloff: add preprocessing commentary in the paragraph below. -->
+              <!-- Model: add preprocessing commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="preprocessing commentary"><p class="note-text"></p></aside>
             </details>
           </div>

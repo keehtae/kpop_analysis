@@ -154,7 +154,7 @@
         marker: {size: 13, symbol: "diamond", color, line: {color: ink, width: 2}},
         hovertemplate: `Centroid ${cluster}<br>${title}: %{x:.5g}<extra></extra>`});
     }
-    draw(state, "scatter", traces, {...layout("Spectral Rolloff by Cluster"),
+    draw(state, "scatter", traces, {...layout(`${state.report.name} by Cluster`),
       xaxis: axis(title), yaxis: {...axis("Cluster"), dtick: 1}, uirevision: `${state.dataset}-${scale}`});
   }
 
@@ -232,6 +232,11 @@
     const state = {root, entry, dataset: "all", page: 0, pending: []};
     try {
       state.report = await fetchJson(`data/clustering/${entry.file}`);
+      $(root, ".model-heading .model-title").textContent = state.report.name;
+      document.querySelector(`.model-navigation a[href="#${root.id}"]`).textContent = `${state.report.name} model`;
+      root.querySelectorAll("[data-chart]").forEach((host) => {
+        host.setAttribute("aria-label", `${state.report.name}: ${host.dataset.chart.replaceAll("-", " ")}`);
+      });
       $(root, "[data-model-features]").textContent = state.report.features.map(label).join(" · ");
       $(root, ".model-results").hidden = false;
       await render(state); $(root, "[data-model-status]").hidden = true;
