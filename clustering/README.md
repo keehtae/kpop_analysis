@@ -36,8 +36,8 @@ python3 -m clustering.combinations --database data/Final_Project.duckdb --save
 
 ## Songs not included in models
 
-Current counts: 1,092 eligible chart songs before the Ice Cream rule, 1,091 after excluding
-Ice Cream, and **1,087 model songs** (not 1,082).
+Current counts: 1,092 eligible chart songs and 
+**1,087 model songs** (not 1,082).
 
 - BLACKPINK — Ice Cream (with Selena Gomez): explicitly excluded by Silver.
 - BTS — Permission to Dance: no accepted audio match.
