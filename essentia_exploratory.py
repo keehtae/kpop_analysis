@@ -2,7 +2,8 @@
 
 Run: python3 essentia_exploratory.py
 Boxplots use Tukey whiskers and preserve song metadata for outlier tooltips.
-Modes truncate to hundredths and select the smallest tied mode, as in the notebook.
+Modes use unrounded values and select the smallest tied mode. Distribution
+standard deviations use the sample convention (ddof=1).
 """
 
 import argparse
@@ -41,10 +42,18 @@ def numeric_rows(rows, column):
     return result
 
 
+def distribution_statistics(values):
+    return {
+        "mean": float(values.mean()) if values.size else None,
+        "stdev": float(values.std(ddof=1)) if values.size > 1 else None,
+    }
+
+
 def make_boxplot(rows, column):
     records = numeric_rows(rows, column)
     if not records:
-        return {"whiskers": None, "outliers": [], "count": 0}
+        return {"whiskers": None, "outliers": [], "count": 0,
+                **distribution_statistics(np.array([]))}
     values = np.array([value for value, _ in records])
     q1, median, q3 = np.quantile(values, [0.25, 0.5, 0.75])
     iqr = q3 - q1
@@ -54,20 +63,21 @@ def make_boxplot(rows, column):
                 for (value, row), keep in zip(records, inside) if not keep]
     return {"whiskers": [float(min(q1, inliers.min())), float(q1), float(median),
                          float(q3), float(max(q3, inliers.max()))],
-            "outliers": outliers, "count": len(records)}
+            "outliers": outliers, "count": len(records), **distribution_statistics(values)}
 
 
 def make_histogram(rows, column, bins=10, bin_width=None):
     values = np.array([value for value, _ in numeric_rows(rows, column)])
     if not values.size:
-        return {"bars": [], "count": 0}
+        return {"bars": [], "count": 0, **distribution_statistics(values)}
     if bin_width is not None:
         start = np.floor(values.min() / bin_width) * bin_width
         stop = np.ceil(values.max() / bin_width) * bin_width + bin_width
         bins = np.arange(start, stop + bin_width, bin_width)
     counts, edges = np.histogram(values, bins=bins)
     return {"bars": [{"start": float(edges[index]), "end": float(edges[index + 1]), "count": int(count)}
-                     for index, count in enumerate(counts)], "count": int(values.size)}
+                     for index, count in enumerate(counts)], "count": int(values.size),
+            **distribution_statistics(values)}
 
 
 def five_number_summary_table(rows, columns):
@@ -77,12 +87,14 @@ def five_number_summary_table(rows, columns):
         if not values.size:
             summaries[column] = dict.fromkeys(("max", "min", "mean", "median", "mode"))
             continue
-        modes = Counter(np.trunc(values * 100) / 100)
+        modes = Counter(values)
         highest_count = max(modes.values())
+        tied_modes = [value for value, count in modes.items() if count == highest_count]
         summaries[column] = {
             "max": float(values.max()), "min": float(values.min()), "mean": float(values.mean()),
             "median": float(np.median(values)),
-            "mode": float(min(value for value, count in modes.items() if count == highest_count)),
+            "mode": float(min(tied_modes)) if highest_count > 1 else None,
+            "mode_count": highest_count, "mode_tie_count": len(tied_modes) if highest_count > 1 else 0,
         }
     return summaries
 

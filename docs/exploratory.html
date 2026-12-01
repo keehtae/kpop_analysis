@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exploratory | K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-1" />
+    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-2" />
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   </head>
   <body data-page="exploratory">
@@ -27,27 +27,12 @@
 
       <main class="page-wrap">
         <h1 class="section-title audio-page-title">Exploratory</h1>
-        <section id="duration">
-          <div class="section-head"><h2 class="section-title">Duration</h2></div>
+        <section id="time">
+          <div class="section-head"><h2 class="section-title">Time</h2></div>
+          <p class="section-copy">Use the dropdown to look through all time related features of a song: duration, beats count, and tempo.</p>
           <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="duration_sec" data-title="Duration" data-unit="Seconds" aria-label="Duration"></div></div></article>
-            <aside class="note-card audio-commentary" aria-label="Duration commentary"><p class="note-text"></p></aside>
-          </div>
-        </section>
-
-        <section id="beat-count">
-          <div class="section-head"><h2 class="section-title">Beat Count</h2></div>
-          <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="chart-frame"><div class="js-chart" data-audio-histogram="beats_count" data-title="Beat Count" data-unit="Beats" aria-label="Beat Count"></div></div></article>
-            <aside class="note-card audio-commentary" aria-label="Beat Count commentary"><p class="note-text"></p></aside>
-          </div>
-        </section>
-
-        <section id="tempo">
-          <div class="section-head"><h2 class="section-title">Tempo</h2></div>
-          <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="chart-frame"><div class="js-chart" data-audio-histogram="tempo_bpm" data-title="Tempo" data-unit="BPM" aria-label="Tempo"></div></div></article>
-            <aside class="note-card audio-commentary" aria-label="Tempo commentary"><p class="note-text"></p></aside>
+            <article class="chart-card"><div class="audio-toolbar"><label for="time-value">Time feature</label><select id="time-value"><option value="duration_sec">Duration</option><option value="beats_count">Beats Count</option><option value="tempo_bpm">Tempo</option></select></div><div class="chart-frame"><div class="js-chart audio-boxplot" id="time-chart" aria-label="Duration"></div></div></article>
+            <aside class="note-card audio-commentary" aria-label="Time commentary" aria-live="polite"><p class="note-text" data-audio-commentary="time"></p></aside>
           </div>
         </section>
 
@@ -70,8 +55,16 @@
         <section id="loudness">
           <div class="section-head"><h2 class="section-title">Loudness</h2></div>
           <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_integrated" data-title="Integrated Loudness" data-unit="LUFS" aria-label="Integrated Loudness"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_loudness_range" data-title="Loudness Range" data-unit="LU" aria-label="Loudness Range"></div></div><div class="table-scroll audio-summary"><table class="data-table" data-audio-summary="audio" aria-label="Summary statistics"></table></div></article>
+            <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_integrated" data-title="Integrated Loudness" data-unit="LUFS" aria-label="Integrated Loudness"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_loudness_range" data-title="Loudness Range" data-unit="LU" aria-label="Loudness Range"></div></div></article>
             <aside class="note-card audio-commentary" aria-label="Loudness commentary"><p class="note-text"></p></aside>
+          </div>
+        </section>
+
+        <section id="audio-summary">
+          <div class="section-head"><h2 class="section-title">Five Number Summary</h2></div>
+          <div class="chart-grid audio-chart-grid">
+            <article class="chart-card"><div class="table-scroll audio-summary"><table class="data-table" data-audio-summary="audio" aria-label="Onset rate, danceability, and loudness summary statistics"></table></div><p class="note-text audio-summary-method">Modes use unrounded values. Where modes tie, the smallest is shown; a dash means no value repeats.</p></article>
+            <aside class="note-card audio-commentary" aria-label="Five Number Summary commentary"><p class="note-text"></p></aside>
           </div>
         </section>
 
@@ -79,14 +72,14 @@
           <div class="section-head"><h2 class="section-title">Krumhansl Key</h2></div>
           <div class="chart-grid audio-chart-grid">
             <article class="chart-card"><div class="audio-toolbar"><label for="key-view">View</label><select id="key-view"><option value="key">Key</option><option value="scale">Scale</option><option value="combined">Key + Scale</option></select></div><div class="chart-frame"><div class="js-chart" id="key-chart" aria-label="Krumhansl Key"></div></div></article>
-            <aside class="note-card audio-commentary" aria-label="Krumhansl Key commentary"><p class="note-text"></p></aside>
+            <aside class="note-card audio-commentary" aria-label="Krumhansl Key commentary" aria-live="polite"><p class="note-text" data-audio-commentary="key"></p></aside>
           </div>
         </section>
 
         <section id="chords">
           <div class="section-head"><h2 class="section-title">Chords</h2></div>
           <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="chords_changes_rate" data-title="Chord Changes Rate" data-unit="" aria-label="Chord Changes Rate"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="chords_number_rate" data-title="Chord Number Rate" data-unit="" aria-label="Chord Number Rate"></div></div><div class="table-scroll audio-summary"><table class="data-table" data-audio-summary="chords" aria-label="Summary statistics"></table></div></article>
+            <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="chords_changes_rate" data-title="Chord Changes Rate" data-unit="" aria-label="Chord Changes Rate"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="chords_number_rate" data-title="Chord Number Rate" data-unit="" aria-label="Chord Number Rate"></div></div><div class="table-scroll audio-summary"><table class="data-table" data-audio-summary="chords" aria-label="Summary statistics"></table></div><p class="note-text audio-summary-method">Modes use unrounded values. Where modes tie, the smallest is shown; a dash means no value repeats. Whiskers extend to the most extreme observations within 1.5 times the interquartile range; points beyond them are outliers.</p></article>
             <aside class="note-card audio-commentary" aria-label="Chords commentary"><p class="note-text"></p></aside>
           </div>
         </section>
@@ -95,7 +88,7 @@
           <div class="section-head"><h2 class="section-title">Spectral Value Distributions</h2></div>
           <div class="chart-grid audio-chart-grid">
             <article class="chart-card"><div class="audio-toolbar"><label for="spectral-value">Spectral Value</label><select id="spectral-value"><option value="centroid">Centroid</option><option value="rolloff">Rolloff</option><option value="flux">Flux</option></select></div><div class="chart-frame"><div class="js-chart audio-boxplot" id="spectral-mean" aria-label="Spectral Mean"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" id="spectral-stdev" aria-label="Spectral Standard Deviation"></div></div></article>
-            <aside class="note-card audio-commentary" aria-label="Spectral Value Distributions commentary"><p class="note-text"></p></aside>
+            <aside class="note-card audio-commentary" aria-label="Spectral Value Distributions commentary" aria-live="polite"><p class="note-text" data-audio-commentary="spectral"></p></aside>
           </div>
         </section>
 
@@ -110,13 +103,13 @@
         <section id="mfcc-boxplots">
           <div class="section-head"><h2 class="section-title">MFCC Boxplots</h2></div>
           <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="audio-toolbar"><label for="mfcc-value">MFCC</label><select id="mfcc-value"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select></div><div class="chart-frame"><div class="js-chart audio-boxplot" id="mfcc-chart" aria-label="MFCC Boxplot"></div></div><div class="table-scroll audio-summary"><table class="data-table" data-audio-summary="mfcc" aria-label="Summary statistics"></table></div></article>
-            <aside class="note-card audio-commentary" aria-label="MFCC Boxplots commentary"><p class="note-text"></p></aside>
+            <article class="chart-card"><div class="audio-toolbar"><label for="mfcc-value">MFCC</label><select id="mfcc-value"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select></div><div class="chart-frame"><div class="js-chart audio-boxplot" id="mfcc-chart" aria-label="MFCC Boxplot"></div></div><div class="table-scroll audio-summary"><table class="data-table" data-audio-summary="mfcc" aria-label="Summary statistics"></table></div><p class="note-text audio-summary-method">Modes use unrounded values. Where modes tie, the smallest is shown; a dash means no value repeats.</p></article>
+            <aside class="note-card audio-commentary" aria-label="MFCC Boxplots commentary" aria-live="polite"><p class="note-text" data-audio-commentary="mfcc"></p></aside>
           </div>
         </section>
       </main>
     </div>
-    <script src="static/js/essentia_exploratory.js?v=1"></script>
+    <script src="static/js/essentia_exploratory.js?v=2"></script>
     <script src="static/js/main.js?v=essentia-exploratory-1"></script>
   </body>
 </html>
