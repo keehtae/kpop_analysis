@@ -10,29 +10,11 @@
   };
   const number = (value) => value == null ? "—" : Number(value).toLocaleString(undefined, {maximumFractionDigits: 4});
   const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
-  // Replace these introductory descriptions with the supplied chart commentary.
-  const commentary = {
-    time: {
-      duration_sec: "Duration shows the distribution of song lengths in seconds.",
-      beats_count: "Beats count shows the distribution of the total number of detected beats in each song.",
-      tempo_bpm: "Tempo shows the distribution of estimated song tempos in beats per minute (BPM).",
-    },
-    spectral: {
-      centroid: "Spectral centroid describes the center of the frequency spectrum. These charts show each song’s mean centroid and its variation over time in hertz.",
-      rolloff: "Spectral rolloff describes the frequency below which most spectral energy falls. These charts show each song’s mean rolloff and its variation over time in hertz.",
-      flux: "Spectral flux describes changes in the spectrum between successive audio frames. These charts show each song’s mean flux and its variation over time.",
-    },
-    key: {
-      key: "This chart counts songs by their estimated Krumhansl key.",
-      scale: "This chart counts songs by their estimated major or minor scale.",
-      combined: "This chart counts songs by each combination of estimated key and scale.",
-    },
-    mfcc: Object.fromEntries(Array.from({length: 13}, (_, index) => [String(index + 1),
-      `This chart shows the distribution of song-level means for MFCC ${index + 1}. The summary below describes the same coefficient.`])),
-  };
-
   function updateCommentary(group, selected) {
-    document.querySelector(`[data-audio-commentary="${group}"]`).textContent = commentary[group][selected];
+    const spectralViews = {centroid: "centroid-rolloff", rolloff: "centroid-rolloff", flux: "flux"};
+    const view = group === "spectral" ? spectralViews[selected] : selected;
+    const template = document.getElementById(`commentary-${group}-${view}`);
+    document.querySelector(`[data-audio-commentary="${group}"]`).replaceChildren(template.content.cloneNode(true));
   }
 
   function distributionHeader(host, title, statistics, unit) {
@@ -46,8 +28,9 @@
     const name = document.createElement("h3"); name.textContent = title;
     const stats = document.createElement("dl"); stats.className = "audio-chart-statistics";
     stats.title = "Mean and sample standard deviation across songs, calculated from unrounded values.";
-    for (const [label, key] of [["Mean", "mean"], ["Standard deviation", "stdev"]]) {
+    for (const [label, key] of [["μ", "mean"], ["σ", "stdev"]]) {
       const term = document.createElement("dt"); term.textContent = label;
+      term.setAttribute("aria-label", key === "mean" ? "Mean" : "Standard deviation");
       const value = document.createElement("dd");
       const formatted = statistics[key] == null ? "—" : Number(statistics[key]).toLocaleString(undefined, {maximumSignificantDigits: 6});
       value.textContent = `${formatted}${unit ? ` ${unit}` : ""}`;
@@ -157,7 +140,6 @@
     option.tooltip.formatter = (point) => `${escape(point.name)}<br>Count: ${number(point.value)}`;
     option.series = [{type: "bar", data: counts.map((item) => item.count), itemStyle: {color: data.style.accent}}];
     chart(document.querySelector("#key-chart")).setOption(option, true);
-    updateCommentary("key", view);
   }
 
   function summaryTable(group, selected) {
@@ -194,11 +176,11 @@
 
   function spectralCharts() {
     const value = document.querySelector("#spectral-value").value;
+    updateCommentary("spectral", value);
     const unit = value === "flux" ? "" : "Hz";
     const name = value[0].toUpperCase() + value.slice(1);
     boxplot(document.querySelector("#spectral-mean"), `spectral_${value}_mean`, `${name} Mean`, unit);
     boxplot(document.querySelector("#spectral-stdev"), `spectral_${value}_stdev`, `${name} Standard Deviation`, unit);
-    updateCommentary("spectral", value);
   }
 
   function mfccChart() {
@@ -206,7 +188,6 @@
     const column = `mfcc_mean_${index}`;
     boxplot(document.querySelector("#mfcc-chart"), column, `MFCC ${index}`);
     summaryTable("mfcc", column);
-    updateCommentary("mfcc", index);
   }
 
   window.initEssentiaExploratoryPage = async () => {
