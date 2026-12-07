@@ -6,7 +6,7 @@
     <title>Clustering Models | K-pop Data Atlas</title>
     <link rel="stylesheet" href="static/css/styles.css?v=clustering-3" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=6" defer></script>
+    <script src="static/js/clustering.js?v=7" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -121,6 +121,12 @@
               <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="profile-density" aria-label="Model cluster feature distributions"></div><div class="model-chart" data-chart="profile-boxes" aria-label="Model feature boxplots by cluster"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="feature_profiles" ></table></div></article>
               <!-- Model: add feature profiles commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="feature profiles commentary"><p class="note-text"></p></aside>
+            </section>
+            <section class="model-output model-wide-output">
+              <div class="section-head"><h3 class="section-title model-output-title">Songs Chosen for Analysis</h3><button type="button" class="model-download" data-download="analysis_songs">Download CSV</button></div>
+              <p class="section-copy">One song per cluster, chosen by the smallest distance to its centroid in standardized feature space.</p>
+              <article class="table-panel"><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="analysis_songs"></table></div></article>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="listening analysis commentary"><p class="note-text">Put information regarding listening analysis here. Any audible differences?</p></aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Song Assignments</h3><button type="button" class="model-download" data-download="assignments">Download CSV</button></div>

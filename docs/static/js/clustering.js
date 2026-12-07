@@ -111,7 +111,19 @@
     const assignments = points.songs.map((song, index) => ({...song, cluster: points.cluster[index],
       ...Object.fromEntries(state.report.features.map((feature, j) => [feature, points.original[index][j]])),
       distance_to_centroid: points.distance[index], silhouette: points.silhouette[index]}));
-    return {...result, assignments, centroids: result[`centroids_${select(state, "centroid-scale").value}`],
+    const nearest = new Map();
+    for (const song of assignments) {
+      const current = nearest.get(song.cluster);
+      if (!current || song.distance_to_centroid < current.distance_to_centroid ||
+          (song.distance_to_centroid === current.distance_to_centroid && song.song_id < current.song_id)) {
+        nearest.set(song.cluster, song);
+      }
+    }
+    const analysis_songs = [...nearest.values()].sort((a, b) => a.cluster - b.cluster).map((song) => ({
+      cluster: song.cluster, song: song.song, artist: song.artist, album: song.album,
+      ...Object.fromEntries(state.report.features.map((feature) => [feature, song[feature]])),
+      distance_to_centroid: song.distance_to_centroid}));
+    return {...result, assignments, analysis_songs, centroids: result[`centroids_${select(state, "centroid-scale").value}`],
       diagnostics: [{k: 1, inertia: result.baseline_inertia, silhouette: null, davies_bouldin: null, rank_sum: null},
         ...result.diagnostics],
       outlier_fences: state.report.outlier_fences, removed_songs: state.report.removed_songs};
