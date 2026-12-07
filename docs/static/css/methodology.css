@@ -1,19 +1,11 @@
 /* Page-specific styles reuse the atlas palette and typography. */
 [hidden] { display: none !important; }
-.methodology-page .methodology-hero { grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr); gap: 22px; }
-.methodology-hero .hero-copy { min-height: 340px; }
+.methodology-page .methodology-hero { grid-template-columns: minmax(0, 1fr); }
+.methodology-hero .hero-copy { min-height: auto; }
+.methodology-hero .lede { max-width: none; }
 .methodology-hero .page-title { font-size: clamp(2.3rem, 5vw, 4.1rem); overflow-wrap: anywhere; }
 .methodology-hero .hero-copy::after { pointer-events: none; }
-.method-button { display: inline-flex; border: 1px solid var(--line); padding: 12px 18px; border-radius: 999px; font-size: .85rem; margin-top: 12px; position: relative; z-index: 1; }
-.method-button:hover { background: var(--panel-strong); }
-.source-panel h2 { font-family: var(--display); font-size: 2rem; margin: 14px 0 8px; font-weight: 400; }
-.source-filename { font-size: .84rem; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
-.source-panel .card-copy { font-size: .88rem; }
-.source-sheet { color: var(--muted); font-size: .8rem; }
-.source-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; }
-.source-meta strong { font-family: var(--display); font-size: 1.5rem; font-weight: 400; margin-right: 4px; }
-.source-meta a { margin-left: auto; }
-.methodology-page a:not(.method-button):not(.permalink), [data-page="methodology"] .footer-panel a { text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 4px; }
+.methodology-page a:not(.permalink), [data-page="methodology"] .footer-panel a { text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 4px; }
 .methodology-navigation { margin-bottom: 32px; }
 .methodology-page .methodology-navigation a { text-decoration: none; }
 .methodology-navigation a:hover { background: var(--panel-strong); }
@@ -67,11 +59,6 @@
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link:focus { position: fixed; z-index: 50; top: 10px; left: 10px; background: var(--panel-strong); padding: 14px; }
 [data-page="methodology"] :focus-visible { outline: 2px solid #805b38; outline-offset: 4px; }
-@media (max-width: 1080px) {
- .methodology-page .methodology-hero { grid-template-columns: 1fr; }
- .methodology-hero .hero-copy { min-height: 280px; }
- .source-panel { gap: 12px; }
-}
 @media (max-width: 760px) {
  .methodology-hero .page-title { font-size: clamp(1.4rem, 7.6vw, 2.7rem); }
  .dictionary-heading, .search-meta { flex-direction: column; align-items: flex-start; gap: 0; }
