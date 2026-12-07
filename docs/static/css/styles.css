@@ -764,30 +764,22 @@ body[data-page="home"] .stat-card .metric-value-weeks {
 }
 
 .audio-commentary .note-text > p,
-.audio-commentary .note-text > ul {
+.audio-commentary .note-text > ul,
+.audio-intro .note-text > p {
   margin: 0 0 1.1em;
 }
 
-.audio-commentary .note-text > :last-child {
+.audio-commentary .note-text > :last-child,
+.audio-intro .note-text > :last-child {
   margin-bottom: 0;
 }
 
-.audio-commentary .note-text ul,
-.audio-intro ul {
+.audio-commentary .note-text ul {
   padding-left: 1.4em;
 }
 
-.audio-commentary .note-text li + li,
-.audio-intro li + li {
+.audio-commentary .note-text li + li {
   margin-top: 0.4em;
-}
-
-.audio-intro > .note-text > ul {
-  margin: 0;
-}
-
-.audio-intro ul ul {
-  margin-top: 0.65em;
 }
 
 .audio-boxplot {
