@@ -40,11 +40,11 @@
 .col-name { width: 28%; } .col-type { width: 11%; } .col-values { width: 20%; } .col-description { width: 41%; }
 .dictionary-table td, .dictionary-table th { padding: 20px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); line-height: 1.75; overflow-wrap: anywhere; }
 .dictionary-table thead th { font-size: .69rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 500; color: var(--muted); padding-top: 12px; padding-bottom: 12px; }
-.dictionary-table th[scope="row"] { font-weight: 500; }
-.dictionary-table code { font-family: "SFMono-Regular", Consolas, monospace; font-size: .8rem; }
+.dictionary-table th[scope="row"] { font-weight: 400; }
+.dictionary-table code { font: inherit; }
 .dictionary-table tbody tr:hover { background: rgba(255,253,249,.85); }
 .dictionary-table tbody tr:target { background: #efe1cf; }
-.type-tag { font-family: monospace; font-size: .76rem; color: var(--muted); }
+.type-tag { font: inherit; color: var(--muted); }
 .chart-reference { display: block; margin-top: 8px; }
 .frame-note { border-left: 3px solid var(--accent); background: #eee4d6; padding: 26px 30px; margin: 4px 0 30px; }
 .frame-note h3 { font-family: var(--display); font-size: 1.7rem; font-weight: 400; margin: 10px 0; }

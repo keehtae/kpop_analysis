@@ -136,7 +136,7 @@ tables:
     x-chart-links: []
   - name: First_peak_weight
     type: number
-    x-values: 0–1
+    x-values: 0 - 1
     description: Confidence level that the predicted bpm is the actual bpm of the song. Ranges from 0-1.
     x-group: bpm
     x-chart-links: []
@@ -154,7 +154,7 @@ tables:
     x-chart-links: []
   - name: Second_peak_weight
     type: number
-    x-values: 0–1
+    x-values: 0 - 1
     description: Confidence level that the second most likely predicted bpm is the actual bpm of the song.
       Ranges from 0-1.
     x-group: bpm
@@ -181,14 +181,14 @@ tables:
     x-chart-links: []
   - name: Danceability
     type: number
-    x-values: 0–3
+    x-values: 0 - 3
     description: Danceability score. Values range from 0-3. The higher the score, the more danceable a
       song.
     x-group: danceability
     x-chart-links: []
   - name: Loudness_ebu128_integrated
     type: number
-    x-values: −70–0 LUFS
+    x-values: -70 - 0 LUFS
     description: The overall loudness of a song.
     x-group: loudness
     x-chart-links: []
@@ -241,7 +241,7 @@ tables:
     x-chart-links: []
   - name: Dissonance_mean
     type: number
-    x-values: 0–1
+    x-values: 0 - 1
     description: The average dissonance of the song. Values range from 0 (completely consonant) to 1 (completely
       dissonant).
     x-group: dissonance
@@ -252,95 +252,10 @@ tables:
     description: Standard deviation of dissonance_mean.
     x-group: dissonance
     x-chart-links: []
-  - name: MFCC_mean_1
+  - name: MFCC_mean_#
     type: number
     x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_2
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_3
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_4
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_5
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_6
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_7
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_8
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_9
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_10
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_11
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_12
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
-    x-group: mfcc
-    x-chart-links: []
-  - name: MFCC_mean_13
-    type: number
-    x-values: Real number · No Fixed Range
-    description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
-      song.
+    description: The average mel frequency cepstrum coefficient across the entire song.
     x-group: mfcc
     x-chart-links: []
   - name: Chords_changes_rate
