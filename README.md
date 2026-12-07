@@ -28,6 +28,13 @@ It also supplies their verified Apple song, artist and album metadata,
 preserving audio features and the original chart identity. 
 Source workbooks are read only.
 
+The hard-coded `bts_non_song_recording` rule in
+[`pipeline/Silver/quality_rules.yml`](pipeline/Silver/quality_rules.yml) excludes
+BTS's `No. 29` (a bell field recording) and `Skit` (a verbal track).
+Their chart rows go to quarantine instead of Silver, so neither song enters
+`gold.rankings` or `gold.essentia_and_rankings` after rebuilding Silver and Gold.
+This reduces the current model dataset from 1,087 to **1,085 songs**.
+
 "Butter" maps both chart album entries to one recording. The original `Butter`
 single's scores take precedence in overlapping weeks; other weeks are merged
 and the replaced scores appear in `quarantine.joined_removed`.
@@ -63,3 +70,4 @@ To export already-built Gold tables without rebuilding them:
 
 ```sh
 python3 export_public_data.py
+```

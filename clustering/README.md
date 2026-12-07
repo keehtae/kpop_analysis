@@ -43,7 +43,7 @@ python3 -m clustering.combinations --database data/Final_Project.duckdb --save
 ## Songs not included in models
 
 Current counts: 1,091 eligible chart songs and 
-**1,087 model songs**.
+**1,085 model songs**.
 
 Incorrect versions:
 - BTS — Permission to Dance (live version)
@@ -52,3 +52,7 @@ Incorrect versions:
 Song unavailable:
 - Seungmin / Stray Kids — Here Always
 - SHINee — Poet | Artist
+
+Miscellanesou:
+- BTS - Skit (verbal track)
+- BTS - No. 29 (field recording of bell)

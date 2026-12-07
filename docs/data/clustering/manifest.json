@@ -1,1 +1,1 @@
-{"source":"gold.essentia_and_rankings","source_sha256":"c45ef57af996d9d500a8687f526eebee05e81daebcdc2c3c96f5e712ccf1d59a","models":[{"name":"Spectral Centroid Stdev","file":"model_1.json","features":["spectral_centroid_stdev"]}]}
+{"source":"gold.essentia_and_rankings","source_sha256":"50cc85226a24ab4a8f3e027c7d4cf18e714e4a87bebf3f4544453124246e1e2f","models":[{"name":"Spectral Flux Mean","file":"model_1.json","features":["spectral_flux_mean"]}]}

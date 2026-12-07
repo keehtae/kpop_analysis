@@ -4,14 +4,14 @@
     {
       "table": "gold.rankings",
       "file": "rankings.json",
-      "row_count": 16834,
+      "row_count": 16830,
       "column_count": 9,
       "excluded_columns": []
     },
     {
       "table": "gold.essentia_and_rankings",
       "file": "essentia_and_rankings.json",
-      "row_count": 1087,
+      "row_count": 1085,
       "column_count": 402,
       "excluded_columns": [
         "file_path"

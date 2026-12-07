@@ -3,6 +3,8 @@ rules:
     condition: artist IS NULL OR trim(artist) = ''
   - label: excluded_song
     condition: artist = 'BLACKPINK' AND _title = 'Ice Cream (with Selena Gomez)'
+  - label: bts_non_song_recording
+    condition: artist IN ('BTS', '방탄소년단') AND _title IN ('No. 29', 'Skit')
   - label: featuring_artist
     condition: >-
       regexp_matches(coalesce(artist, '') || ' ' || _title,
