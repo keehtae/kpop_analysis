@@ -2,6 +2,7 @@
   "use strict";
   const charts = new Map();
   let data;
+  let commentaryLayoutFrame;
   const labels = {
     duration_sec: "Duration", beats_count: "Beats Count", tempo_bpm: "Tempo",
     onset_rate: "Onset Rate", danceability: "Danceability",
@@ -14,7 +15,27 @@
     const spectralViews = {centroid: "centroid-rolloff", rolloff: "centroid-rolloff", flux: "flux"};
     const view = group === "spectral" ? spectralViews[selected] : selected;
     const template = document.getElementById(`commentary-${group}-${view}`);
-    document.querySelector(`[data-audio-commentary="${group}"]`).replaceChildren(template.content.cloneNode(true));
+    const host = document.querySelector(`[data-audio-commentary="${group}"]`);
+    host.replaceChildren(template.content.cloneNode(true));
+    host.closest(".audio-commentary").scrollTop = 0;
+    scheduleCommentaryLayout();
+  }
+
+  function scheduleCommentaryLayout() {
+    if (commentaryLayoutFrame != null) return;
+    commentaryLayoutFrame = window.requestAnimationFrame(() => {
+      commentaryLayoutFrame = null;
+      const header = document.querySelector(".site-header");
+      const top = Math.ceil(header.getBoundingClientRect().height) + 16;
+      const layouts = Array.from(document.querySelectorAll(".audio-chart-grid"), (group) => ({
+        commentary: group.querySelector(".audio-commentary"),
+        height: Math.floor(group.querySelector(".chart-card").getBoundingClientRect().height),
+      }));
+      document.documentElement.style.setProperty("--audio-commentary-top", `${top}px`);
+      for (const {commentary, height} of layouts) {
+        commentary.style.setProperty("--audio-chart-height", `${height}px`);
+      }
+    });
   }
 
   function distributionHeader(host, title, statistics, unit) {
@@ -201,10 +222,20 @@
     document.querySelector("#key-view").addEventListener("change", keyChart);
     document.querySelector("#spectral-value").addEventListener("change", spectralCharts);
     document.querySelector("#mfcc-value").addEventListener("change", mfccChart);
-    window.addEventListener("resize", () => charts.forEach((item) => item.resize()));
+    document.querySelectorAll(".audio-commentary").forEach((host) => { host.tabIndex = 0; });
+    window.addEventListener("resize", () => {
+      charts.forEach((item) => item.resize());
+      scheduleCommentaryLayout();
+    });
     if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver(() => charts.forEach((item) => item.resize()));
+      const observer = new ResizeObserver(() => {
+        charts.forEach((item) => item.resize());
+        scheduleCommentaryLayout();
+      });
       document.querySelectorAll(".audio-chart-grid > .chart-card").forEach((host) => observer.observe(host));
+      observer.observe(document.querySelector(".site-header"));
     }
+    document.fonts?.ready.then(scheduleCommentaryLayout);
+    scheduleCommentaryLayout();
   };
 })();

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exploratory | K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-3" />
+    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-5" />
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   </head>
   <body data-page="exploratory">
@@ -27,7 +27,44 @@
 
       <main class="page-wrap">
         <h1 class="section-title audio-page-title">Exploratory</h1>
-        <div class="note-card note-card-flow audio-intro"><div class="note-text"><ul><li>The following songs have been removed for analysis and model usage for the following reasons:<ul><li>BTS No. 29: Field recording of a bell</li><li>BTS Skit: Verbal track</li><li>BTS Permission to Dance: Incorrect version</li><li>Hearts2Hearts — ICONIC HEART: Incorrect version</li><li>Seungmin / Stray Kids — Here Always: Song unavailable</li><li>SHINee - Poet | Artist: Song unavailable</li></ul></ul></li></ul></div></div>
+        <div class="note-card note-card-flow audio-intro">
+          <div class="note-text">
+            <ul>
+              <li>The following songs have been removed for analysis and model usage for the following reasons:
+                <div class="table-scroll">
+                  <table class="audio-exclusions" aria-label="Removed songs and reasons">
+                    <tbody>
+                      <tr>
+                        <th scope="row">BTS No. 29:</th>
+                        <td>Field recording of a bell</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">BTS Skit:</th>
+                        <td>Verbal track</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">BTS Permission to Dance:</th>
+                        <td>Incorrect version</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Hearts2Hearts — ICONIC HEART:</th>
+                        <td>Incorrect version</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Seungmin / Stray Kids — Here Always:</th>
+                        <td>Song unavailable</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">SHINee - Poet | Artist:</th>
+                        <td>Song unavailable</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
         <section id="time">
           <div class="section-head"><h2 class="section-title">Time</h2></div>
           <p class="section-copy">Use the dropdown to look through all time related features of a song: duration, beats count, and tempo.</p>
@@ -42,8 +79,8 @@
           <div class="chart-grid audio-chart-grid">
             <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="onset_rate" data-title="Onset Rate" data-unit="" aria-label="Onset Rate"></div></div></article>
             <aside class="note-card audio-commentary" aria-label="Onset Rate commentary"><div class="note-text">
-                <p>The median onset rate for a song is 4.213, indicating there are about 4 onsets per second.</p>
-                <p>The boxplot for the onset rate is marked by a very low outlier near 0 which is unsurprisingly No. 29 by BTS. Outside of No. 29, the remaining low outliers have an onset range from 2.18 to 2.84. Compared to high outliers, of which there are only six, there are many more low outliers. Of the high outliers, three of them are NewJeans songs: Super Shy, ETA, and How Sweet. How Sweet has the highest onset rate at 5.99.</p>
+                <p>The median onset rate for a song is 4.21, indicating there are about 4 onsets per second.</p>
+                <p>Onset rate varies from 2 to 6 onsets per second. Welcome by IZONE has the lowest onset rate with a value of 2.18. Overall, there are many more low outliers compared to high outliers, of which there are only six. Of the high outliers, three of them are NewJeans songs: Super Shy, ETA, and How Sweet. How Sweet has the highest onset rate at 5.99.</p>
               </div></aside>
           </div>
         </section>
@@ -53,8 +90,8 @@
           <div class="chart-grid audio-chart-grid">
             <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="danceability" data-title="Danceability" data-unit="" aria-label="Danceability"></div></div></article>
             <aside class="note-card audio-commentary" aria-label="Danceability commentary"><div class="note-text">
-                <p>Danceability is calculated via a Detrended Fluctuation Analysis (DFA) algorithm. The algorithm provides a higher score to songs that have consistent onsets and intensity. For example, Boompala by LE SSERAFIM has a danceability score of 1.9, the highest out of all 1,091 songs. The song is characterized by consistent percussive attacks that are transparent, helping to maintain the high energy of the song throughout. On the other hand, Passage by RIIZE has more unpredictable onsets and more varied intensity, resulting in a danceability score of 0.77.</p>
-                <p>The four songs with the highest danceability scores are all girl groups, but out of all 17 high outliers, there is an even split between guy and girl groups, 8 and 9 songs respectively.</p>
+                <p>Danceability is calculated via a Detrended Fluctuation Analysis (DFA) algorithm. The algorithm provides a higher score to songs that have consistent onsets and intensity. For example, Boompala by LE SSERAFIM has a danceability score of 1.9, the highest out of all 1,085 songs. The song is characterized by consistent percussive attacks that are transparent, helping to maintain the high energy of the song throughout. On the other hand, Passage by RIIZE has more unpredictable onsets and more varied intensity, resulting in a danceability score of 0.77.</p>
+                <p>The four songs with the highest danceability scores (> 1.6) are all girl groups. However, out of all 17 high outliers, there is an even split between guy and girl groups, 8 and 9 songs respectively.</p>
               </div></aside>
           </div>
         </section>
@@ -64,9 +101,9 @@
           <div class="chart-grid audio-chart-grid">
             <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_integrated" data-title="Integrated Loudness" data-unit="LUFS" aria-label="Integrated Loudness"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_loudness_range" data-title="Loudness Range" data-unit="LU" aria-label="Loudness Range"></div></div></article>
             <aside class="note-card audio-commentary" aria-label="Loudness commentary"><div class="note-text">
-                <p>The integrated loudness chart highlights the perceived audio loudness of a song in terms of loudness units full scale (LUFS). LUFS is used as it is a good indicator of how humans perceive loudness. One loudness unit (LU) equals one decibel in terms of signal energy change. Since it is a field recording of a bell, No. 29 by BTS is very quiet with a -19 LUFS. On the other hand, LALALILALA by APRIL, which has a -3.6 LUFS, is perceived to be much louder. The difference of 15.4 LUFS, or 15.4 decibels, means that LALALILALA is perceived to be about three times louder than No. 29.</p>
+                <p>The integrated loudness chart highlights the perceived audio loudness of a song in terms of loudness units full scale (LUFS). LUFS is used because it emulates how humans perceive loudness. One loudness unit (LU) equals one decibel. ASAP by NewJeans is the quietest song at -11.3 LUFS. On the other hand, LALALILALA by APRIL, which has a -3.6 LUFS, is perceived to be much louder. The difference of 8.7 LU, or 8.7 decibels, means that LALALILALA is perceived to be about 1.8 times louder than ASAP (A 10Db increase roughly doubles how loud a human ear perceives a noise). </p>
                 <p>The more mid-range frequencies are present, the smaller the LUFS, indicating that the song is perceived to be louder.</p>
-                <p>While the integrated loudness is looking at the entire song, the loudness range takes individual moments within a song and analyzes how much of a difference is present. Again No. 29 is an outlier, but this time the highest outlier with a loudness range of 25 LU. Overall, the outliers suggest there is much more variation within the song in terms of its perceived loudness, indicating there are likely sections which utilize less mid/high range frequencies.</p>
+                <p>While the integrated loudness is looking at the entire song, the loudness range takes individual moments within a song and analyzes how much of a difference is present. Passage by RIIZE has a loudness range value of 17.6 LU, the highest across all songs. Overall, the outliers suggest there is much more variation within the song in terms of its perceived loudness, indicating there are likely sections which utilize less mid/high range frequencies contrasted with sections with lots of mid/high range frequencies.</p>
               </div></aside>
           </div>
         </section>
@@ -136,17 +173,16 @@
           </div>
         </section>
         <template id="commentary-time-duration_sec">
-                <p>The median song length is 191 seconds.</p>
-                <p>The median song length is 191 seconds, and 50% of the songs are between 177 and 208 seconds long. When taking a look at the low outliers, the three shortest songs are interludes or intro tracks, establishing an album’s concept and often lead into the title track, hence their short length: Get up by NewJeans, Passage by Riize, and Welcome by IZ*ONE.</p>
-                <p>My World by ILLIT is the first low outlier that is an actual song with a length of 107 seconds. The longest song in the dataset is Last Dance by BigBang coming in at almost 5 minutes with a length of 280 seconds.</p>
+                <p>The median song length is 191 seconds, and 50% of the songs are between 177 and 208 seconds long. When taking a look at the low outliers, the three shortest songs are interludes or intro tracks. These songs establish an album’s concept and often lead into the title track, hence their short length: Get up by NewJeans, Passage by Riize, and Welcome by IZ*ONE.</p>
+                <p>My World by ILLIT is the first low outlier that is an actual song with a length of 107 seconds. The longest song in the dataset is Last Dance by BigBang with a duration of 280 seconds.</p>
         </template>
 
         <template id="commentary-time-beats_count">
-                <p>The distribution of the number of beats in a song is approximately normally distributed with a mean of 386.75 and a standard deviation of 92.42 beats. Essentia uses onsets in the song to estimate the timestamp of each beat in the song. Counting the number of timestamps returns the total number of beats.</p>
+                <p>The distribution of the number of beats in a song is approximately normally distributed with a mean of 387 beats and a standard deviation of 92. Essentia uses onsets to estimate the timestamp of each beat in the song. Counting the number of timestamps returns the total number of beats.</p>
         </template>
 
         <template id="commentary-time-tempo_bpm">
-                <p>The distribution of a song’s tempo is also approximately normal with a mean tempo of 121.54 and a standard deviation of 23.67. The majority of songs fall within a tempo range between allegretto and allegro. There are only a few songs that are adagio or vivace.</p>
+                <p>The distribution of a song’s tempo is also approximately normal with a mean tempo of 121 and a standard deviation of 24. The majority of songs fall within a tempo range between allegretto and allegro. About 57% of the songs in the dataset are within a tempo of 95-131 compared to the overall tempo range of 70 to 191.</p>
         </template>
 
         <template id="commentary-spectral-centroid-rolloff">
@@ -160,7 +196,7 @@
         </template>
       </main>
     </div>
-    <script src="static/js/essentia_exploratory.js?v=5"></script>
+    <script src="static/js/essentia_exploratory.js?v=6"></script>
     <script src="static/js/main.js?v=essentia-exploratory-1"></script>
   </body>
 </html>

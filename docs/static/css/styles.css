@@ -740,8 +740,27 @@ body[data-page="home"] .stat-card .metric-value-weeks {
 }
 
 .audio-commentary {
-  min-height: 340px;
+  min-height: 0;
   position: static;
+  max-height: min(var(--audio-chart-height, 560px), calc(100dvh - var(--audio-commentary-top, 100px) - 16px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: #8d8377 #e9dfd0;
+}
+
+.audio-commentary::-webkit-scrollbar { width: 10px; }
+.audio-commentary::-webkit-scrollbar-track { background: #e9dfd0; border-radius: 5px; }
+.audio-commentary::-webkit-scrollbar-thumb { background: #8d8377; border-radius: 5px; }
+.audio-commentary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (min-width: 1081px) {
+  .audio-commentary {
+    position: sticky;
+    top: var(--audio-commentary-top, 100px);
+  }
 }
 
 .audio-commentary .note-text > p,
@@ -769,6 +788,26 @@ body[data-page="home"] .stat-card .metric-value-weeks {
 
 .audio-intro ul ul {
   margin-top: 0.65em;
+}
+
+.audio-exclusions {
+  width: auto;
+  margin-top: 0.65em;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.audio-exclusions th,
+.audio-exclusions td {
+  padding: 0.2em 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.audio-exclusions th {
+  padding-right: 1.5ch;
 }
 
 .audio-boxplot {
