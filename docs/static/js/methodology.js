@@ -1,5 +1,5 @@
-/* HTML and the complete search index are built from data/audio_features.yaml.
-   Chart links are rendered by build_methodology.py from x-chart-links. */
+/* Search the displayed feature fields and their Essentia group context.
+   The shared calculation note is shown with matching frame-based groups. */
 (() => {
   const input = document.getElementById('dictionary-query');
   const clear = document.getElementById('clear-search');
@@ -8,7 +8,13 @@
   const frameNote = document.getElementById('frame-note');
   const normalize = value => value.normalize('NFKC').toLowerCase()
     .replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1').replace(/[–—−]/g, '-').replace(/[_\s]+/g, ' ').trim();
-  const index = rows.map(row => ({row, text: normalize(row.dataset.search)}));
+  const index = rows.map(row => {
+    const group = row.closest('.dictionary-group');
+    const context = [...group.querySelectorAll('.group-heading h3, .group-description')]
+      .map(element => element.textContent);
+    const fields = [...row.querySelectorAll('[data-label]')].map(cell => cell.textContent);
+    return {row, text: normalize([...fields, ...context].join(' '))};
+  });
 
   function filter() {
     const query = normalize(input.value);
