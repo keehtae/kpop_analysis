@@ -14,6 +14,15 @@
 .source-meta strong { font-family: var(--display); font-size: 1.5rem; font-weight: 400; margin-right: 4px; }
 .source-meta a { margin-left: auto; }
 .methodology-page a:not(.method-button):not(.permalink), [data-page="methodology"] .footer-panel a { text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 4px; }
+.methodology-navigation { margin-bottom: 32px; }
+.methodology-page .methodology-navigation a { text-decoration: none; }
+.methodology-navigation a:hover { background: var(--panel-strong); }
+.literature-review { margin-top: 48px; }
+.literature-review .note-card { position: static; }
+.literature-review-text { min-height: 160px; }
+.bibliography-title { font-family: var(--display); font-size: 1.6rem; font-weight: 400; margin: 32px 0 16px; }
+.bibliography-text { min-height: 80px; }
+.literature-review .note-text { margin: 0; }
 .dictionary-heading { margin-top: 0; }
 .dictionary-intro { max-width: 92ch; font-size: .94rem; }
 .dictionary-outline { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 24px 0; padding: 16px 0; }
@@ -54,7 +63,7 @@
 .empty-state h3 { font-family: var(--display); font-weight: 400; font-size: 1.8rem; color: var(--ink); }
 .methodology-status { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 36px; max-width: 90ch; color: var(--muted); line-height: 1.8; font-size: .85rem; }
 .methodology-status h2 { font-family: var(--display); font-size: 1.5rem; font-weight: 400; color: var(--ink); margin: 0; }
-#dictionary, .dictionary-group, [data-variable] { scroll-margin-top: 130px; }
+#dictionary, #literature-review, .dictionary-group, [data-variable] { scroll-margin-top: 130px; }
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link:focus { position: fixed; z-index: 50; top: 10px; left: 10px; background: var(--panel-strong); padding: 14px; }
 [data-page="methodology"] :focus-visible { outline: 2px solid #805b38; outline-offset: 4px; }
@@ -79,7 +88,7 @@
  .dictionary-table td::before { content: attr(data-label); display: block; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-size: .64rem; }
  .dictionary-table th[scope="row"] { padding-bottom: 12px; }
  .frame-note { padding: 24px 20px; }
- #dictionary, .dictionary-group, [data-variable] { scroll-margin-top: 220px; }
+ #dictionary, #literature-review, .dictionary-group, [data-variable] { scroll-margin-top: 220px; }
  .group-heading { padding: 18px; }
  .group-heading h3 { font-size: 1.35rem; }
 }

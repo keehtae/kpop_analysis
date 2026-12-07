@@ -30,22 +30,21 @@
 <main class="page-wrap methodology-page">
   <section class="hero methodology-hero" aria-labelledby="page-title">
     <article class="hero-copy">
-      <div class="eyebrow">Behind the measurements</div>
       <h1 class="page-title" id="page-title">Methodology</h1>
-      <p class="lede">From a song’s rhythmic pulse to its spectral detail. Explore the audio features, how they are calculated, and what their values mean.</p>
+      <p class="lede">The methodology page contains two sections: data dictionary and literature review. The data dictionary defines the various features and links to the Essentia page. The literature review provides insight into the various sources used as context for this capstone project, and explains how each source was used to help guide the research process</p>
       <a class="method-button" href="#dictionary">Explore the dictionary ↓</a>
     </article>
     <aside class="hero-panel source-panel" aria-labelledby="source-heading">
       <div>
-        <div class="eyebrow">One shared data source</div>
-        <h2 id="source-heading">Excel workbook</h2>
-        <p class="source-filename">Workbook filename and worksheet pending</p>
-        <p class="card-copy">All variables below share one Excel workbook. The filename and worksheet are awaiting confirmation.</p>
-        <p class="source-sheet">Worksheet: To be specified</p>
+        <h2 id="source-heading">Gold layer table</h2>
+        <p class="card-copy">All variables stem from the ______ table.</p>
       </div>
-      <div class="source-meta"><span><strong>37</strong> variables</span><span><strong>12</strong> groups</span><a href="data/audio_features.yaml" download>Download YAML ↓</a></div>
     </aside>
   </section>
+  <nav class="model-navigation methodology-navigation" aria-label="Methodology sections">
+    <a href="#dictionary">Data Dictionary</a>
+    <a href="#literature-review">Literature Review</a>
+  </nav>
   <section id="dictionary" aria-labelledby="dictionary-title">
     <div class="section-head dictionary-heading"><div><div class="eyebrow">Feature reference</div><h2 class="section-title" id="dictionary-title">Data dictionary</h2></div><span class="pill">Essentia · Song-level features</span></div>
     <p class="section-copy dictionary-intro">Read each feature by name, type, expected values, and description. Headings identify the Essentia functions that produce each group of measurements. Values describe units and expected ranges, rather than observed workbook statistics.</p>
@@ -166,6 +165,14 @@ Spectral, dissonance, and MFCC values are calculated via frames. Frames are comp
 <div class="group-heading"><h3><span>12</span> TonalExtractor</h3><a class="algorithm-reference" href="https://essentia.upf.edu/reference/std_TonalExtractor.html">Essentia reference ↗</a></div>
 <table class="dictionary-table"><caption class="sr-only">TonalExtractor variables</caption><colgroup><col class="col-name"><col class="col-type"><col class="col-values"><col class="col-description"></colgroup><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Values</th><th scope="col">Description</th></tr></thead><tbody><tr id="variable-chords_changes_rate" data-variable data-search="Chords_changes_rate number Real number The rate at which chords progress tonal  tonal TonalExtractor  False https://essentia.upf.edu/reference/std_TonalExtractor.html Excel (.xlsx)  Workbook filename and worksheet pending All variables below share one Excel workbook. The filename and worksheet are awaiting confirmation. "><th scope="row" data-label="Name"><code>Chords_changes_rate</code><a class="permalink" href="#variable-chords_changes_rate" aria-label="Permalink to Chords_changes_rate">#</a></th><td data-label="Type"><span class="type-tag">number</span></td><td data-label="Values">Real number</td><td data-label="Description">The rate at which chords progress</td></tr><tr id="variable-chords_number_rate" data-variable data-search="Chords_number_rate number Real number The ratio of different chords over the total number of chords in a progression tonal  tonal TonalExtractor  False https://essentia.upf.edu/reference/std_TonalExtractor.html Excel (.xlsx)  Workbook filename and worksheet pending All variables below share one Excel workbook. The filename and worksheet are awaiting confirmation. "><th scope="row" data-label="Name"><code>Chords_number_rate</code><a class="permalink" href="#variable-chords_number_rate" aria-label="Permalink to Chords_number_rate">#</a></th><td data-label="Type"><span class="type-tag">number</span></td><td data-label="Values">Real number</td><td data-label="Description">The ratio of different chords over the total number of chords in a progression</td></tr></tbody></table></section></div>
     <div id="no-results" class="empty-state" hidden><h3>No matching variables</h3><p>Try a broader term, such as “tempo”, “number”, or “spectral”, or clear the search.</p></div>
+  </section>
+  <section class="literature-review" id="literature-review" aria-labelledby="literature-review-title">
+    <div class="section-head"><h2 class="section-title" id="literature-review-title">Literature Review</h2></div>
+    <!-- Add literature review content in the paragraph below. -->
+    <div class="note-card literature-review-text"><p class="note-text">placeholder</p></div>
+    <h3 class="bibliography-title" id="bibliography-title">Bibliography</h3>
+    <!-- Add bibliography content in the paragraph below. -->
+    <div class="note-card bibliography-text" aria-labelledby="bibliography-title"><p class="note-text">placeholder</p></div>
   </section>
   <aside class="methodology-status"><h2>About these definitions</h2><p>Variable descriptions are reproduced as supplied by the project author. All songs are at 44.1kHz. The shared Excel workbook filename and worksheet are awaiting confirmation.</p><p>The current charts use chart-ranking data. Links to charts using these audio features will appear on variable names as those charts are added. The # beside each name links directly to its dictionary entry.</p></aside>
 </main>

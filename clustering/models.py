@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 FEATURE = "spectral_flux_mean"
 SETTINGS = dict(k_values=range(2, 11), seed=42, n_init=25, max_iter=300, tol=1e-8)
 
-
 def build_clustering_data(input_path=ROOT / "docs/data/essentia_and_rankings.json",
                           output_dir=ROOT / "docs/data/clustering", progress=False):
     input_path, output_dir = Path(input_path), Path(output_dir)
