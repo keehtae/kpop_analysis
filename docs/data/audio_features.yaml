@@ -111,8 +111,8 @@ tables:
   columns:
   - name: Duration_sec
     type: number
-    x-values: Real number · seconds
-    description: The duration of the song in seconds
+    x-values: Real number · Seconds
+    description: The duration of the song in seconds.
     x-group: duration
     x-chart-links: []
   - name: Beats_count
@@ -143,13 +143,13 @@ tables:
   - name: First_peak_spread
     type: number
     x-values: Real number
-    description: Standard deviation of the most likely bpm
+    description: Standard deviation of the most likely bpm.
     x-group: bpm
     x-chart-links: []
   - name: Second_peak_bpm
     type: number
     x-values: Real number · BPM
-    description: Second most likely predicted bpm of the song
+    description: Second most likely predicted bpm of the song.
     x-group: bpm
     x-chart-links: []
   - name: Second_peak_weight
@@ -162,19 +162,19 @@ tables:
   - name: Second_peak_spread
     type: number
     x-values: Real number
-    description: Standard deviation of the second most likely bpm
+    description: Standard deviation of the second most likely bpm.
     x-group: bpm
     x-chart-links: []
   - name: Bpm_histogram
     type: vector
-    x-values: vector
+    x-values: Vector
     description: A histogram where each index value corresponds with a bpm. Each element corresponds with
-      the confidence level of each bpm being the actual song’s bpm
+      the confidence level of each bpm being the actual song’s bpm.
     x-group: bpm
     x-chart-links: []
   - name: Onset_rate
     type: number
-    x-values: Real number · onsets per minute
+    x-values: Real number · Onsets per minute
     description: The number of onsets per minute. An onset refers to the attack of a musical/percussive
       note.
     x-group: onset
@@ -200,8 +200,6 @@ tables:
       and 10th percentile loudness values.
     x-group: loudness
     x-chart-links: []
-    x-aliases:
-    - Loudness_ebu128_loundess_range
   - name: Spectral_centroid_mean
     type: number
     x-values: Real number · Hz
@@ -256,91 +254,91 @@ tables:
     x-chart-links: []
   - name: MFCC_mean_1
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_2
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_3
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_4
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_5
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_6
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_7
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_8
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_9
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_10
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_11
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_12
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
     x-chart-links: []
   - name: MFCC_mean_13
     type: number
-    x-values: Real number · no fixed range
+    x-values: Real number · No Fixed Range
     description: MFCC_mean_# refer to the average mel frequency cepstrum coefficients across the entire
       song.
     x-group: mfcc
@@ -348,12 +346,12 @@ tables:
   - name: Chords_changes_rate
     type: number
     x-values: Real number
-    description: The rate at which chords progress
+    description: The rate at which chords progress.
     x-group: tonal
     x-chart-links: []
   - name: Chords_number_rate
     type: number
     x-values: Real number
-    description: The ratio of different chords over the total number of chords in a progression
+    description: The ratio of different chords over the total number of chords in a progression.
     x-group: tonal
     x-chart-links: []
