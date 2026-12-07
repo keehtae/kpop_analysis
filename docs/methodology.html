@@ -42,7 +42,7 @@
     <div class="section-head dictionary-heading"><div><div class="eyebrow">Feature reference</div><h2 class="section-title" id="dictionary-title">Data dictionary</h2></div><span class="pill">Essentia · Song-level features</span></div>
     <p class="section-copy dictionary-intro">The dictionary is organized as follows: feature by name, type, expected values, and description. Values describe units and expected ranges. Use the search bar to find all variables associated with a specfic keyword.</p>
     <details class="dictionary-outline"><summary>Browse the 12 feature groups</summary><nav aria-label="Feature groups"><a href="#group-duration">Song duration <span>01</span></a><a href="#group-rhythm">RhythmExtractor2013 <span>02</span></a><a href="#group-bpm">BpmHistogramDescriptors <span>07</span></a><a href="#group-onset">OnsetRate <span>01</span></a><a href="#group-danceability">Danceability <span>01</span></a><a href="#group-loudness">LoudnessEBUR128 <span>02</span></a><a href="#group-centroid">Centroid <span>02</span></a><a href="#group-flux">Flux <span>02</span></a><a href="#group-rolloff">Rolloff <span>02</span></a><a href="#group-dissonance">Dissonance <span>02</span></a><a href="#group-mfcc">MFCC <span>01</span></a><a href="#group-tonal">TonalExtractor <span>02</span></a></nav></details>
-    <div class="dictionary-search" hidden>
+    <div class="dictionary-search">
       <label for="dictionary-query">Search every field</label>
       <div class="search-input-row"><input id="dictionary-query" type="search" placeholder="Try brightness, 0 - 1, LUFS, or MFCC…" aria-describedby="search-help" autocomplete="off"><button type="button" id="clear-search">Clear search</button></div>
       <div class="search-meta"><p id="search-help">Search names, types, values, descriptions, and Essentia functions.</p><p id="search-count" role="status" aria-live="polite" aria-atomic="true">25 of 25 variables</p></div>
@@ -101,6 +101,6 @@ Spectral, dissonance, and MFCC values are calculated via frames. Frames are comp
 <footer class="site-footer"><div class="footer-panel">Dictionary structure inspired by the <a href="https://data-dict.tidyverse.org/examples/elevators.html">tidyverse elevators example ↗</a>. Algorithm references accompany each feature group.</div></footer>
 </div>
 <script src="static/js/main.js"></script>
-<script src="static/js/methodology.js"></script>
+<script src="static/js/methodology.js?v=search-fields-2"></script>
 </body>
 </html>
