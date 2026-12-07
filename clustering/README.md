@@ -1,9 +1,12 @@
 # Clustering
 
-One model uses `spectral_centroid_stdev`; change `FEATURE` in `models.py` to edit it.
+One model uses `spectral_flux_mean`; change `FEATURE` in `models.py` to edit it.
 Model names, page headings and chart labels follow the configured feature.
 The Models page switches between all songs and a one-pass 1.5-IQR outlier filter.
-It uses a 1D cluster plot, with the existing distributions, K diagnostics and tables.
+Single-variable models use a ridgeline cluster plot with Gaussian density curves,
+song marks and centroid diamonds. The plot supports original and standardized
+values. K selection sums the silhouette and Davies–Bouldin ranks, breaking ties
+by choosing the smaller K; the textbox below the diagnostics explains each run.
 
 From the repository root:
 

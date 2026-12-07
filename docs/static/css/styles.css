@@ -790,26 +790,6 @@ body[data-page="home"] .stat-card .metric-value-weeks {
   margin-top: 0.65em;
 }
 
-.audio-exclusions {
-  width: auto;
-  margin-top: 0.65em;
-  border-collapse: collapse;
-  font: inherit;
-}
-
-.audio-exclusions th,
-.audio-exclusions td {
-  padding: 0.2em 0;
-  text-align: left;
-  vertical-align: top;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.audio-exclusions th {
-  padding-right: 1.5ch;
-}
-
 .audio-boxplot {
   min-height: 300px;
 }

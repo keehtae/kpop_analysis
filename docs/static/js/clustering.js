@@ -112,8 +112,8 @@
       ...Object.fromEntries(state.report.features.map((feature, j) => [feature, points.original[index][j]])),
       distance_to_centroid: points.distance[index], silhouette: points.silhouette[index]}));
     return {...result, assignments, centroids: result[`centroids_${select(state, "centroid-scale").value}`],
-      diagnostics: [{k: 1, inertia: result.baseline_inertia, silhouette: null, davies_bouldin: null, rank_sum: null, used_for_final_model: false},
-        ...result.diagnostics.map((row) => ({...row, used_for_final_model: row.k === result.k_used}))],
+      diagnostics: [{k: 1, inertia: result.baseline_inertia, silhouette: null, davies_bouldin: null, rank_sum: null},
+        ...result.diagnostics],
       outlier_fences: state.report.outlier_fences, removed_songs: state.report.removed_songs};
   }
 
@@ -164,30 +164,89 @@
       {...layout("Boxplot"), showlegend: false, xaxis: axis(label(feature)), yaxis: {...axis(), visible: false}});
   }
 
+  function ridgeplot(state) {
+    const result = run(state), points = result.points, scale = select(state, "scale").value;
+    const colored = select(state, "color").value === "clusters", feature = state.report.features[0];
+    const title = label(feature) + (scale === "standardized" ? " (z-score)" : "");
+    const values = points[scale].map((row) => row[0]);
+    const minimum = Math.min(...values), maximum = Math.max(...values), span = maximum - minimum || 1;
+    const groups = result.cluster_summary.map(({cluster}) => {
+      const indices = points.cluster.flatMap((value, i) => value === cluster ? [i] : []);
+      const mean = indices.reduce((sum, i) => sum + values[i], 0) / indices.length;
+      const variance = indices.reduce((sum, i) => sum + (values[i] - mean) ** 2, 0) / Math.max(1, indices.length - 1);
+      const bandwidth = Math.max(1.06 * Math.sqrt(variance) * indices.length ** (-.2), span / 200);
+      return {cluster, indices, bandwidth};
+    });
+    const padding = 3 * Math.max(...groups.map((group) => group.bandwidth));
+    const x = Array.from({length: 256}, (_, i) => minimum - padding + (span + 2 * padding) * i / 255);
+    for (const group of groups) {
+      group.density = x.map((value) => group.indices.reduce((sum, i) =>
+        sum + Math.exp(-.5 * ((value - values[i]) / group.bandwidth) ** 2), 0) /
+        (group.indices.length * group.bandwidth * Math.sqrt(2 * Math.PI)));
+    }
+    const peak = Math.max(...groups.flatMap((group) => group.density)), traces = [];
+    groups.forEach(({cluster, indices, density}, row) => {
+      const color = colored ? colors[(cluster - 1) % colors.length] : muted;
+      const name = `Cluster ${cluster} (n=${indices.length})`, base = row + 1;
+      traces.push({type: "scatter", mode: "lines", name, showlegend: false,
+        x: [x[0], ...x, x[x.length - 1]], y: [base, ...density.map((value) => base + .8 * value / peak), base],
+        fill: "toself", line: {color, width: 2},
+        customdata: [0, ...density, 0],
+        hovertemplate: `${name}<br>${title}: %{x:.5g}<br>Density: %{customdata:.5g}<extra></extra>`});
+      traces.push({type: "scatter", mode: "markers", showlegend: false,
+        x: indices.map((i) => values[i]), y: indices.map(() => base),
+        customdata: indices.map((i) => [points.songs[i].song, points.songs[i].artist]),
+        marker: {symbol: "line-ns", size: 6, opacity: .35, color},
+        hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${title}: %{x:.5g}<br>Cluster ${cluster}<extra></extra>`});
+      if (colored) traces.push({type: "scatter", mode: "markers", showlegend: false,
+        x: [result[`centroids_${scale}`].find((centroid) => centroid.cluster === cluster)[feature]], y: [base],
+        marker: {size: 11, symbol: "diamond", color, line: {color: ink, width: 2}},
+        hovertemplate: `Centroid ${cluster}<br>${title}: %{x:.5g}<extra></extra>`});
+    });
+    $(state.root, '[data-chart="scatter"]').setAttribute("aria-label", `${state.report.name}: ridgeline distributions by cluster`);
+    draw(state, "scatter", traces, {...layout(`${state.report.name} by Cluster · Ridgeline`),
+      margin: {l: 135, r: 20, t: 55, b: 65}, xaxis: axis(title),
+      yaxis: {...axis(), tickmode: "array", tickvals: groups.map((_, i) => i + 1),
+        ticktext: groups.map(({cluster, indices}) => `Cluster ${cluster} (n=${indices.length})`),
+        range: [.75, groups.length + 1], showgrid: false, zeroline: false},
+      uirevision: `${state.dataset}-${scale}-ridge`});
+  }
+
   function scatterplot(state) {
+    if (state.report.features.length === 1) { ridgeplot(state); return; }
     const result = run(state), points = result.points, scale = select(state, "scale").value;
     const values = points[scale], colored = select(state, "color").value === "clusters";
     const feature = state.report.features[0], title = label(feature) + (scale === "standardized" ? " (z-score)" : "");
+    const secondFeature = state.report.features[1];
+    const secondTitle = label(secondFeature) + (scale === "standardized" ? " (z-score)" : "");
     const traces = [];
     for (const cluster of result.cluster_summary.map((row) => row.cluster)) {
       const indices = points.cluster.flatMap((value, index) => value === cluster ? [index] : []);
       const color = colored ? colors[(cluster - 1) % colors.length] : muted;
       traces.push({type: "scatter", mode: "markers", name: `Cluster ${cluster} (n=${indices.length})`,
-        x: indices.map((i) => values[i][0]), y: indices.map(() => cluster),
+        x: indices.map((i) => values[i][0]), y: indices.map((i) => values[i][1]),
         customdata: indices.map((i) => [points.songs[i].song, points.songs[i].artist]),
         marker: {size: 6, opacity: .55, color}, showlegend: false,
-        hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${title}: %{x:.5g}<br>Cluster %{y}<extra></extra>`});
+        hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${title}: %{x:.5g}<br>${secondTitle}: %{y:.5g}<br>Cluster ${cluster}<extra></extra>`});
       if (colored) traces.push({type: "scatter", mode: "markers", showlegend: false,
-        x: [result[`centroids_${scale}`].find((row) => row.cluster === cluster)[feature]], y: [cluster],
+        x: [result[`centroids_${scale}`].find((row) => row.cluster === cluster)[feature]],
+        y: [result[`centroids_${scale}`].find((row) => row.cluster === cluster)[secondFeature]],
         marker: {size: 13, symbol: "diamond", color, line: {color: ink, width: 2}},
         hovertemplate: `Centroid ${cluster}<br>${title}: %{x:.5g}<extra></extra>`});
     }
     draw(state, "scatter", traces, {...layout(`${state.report.name} by Cluster`),
-      xaxis: axis(title), yaxis: {...axis("Cluster"), dtick: 1}, uirevision: `${state.dataset}-${scale}`});
+      xaxis: axis(title), yaxis: axis(secondTitle), uirevision: `${state.dataset}-${scale}`});
   }
 
   function diagnostics(state) {
     const result = run(state), ks = result.diagnostics.map((row) => row.k);
+    const bestRank = Math.min(...result.diagnostics.map((row) => row.rank_sum));
+    const tied = result.diagnostics.filter((row) => row.rank_sum === bestRank);
+    const explanation = "K is selected by adding the silhouette rank (higher score is better) and Davies–Bouldin rank (lower score is better). ";
+    $(state.root, "[data-k-selection-note]").textContent = explanation + (tied.length > 1
+      ? `${tied.map((row) => `K=${row.k}`).join(" and ")} tie at a rank sum of ${number(bestRank)}; the smaller K breaks the tie, choosing K=${result.suggested_k}.`
+      : `K=${result.suggested_k} has the lowest rank sum (${number(bestRank)}).`) +
+      (result.k_override == null ? "" : ` This run manually uses K=${result.k_used}.`);
     for (const metric of ["inertia", "silhouette", "davies_bouldin"]) {
       const withBaseline = metric === "inertia", x = withBaseline ? [1, ...ks] : ks;
       const y = withBaseline ? [result.baseline_inertia, ...result.diagnostics.map((row) => row[metric])] : result.diagnostics.map((row) => row[metric]);
@@ -294,7 +353,7 @@
       const saved = await fetchJson(`data/clustering/combinations_${root.dataset.ranking}.json`);
       renderTable($(root, "[data-ranking-table]"), saved.rows);
       const ks = saved.settings.k_values;
-      status.textContent = `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · ${number(saved.rows[0].n_songs)} songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
+      status.textContent = `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · Current model dataset: 1,085 songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
       const button = $(root, "[data-ranking-download]"); button.disabled = false;
       button.addEventListener("click", () => csvDownload(saved.rows, `combinations-${root.dataset.ranking}.csv`));
     } catch (error) { status.textContent = "Saved rankings could not be loaded."; }

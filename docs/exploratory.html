@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exploratory | K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-6" />
+    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-7" />
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   </head>
   <body data-page="exploratory">
@@ -31,36 +31,14 @@
           <div class="note-text">
             <ul>
               <li>The following songs have been removed for analysis and model usage for the following reasons:
-                <div class="table-scroll">
-                  <table class="audio-exclusions" aria-label="Removed songs and reasons">
-                    <tbody>
-                      <tr>
-                        <th scope="row">BTS No. 29:</th>
-                        <td>Field recording of a bell</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">BTS Skit:</th>
-                        <td>Verbal track</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">BTS Permission to Dance:</th>
-                        <td>Incorrect version</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Hearts2Hearts — ICONIC HEART:</th>
-                        <td>Incorrect version</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Seungmin / Stray Kids — Here Always:</th>
-                        <td>Song unavailable</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">SHINee - Poet | Artist:</th>
-                        <td>Song unavailable</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                <ul>
+                  <li>BTS No. 29: Field recording of a bell</li>
+                  <li>BTS Skit: Verbal track</li>
+                  <li>BTS Permission to Dance: Incorrect version</li>
+                  <li>Hearts2Hearts — ICONIC HEART: Incorrect version</li>
+                  <li>Seungmin / Stray Kids — Here Always: Song unavailable</li>
+                  <li>SHINee - Poet | Artist: Song unavailable</li>
+                </ul>
               </li>
             </ul>
           </div>
@@ -101,9 +79,9 @@
           <div class="chart-grid audio-chart-grid">
             <article class="chart-card"><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_integrated" data-title="Integrated Loudness" data-unit="LUFS" aria-label="Integrated Loudness"></div></div><div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="loudness_ebu128_loudness_range" data-title="Loudness Range" data-unit="LU" aria-label="Loudness Range"></div></div></article>
             <aside class="note-card audio-commentary" aria-label="Loudness commentary"><div class="note-text">
-                <p>The integrated loudness chart highlights the perceived audio loudness of a song in terms of loudness units full scale (LUFS). LUFS is used because it emulates how humans perceive loudness. One loudness unit (LU) equals one decibel. ASAP by NewJeans is the quietest song at -11.3 LUFS. On the other hand, LALALILALA by APRIL, which has a -3.6 LUFS, is perceived to be much louder. The difference of 8.7 LU, or 8.7 decibels, means that LALALILALA is perceived to be about 1.8 times louder than ASAP (A 10Db increase roughly doubles how loud a human ear perceives a noise). </p>
-                <p>The more mid-range frequencies are present, the smaller the LUFS, indicating that the song is perceived to be louder.</p>
-                <p>While the integrated loudness is looking at the entire song, the loudness range takes individual moments within a song and analyzes how much of a difference is present. Passage by RIIZE has a loudness range value of 17.6 LU, the highest across all songs. Overall, the outliers suggest there is much more variation within the song in terms of its perceived loudness, indicating there are likely sections which utilize less mid/high range frequencies contrasted with sections with lots of mid/high range frequencies.</p>
+                <p>The integrated loudness chart highlights the perceived audio loudness of a song in terms of loudness units full scale (LUFS). LUFS is used because it emulates how humans perceive loudness and is an absolute loudness metric. One loudness unit (LU) equals one decibel. ASAP by NewJeans is the quietest song at -11.3 LUFS. On the other hand, LALALILALA by APRIL, which has a -3.6 LUFS, is perceived to be much louder. The difference of 8.7 LU, or 8.7 decibels, means that LALALILALA is perceived to be about 1.8 times louder than ASAP (A 10Db increase roughly doubles how loud a human ear perceives a noise). </p>
+                <p>The more mid/high-range frequencies are present (i.e. vocals, electric guitar riffs, high hat hits), the smaller the LUFS, indicating that the song is perceived to be louder.</p>
+                <p>While the integrated loudness is looking at the entire song, the loudness range takes individual moments within a song and analyzes how much of a difference is present. Hence, the unit is Loudness Unit (LU) instead of LUFS. Passage by RIIZE has a loudness range value of 17.6 LU, the highest across all songs. Overall, the outliers suggest there is much more variation within the song in terms of its perceived loudness, indicating there are likely sections which utilize less mid/high range frequencies contrasted with sections with lots of mid/high range frequencies.</p>
               </div></aside>
           </div>
         </section>
