@@ -794,7 +794,7 @@ body[data-page="home"] .stat-card .metric-value-weeks {
   width: auto;
   margin-top: 0.65em;
   border-collapse: collapse;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: inherit;
 }
 
 .audio-exclusions th,
