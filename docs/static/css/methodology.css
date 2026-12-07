@@ -43,7 +43,6 @@
 .dictionary-table th[scope="row"] { font-weight: 400; }
 .dictionary-table code { font: inherit; }
 .dictionary-table tbody tr:hover { background: rgba(255,253,249,.85); }
-.dictionary-table tbody tr:target { background: #efe1cf; }
 .type-tag { font: inherit; color: var(--muted); }
 .chart-reference { display: block; margin-top: 8px; }
 .frame-note { border-left: 3px solid var(--accent); background: #eee4d6; padding: 26px 30px; margin: 4px 0 30px; }
