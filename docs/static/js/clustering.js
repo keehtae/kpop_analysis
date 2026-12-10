@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const colors = ["#111111", "#a67c52", "#6f675d", "#d0ab7a", "#8d8377", "#c9c0b3", "#4d6656", "#647b8c", "#8c6070", "#967c43"];
+  const popularityColors = ["#3f7685", "#bb6f5a", "#6f8651", "#917299", "#c59b42", "#536b9a", "#9b627e", "#508576", "#aa854f", "#737c8a"];
   const ink = "#111111", accent = "#a67c52", muted = "#676158", line = "#d6cdc0";
   const body = "Avenir Next, Helvetica Neue, Segoe UI, sans-serif";
   const display = "Baskerville, Iowan Old Style, Palatino Linotype, Times New Roman, serif";
@@ -315,13 +316,43 @@
     draw(state, "profile-boxes", boxes, {...layout("Boxplots by Cluster"), xaxis: {...axis("Cluster"), type: "category"}, yaxis: axis(label(feature))});
   }
 
+  function popularityDistribution(state) {
+    const result = run(state), points = result.points, popularity = points.mean_popularity || [];
+    const values = popularity.filter(Number.isFinite);
+    const options = {...layout(""), margin: {l: 65, r: 20, t: 20, b: 125},
+      barmode: "overlay", bargap: 0, xaxis: {...axis("Mean Popularity"), tickformat: "~s"},
+      yaxis: {...axis("Density"), rangemode: "tozero", exponentformat: "e"},
+      legend: {orientation: "h", x: 0, y: -.22, font: {size: 14}, itemclick: "toggle", itemdoubleclick: "toggleothers"},
+      uirevision: `popularity-${state.dataset}`};
+    if (!values.length) {
+      draw(state, "popularity-distribution", [], {...options, annotations: [{
+        x: .5, y: .5, xref: "paper", yref: "paper", showarrow: false, text: "No mean popularity values available."}]});
+      return;
+    }
+    const minimum = Math.min(...values), maximum = Math.max(...values), bins = 25;
+    const start = minimum === maximum ? minimum - .5 : minimum;
+    const width = (maximum === minimum ? 1 : maximum - minimum) / bins;
+    const x = Array.from({length: bins}, (_, i) => start + (i + .5) * width);
+    const traces = result.cluster_summary.map(({cluster}) => {
+      const group = popularity.filter((value, i) => points.cluster[i] === cluster && Number.isFinite(value));
+      const counts = Array(bins).fill(0);
+      for (const value of group) counts[Math.max(0, Math.min(bins - 1, Math.floor((value - start) / width)))]++;
+      return {type: "bar", name: `Cluster ${cluster} (n=${group.length})`, legendgroup: String(cluster),
+        x, y: counts.map((count) => group.length ? count / (group.length * width) : 0), width,
+        marker: {color: popularityColors[(cluster - 1) % popularityColors.length]}, opacity: .55,
+        customdata: counts.map((count, i) => [start + i * width, start + (i + 1) * width, count, group.length ? count / group.length : 0]),
+        hovertemplate: "Mean popularity: %{customdata[0]:,.0f}–%{customdata[1]:,.0f}<br>Density: %{y:.3e}<br>Songs: %{customdata[2]}<br>Share: %{customdata[3]:.1%}<extra>%{fullData.name}</extra>"};
+    });
+    draw(state, "popularity-distribution", traces, options);
+  }
+
   async function render(state) {
     state.pending = []; state.tables = tableData(state); metrics(state);
     state.root.querySelectorAll("[data-model-table]").forEach((host) => {
       if (host.dataset.modelTable !== "assignments") renderTable(host, state.tables[host.dataset.modelTable]);
     });
     assignmentsTable(state); distributions(state); scatterplot(state);
-    diagnostics(state); clusterCharts(state); profiles(state);
+    diagnostics(state); clusterCharts(state); profiles(state); popularityDistribution(state);
     const p = state.report.preprocessing;
     $(state.root, "[data-preprocessing]").textContent = `Input: ${number(p.input_songs)} · Invalid feature rows: ${number(p.invalid_rows)} · Repeated feature rows: ${number(p.duplicate_feature_rows)} · IQR outliers: ${number(state.report.removed_songs.length)}`;
     await Promise.all(state.pending);
@@ -365,7 +396,8 @@
       const saved = await fetchJson(`data/clustering/combinations_${root.dataset.ranking}.json`);
       renderTable($(root, "[data-ranking-table]"), saved.rows);
       const ks = saved.settings.k_values;
-      status.textContent = `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · Current model dataset: 1,085 songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
+      status.textContent = root.dataset.ranking === "100k" ? "K=2-8" :
+        `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · Current model dataset: 1,085 songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
       const button = $(root, "[data-ranking-download]"); button.disabled = false;
       button.addEventListener("click", () => csvDownload(saved.rows, `combinations-${root.dataset.ranking}.csv`));
     } catch (error) { status.textContent = "Saved rankings could not be loaded."; }

@@ -7,6 +7,9 @@ Single-variable models use a ridgeline cluster plot with Gaussian density curves
 song marks and centroid diamonds. The plot supports original and standardized
 values. K selection sums the silhouette and Davies–Bouldin ranks, breaking ties
 by choosing the smaller K; the textbox below the diagnostics explains each run.
+Below Song Assignments, overlaid density histograms compare `mean_popularity`
+across clusters. Click a legend entry to hide/show a cluster, or double-click
+to isolate it. Popularity is carried as aligned display data, not used to fit K-means.
 
 From the repository root:
 
@@ -27,7 +30,8 @@ Website visits read the saved rankings; normal model/data builds leave them unch
 Use `--search spectral --save` to refresh just the faster spectral search.
 Both combination searches test K=2–8; the 100K search allows 1–27 features per combination.
 Rank 1 is best. Both tables include silhouette/DB ranks, their sum and alternate K choices.
-Add commentary in the empty `.note-text` paragraphs in `docs/models.html`.
+Replace the heading placeholders in `.note-text` paragraphs in `docs/models.html`
+to add commentary.
 
 To rebuild Silver and Gold after quality-rule changes:
 

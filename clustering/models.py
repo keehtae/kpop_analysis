@@ -31,6 +31,12 @@ def build_clustering_data(input_path=ROOT / "docs/data/essentia_and_rankings.jso
         staging = Path(temporary)
         analysis = KMeansAnalysis([FEATURE], **SETTINGS)
         report = analysis.run(rows, name)
+        # Popularity describes the fitted clusters; it is not a clustering feature.
+        for result in report["runs"].values():
+            result["points"]["mean_popularity"] = [
+                rows[song["song_id"] - 1].get("mean_popularity")
+                for song in result["points"]["songs"]
+            ]
         analysis.save(report, staging / "model_1.json")
         if progress:
             for dataset, result in report["runs"].items():
