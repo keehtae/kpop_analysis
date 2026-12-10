@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clustering Models | K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=clustering-3" />
+    <link rel="stylesheet" href="static/css/styles.css?v=clustering-4" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=10" defer></script>
+    <script src="static/js/clustering.js?v=11" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -54,73 +54,74 @@
           <p class="section-copy model-status" data-model-status role="status">Loading…</p>
           <div class="model-results" hidden>
             <div class="model-metrics" data-model-metrics></div>
-          <section class="model-output model-wide-output">
-            <div class="section-head"><h3 class="section-title model-output-title">Descriptive Statistics</h3><button type="button" class="model-download" data-download="descriptive">Download CSV</button></div>
-            <article class="table-panel"><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="descriptive" ></table></div></article>
-              <!-- Model: add descriptive commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="descriptive commentary"><p class="note-text">Descriptive Statistics</p></aside>
-          </section>
             <section class="model-output">
               <div class="section-head"><h3 class="section-title model-output-title">Feature Distributions</h3></div>
               <div class="chart-grid model-chart-grid"><article class="chart-card">
 
                 <div class="model-chart" data-chart="histogram" aria-label="Model feature histogram"></div>
                 <div class="model-chart model-short-chart" data-chart="boxplot" aria-label="Model feature boxplot"></div>
+                <div class="model-distribution-statistics">
+                  <div class="section-head"><h4>Descriptive Statistics</h4><button type="button" class="model-download" data-download="descriptive">Download CSV</button></div>
+                  <div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="descriptive"></table></div>
+                </div>
               </article>
               <!-- Model: add distributions commentary in the paragraph below. -->
-              <aside class="note-card model-commentary" aria-label="distributions commentary"><p class="note-text">Feature Distributions</p></aside>
+              <aside class="note-card model-commentary" aria-label="distributions commentary"><p class="note-text">The distribution of spectral flux mean is approximately normal. The mean and median are nearly identical with only a 0.001 difference. As seen in the boxplot, there are only a handful of outliers, with slightly more low outliers. 50% of the songs have a spectral flux mean between 0.24 and 0.30.</p></aside>
               </div>
-            </section>
-            <section class="model-output model-wide-output">
-              <div class="section-head"><h3 class="section-title model-output-title">Cluster Plot</h3></div>
-              <article class="chart-card">
-                <div class="model-controls">
-                  <label class="model-control">Values<select data-control="scale"><option value="standardized">Standardized</option><option value="original">Original values</option></select></label>
-                  <label class="model-control">Color<select data-control="color"><option value="clusters">Clusters</option><option value="unclustered">Uncolored</option></select></label>
-
-                </div>
-                <p class="section-copy model-scale-note">K-means is fitted on standardized values. The values selector changes the plot coordinates only.</p>
-                <div class="model-chart model-scatter" data-chart="scatter" aria-label="Feature by cluster"></div>
-              </article>
-              <!-- Model: add scatterplots commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="scatterplots commentary"><p class="note-text">Cluster Plot</p></aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">K Selection</h3><button type="button" class="model-download" data-download="diagnostics">Download CSV</button></div>
               <article class="chart-card"><div class="model-diagnostics"><div class="model-chart model-short-chart" data-chart="inertia" aria-label="Model inertia"></div><div class="model-chart model-short-chart" data-chart="silhouette" aria-label="Model silhouette scores"></div><div class="model-chart model-short-chart" data-chart="davies_bouldin" aria-label="Model Davies Bouldin scores"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="diagnostics" ></table></div></article>
               <!-- Model: add k selection commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="k selection commentary"><p class="note-text" data-k-selection-note>K Selection</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="k selection commentary">
+                <p class="note-text">When examining the silhouette and Davies-Bouldin charts, K = 5 is not the optimized K. However, in both instances it is the second best choice. In terms of inertia, K = 5 is the optimal selection. Overall, there is minimal difference in silhouette score for the various values of K as the range is only 0.0227. On the other hand, there is greater variation in values for Davies-Bouldin as it has a range of 0.1233.</p>
+                <p class="note-text">While both K = 5 and K = 6 have the same combined rank, K = 5 is chosen because it is the smaller value. Moreover, the differences in silhouette and davies-bouldin values are minimal.</p>
+              </aside>
             </section>
             <section class="model-output">
               <div class="section-head"><h3 class="section-title model-output-title">Cluster Counts by K</h3></div>
               <div class="chart-grid model-chart-grid"><article class="chart-card"><div class="model-chart model-counts" data-chart="candidate-sizes" aria-label="Model cluster counts for each K"></div><details class="model-details"><summary>Cluster Counts Table</summary><button type="button" class="model-download" data-download="candidate_cluster_sizes">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="candidate_cluster_sizes" ></table></div></details></article>
               <!-- Model: add cluster counts commentary in the paragraph below. -->
-              <aside class="note-card model-commentary" aria-label="cluster counts commentary"><p class="note-text">Cluster Counts by K</p></aside>
+              <aside class="note-card model-commentary" aria-label="cluster counts commentary"><p class="note-text">The heatmap highlights the number of songs in each cluster starting from K=2-8. As the box becomes darker, this indicates that the cluster has more songs. K=2 has the most evenly split clusters with only a difference of 29 songs. Unsurprisingly, as K increases, the likelihood that a cluster contains a small proportion of the song increases; however, the smallest cluster still contains 25 songs and this is associated with K=10.</p></aside>
               </div>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Cluster Profiles</h3></div>
               <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="centroid-heatmap" aria-label="Model standardized centroids"></div><div class="model-chart" data-chart="cluster-sizes" aria-label="Model cluster sizes"></div></div></article>
+              <article class="chart-card model-profile-ridge">
+                <div class="model-controls">
+                  <label class="model-control">Values<select data-control="scale"><option value="standardized">Standardized</option><option value="original">Original values</option></select></label>
+                  <label class="model-control">Color<select data-control="color"><option value="clusters">Clusters</option><option value="unclustered">Uncolored</option></select></label>
+                </div>
+                <p class="section-copy model-scale-note">K-means is fitted on standardized values. The values selector changes the plot coordinates only.</p>
+                <div class="model-chart model-scatter" data-chart="scatter" aria-label="Feature by cluster"></div>
+              </article>
               <!-- Model: add cluster profiles commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary"><p class="note-text">Cluster Profiles</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary"><p class="note-text">The heatmap and the bar chart provide greater insight into the breakdown of how the clusters were formed. Clusters 2 and 5 are the largest clusters with 330 and 355 songs respectively. Moreover, they are also the two clusters with an absolute mean z-score value below 1. Clusters 1 and 4 are similar in size as well with 185 and 159 songs respectively. Both have absolute mean z-scores between 1-2. Cluster 5 has an absolute mean z-score value of -2.28 and it only has 56 songs. The breakdown of the number of songs follows the empirical rule. Therefore the clusters with the larger absolute mean z-score have less songs. This relationship is more clearly seen in the ridge plot where the concentration of songs within each cluster is more clearly seen.</p></aside>
             </section>
           <section class="model-output model-wide-output">
-            <div class="section-head"><h3 class="section-title model-output-title">Cluster Summary</h3><button type="button" class="model-download" data-download="cluster_summary">Download CSV</button></div>
-            <article class="table-panel"><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="cluster_summary" ></table></div></article>
-              <!-- Model: add cluster_summary commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster_summary commentary"><p class="note-text">Cluster Summary</p></aside>
-          </section>
-          <section class="model-output model-wide-output">
-            <div class="section-head"><h3 class="section-title model-output-title">Centroids</h3><button type="button" class="model-download" data-download="centroids">Download CSV</button></div>
-            <article class="table-panel"><label class="model-control">Values<select data-control="centroid-scale"><option value="standardized">Standardized</option><option value="original">Original values</option></select></label><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="centroids" ></table></div></article>
-              <!-- Model: add centroids commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="centroids commentary"><p class="note-text">Centroids</p></aside>
+            <div class="section-head"><h3 class="section-title model-output-title">Cluster Summary and Centroids</h3></div>
+            <div class="model-summary-tables">
+              <article class="table-panel">
+                <div class="section-head"><h4>Cluster Summary</h4><button type="button" class="model-download" data-download="cluster_summary">Download CSV</button></div>
+                <div class="table-scroll model-table-scroll"><table class="data-table" data-model-table="cluster_summary"></table></div>
+              </article>
+              <article class="table-panel">
+                <div class="section-head"><h4>Centroids</h4><button type="button" class="model-download" data-download="centroids">Download CSV</button></div>
+                <label class="model-control">Values<select data-control="centroid-scale"><option value="standardized">Standardized</option><option value="original">Original values</option></select></label>
+                <div class="table-scroll model-table-scroll"><table class="data-table" data-model-table="centroids"></table></div>
+              </article>
+            </div>
+            <aside class="note-card model-commentary model-commentary-below" aria-label="cluster summary and centroids commentary">
+              <p class="note-text">The cluster summary provides information regarding each individual cluster. The mean silhouette score for each cluster is between 0.527-0.5548. Cluster three has the highest mean distance but has the lowest sum of square errors (SSE). Cluster four has the highest within cluster SSE. Both cluster three and four contain a negative silhouette. A data point receives a negative silhouette score if it is closer to another cluster than it is to its assigned cluster. Since there are only two negative silhouette scores, overall the clusters are well assigned.</p>
+              <p class="note-text">The centroid table provides the z-score of each centroid for each cluster. The table also provides a toggle between the original and standardized values.</p>
+            </aside>
           </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Feature Profiles</h3><button type="button" class="model-download" data-download="feature_profiles">Download CSV</button></div>
               <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="profile-density" aria-label="Model cluster feature distributions"></div><div class="model-chart" data-chart="profile-boxes" aria-label="Model feature boxplots by cluster"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="feature_profiles" ></table></div></article>
               <!-- Model: add feature profiles commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="feature profiles commentary"><p class="note-text">Feature Profiles</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="feature profiles commentary"><p class="note-text">This section provides another look at the individual clusters with the two charts and summary table. While the clusters have some overlap, each cluster has its own individual spectral flux mean characteristic. Cluster 3 and 4 have the low and high ends respectively and cluster 5 has the most overlap overall since it is in the middle. The boxplot provides another example. Cluster four is the only cluster with outliers. The boxplot also reveals how there is minimal overlap between the clusters.</p></aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Songs Chosen for Analysis</h3><button type="button" class="model-download" data-download="analysis_songs">Download CSV</button></div>
@@ -132,12 +133,12 @@
               <div class="section-head"><h3 class="section-title model-output-title">Song Assignments</h3><button type="button" class="model-download" data-download="assignments">Download CSV</button></div>
               <article class="table-panel"><label class="model-control">Search<input type="search" data-control="search" placeholder="Song or artist" autocomplete="off"></label><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="assignments" ></table></div><div class="model-pagination"><button type="button" data-page="previous">Previous</button><span data-assignment-page role="status"></span><button type="button" data-page="next">Next</button></div></article>
               <!-- Model: add assignments commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="assignments commentary"><p class="note-text">Song Assignments</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="assignments commentary"><p class="note-text">The song assignment table provides information on which song is assigned to which cluster, its spectral flux mean value, distance to the centroid, and its silhouette score.</p></aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Popularity Distribution by Cluster</h3></div>
               <article class="chart-card"><div class="model-chart model-counts" data-chart="popularity-distribution" aria-label="Popularity distribution by cluster"></div></article>
-              <aside class="note-card model-commentary model-commentary-below" aria-label="popularity distribution commentary"><p class="note-text">Popularity Distribution by Cluster</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="popularity distribution commentary"><p class="note-text">Popularity is calculated by taking the sum of the score of each recorded week divided by the total number of recorded weeks it was on the chart. Each cluster is skewed right and has significant overlap, revealing there is no relationship between spectral flux mean and popularity of a song.</p></aside>
             </section>
             <details class="model-details model-audit"><summary>Scaling and Outliers</summary>
               <article class="table-panel"><h4>Scaling</h4><button type="button" class="model-download" data-download="scaling">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="scaling" ></table></div><h4>Outlier Fences</h4><button type="button" class="model-download" data-download="outlier_fences">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="outlier_fences" ></table></div><h4>Excluded Rows</h4><p class="section-copy" data-preprocessing></p><button type="button" class="model-download" data-download="removed_songs">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="removed_songs" ></table></div></article>

@@ -6,7 +6,9 @@ The Models page switches between all songs and a one-pass 1.5-IQR outlier filter
 Single-variable models use a ridgeline cluster plot with Gaussian density curves,
 song marks and centroid diamonds. The plot supports original and standardized
 values. K selection sums the silhouette and Davies–Bouldin ranks, breaking ties
-by choosing the smaller K; the textbox below the diagnostics explains each run.
+by choosing the smaller K. The diagnostics commentary is authored in `docs/models.html`.
+Descriptive statistics sit below the feature boxplot. The ridge plot sits below
+the two Cluster Profiles charts, and compact summary/centroid tables share a section.
 Below Song Assignments, overlaid density histograms compare `mean_popularity`
 across clusters. Click a legend entry to hide/show a cluster, or double-click
 to isolate it. Popularity is carried as aligned display data, not used to fit K-means.

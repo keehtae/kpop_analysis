@@ -1016,6 +1016,60 @@ body[data-page="music"] .hero-panel .lede {
   height: 320px;
 }
 
+.model-profile-ridge {
+  margin-top: 20px;
+}
+
+.model-distribution-statistics .section-head {
+  margin: 20px 0 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.model-summary-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.model-summary-tables > .table-panel {
+  min-width: 0;
+  padding: 14px;
+}
+
+.model-summary-tables .section-head {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.model-summary-tables h4,
+.model-distribution-statistics h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.model-summary-tables .model-table-scroll {
+  margin-top: 12px;
+}
+
+.model-summary-tables .data-table {
+  font-size: .875rem;
+}
+
+.model-summary-tables .data-table th,
+.model-summary-tables .data-table td {
+  min-width: 0;
+  padding: 8px 6px;
+}
+
+.model-summary-tables .data-table th {
+  font-size: .7rem;
+  letter-spacing: .05em;
+}
+
 .model-scatter {
   height: 570px;
 }
@@ -1117,7 +1171,8 @@ body[data-page="music"] .hero-panel .lede {
 
 @media (max-width: 1080px) {
   .model-paired-plots,
-  .model-diagnostics {
+  .model-diagnostics,
+  .model-summary-tables {
     grid-template-columns: 1fr;
   }
 }

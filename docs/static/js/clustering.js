@@ -253,13 +253,6 @@
 
   function diagnostics(state) {
     const result = run(state), ks = result.diagnostics.map((row) => row.k);
-    const bestRank = Math.min(...result.diagnostics.map((row) => row.rank_sum));
-    const tied = result.diagnostics.filter((row) => row.rank_sum === bestRank);
-    const explanation = "K is selected by adding the silhouette rank (higher score is better) and Davies–Bouldin rank (lower score is better). ";
-    $(state.root, "[data-k-selection-note]").textContent = explanation + (tied.length > 1
-      ? `${tied.map((row) => `K=${row.k}`).join(" and ")} tie at a rank sum of ${number(bestRank)}; the smaller K breaks the tie, choosing K=${result.suggested_k}.`
-      : `K=${result.suggested_k} has the lowest rank sum (${number(bestRank)}).`) +
-      (result.k_override == null ? "" : ` This run manually uses K=${result.k_used}.`);
     for (const metric of ["inertia", "silhouette", "davies_bouldin"]) {
       const withBaseline = metric === "inertia", x = withBaseline ? [1, ...ks] : ks;
       const y = withBaseline ? [result.baseline_inertia, ...result.diagnostics.map((row) => row[metric])] : result.diagnostics.map((row) => row[metric]);
@@ -396,8 +389,8 @@
       const saved = await fetchJson(`data/clustering/combinations_${root.dataset.ranking}.json`);
       renderTable($(root, "[data-ranking-table]"), saved.rows);
       const ks = saved.settings.k_values;
-      status.textContent = root.dataset.ranking === "100k" ? "Top 20 of 100,000 combinations · Current model dataset: 1,085 songs · K=2–8 tested · Rank 1 is best" :
-        `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · Current model dataset: 1,085 songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
+      status.textContent = root.dataset.ranking === "100k" ? "Top 20 of 100,000 combinations · K=2–8 tested · Rank 1 is best" :
+        `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
       const button = $(root, "[data-ranking-download]"); button.disabled = false;
       button.addEventListener("click", () => csvDownload(saved.rows, `combinations-${root.dataset.ranking}.csv`));
     } catch (error) { status.textContent = "Saved rankings could not be loaded."; }
