@@ -642,6 +642,7 @@
       siteData.charts.top_total_weeks.labels,
       siteData.charts.top_total_weeks.values,
       "#a67c52",
+      { gridLeft: 4 },
     );
     renderHorizontalBar(
       "[data-echart='weeks-at-number-one']",

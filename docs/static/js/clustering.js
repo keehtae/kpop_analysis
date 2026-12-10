@@ -17,7 +17,7 @@
   const config = {responsive: true, displaylogo: false, scrollZoom: false};
   const $ = (root, selector) => root.querySelector(selector);
   const select = (state, key) => $(state.root, `[data-control="${key}"]`);
-  const run = (state) => state.report.runs[state.dataset];
+  const run = (state) => state.report.runs.all;
 
   async function fetchJson(path) {
     const response = await fetch(path, {cache: "no-store"});
@@ -126,8 +126,7 @@
       distance_to_centroid: song.distance_to_centroid}));
     return {...result, assignments, analysis_songs, centroids: result[`centroids_${select(state, "centroid-scale").value}`],
       diagnostics: [{k: 1, inertia: result.baseline_inertia, silhouette: null, davies_bouldin: null, rank_sum: null},
-        ...result.diagnostics],
-      outlier_fences: state.report.outlier_fences, removed_songs: state.report.removed_songs};
+        ...result.diagnostics]};
   }
 
   function assignmentsTable(state) {
@@ -222,7 +221,7 @@
       yaxis: {...axis(), tickmode: "array", tickvals: groups.map((_, i) => i + 1),
         ticktext: groups.map(({cluster, indices}) => `Cluster ${cluster} (n=${indices.length})`),
         range: [.75, groups.length + 1], showgrid: false, zeroline: false},
-      uirevision: `${state.dataset}-${scale}-ridge`});
+      uirevision: `all-${scale}-ridge`});
   }
 
   function scatterplot(state) {
@@ -248,7 +247,7 @@
         hovertemplate: `Centroid ${cluster}<br>${title}: %{x:.5g}<extra></extra>`});
     }
     draw(state, "scatter", traces, {...layout(`${state.report.name} by Cluster`),
-      xaxis: axis(title), yaxis: axis(secondTitle), uirevision: `${state.dataset}-${scale}`});
+      xaxis: axis(title), yaxis: axis(secondTitle), uirevision: `all-${scale}`});
   }
 
   function diagnostics(state) {
@@ -316,7 +315,7 @@
       barmode: "overlay", bargap: 0, xaxis: {...axis("Mean Popularity"), tickformat: "~s"},
       yaxis: {...axis("Density"), rangemode: "tozero", exponentformat: "e"},
       legend: {orientation: "h", x: 0, y: -.22, font: {size: 14}, itemclick: "toggle", itemdoubleclick: "toggleothers"},
-      uirevision: `popularity-${state.dataset}`};
+      uirevision: "popularity-all"};
     if (!values.length) {
       draw(state, "popularity-distribution", [], {...options, annotations: [{
         x: .5, y: .5, xref: "paper", yref: "paper", showarrow: false, text: "No mean popularity values available."}]});
@@ -346,13 +345,11 @@
     });
     assignmentsTable(state); distributions(state); scatterplot(state);
     diagnostics(state); clusterCharts(state); profiles(state); popularityDistribution(state);
-    const p = state.report.preprocessing;
-    $(state.root, "[data-preprocessing]").textContent = `Input: ${number(p.input_songs)} · Invalid feature rows: ${number(p.invalid_rows)} · Repeated feature rows: ${number(p.duplicate_feature_rows)} · IQR outliers: ${number(state.report.removed_songs.length)}`;
     await Promise.all(state.pending);
   }
 
   async function loadModel(root, entry) {
-    const state = {root, entry, dataset: "all", page: 0, pending: [], assignmentSort: {column: "song_id", direction: "ascending"}};
+    const state = {root, entry, page: 0, pending: [], assignmentSort: {column: "song_id", direction: "ascending"}};
     try {
       state.report = await fetchJson(`data/clustering/${entry.file}`);
       $(root, ".model-heading .model-title").textContent = state.report.name;
@@ -363,17 +360,12 @@
       $(root, "[data-model-features]").textContent = state.report.features.map(label).join(" · ");
       $(root, ".model-results").hidden = false;
       await render(state); $(root, "[data-model-status]").hidden = true;
-      select(state, "dataset").addEventListener("change", async () => {
-        state.dataset = select(state, "dataset").value; state.page = 0;
-        const controls = [...root.querySelectorAll("select")]; controls.forEach((control) => {control.disabled = true;});
-        try { await render(state); } finally { controls.forEach((control) => {control.disabled = false;}); }
-      });
       for (const key of ["scale", "color"]) select(state, key).addEventListener("change", () => {state.pending = []; scatterplot(state);});
       select(state, "centroid-scale").addEventListener("change", () => {state.tables = tableData(state); renderTable($(root, '[data-model-table="centroids"]'), state.tables.centroids);});
       select(state, "search").addEventListener("input", () => {state.page = 0; assignmentsTable(state);});
       $(root, '[data-page="previous"]').addEventListener("click", () => {state.page--; assignmentsTable(state);});
       $(root, '[data-page="next"]').addEventListener("click", () => {state.page++; assignmentsTable(state);});
-      root.querySelectorAll("[data-download]").forEach((button) => button.addEventListener("click", () => csvDownload(state.tables[button.dataset.download], `${entry.file.replace('.json', '')}-${state.dataset}-${button.dataset.download}.csv`)));
+      root.querySelectorAll("[data-download]").forEach((button) => button.addEventListener("click", () => csvDownload(state.tables[button.dataset.download], `${entry.file.replace('.json', '')}-all-${button.dataset.download}.csv`)));
       root.querySelectorAll("details").forEach((detail) => detail.addEventListener("toggle", () => {if (detail.open) root.querySelectorAll(".model-chart").forEach((host) => {if (host.data) Plotly.Plots.resize(host);});}));
     } catch (error) {
       $(root, "[data-model-status]").textContent = error.message;

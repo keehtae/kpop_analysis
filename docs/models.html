@@ -6,7 +6,7 @@
     <title>Clustering Models | K-pop Data Atlas</title>
     <link rel="stylesheet" href="static/css/styles.css?v=clustering-5" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=11" defer></script>
+    <script src="static/js/clustering.js?v=12" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -48,7 +48,6 @@
         </section>
         <section class="clustering-model" id="model-1" data-model="1">
           <div class="section-head model-heading"><h2 class="section-title model-title">Single-feature Model</h2>
-            <label class="model-control">Dataset<select data-control="dataset"><option value="all">All songs</option><option value="without_outliers">Without outliers</option></select></label>
           </div>
           <p class="section-copy model-features" data-model-features></p>
           <p class="section-copy model-status" data-model-status role="status">Loading…</p>
@@ -140,11 +139,6 @@
               <article class="chart-card"><div class="model-chart model-counts" data-chart="popularity-distribution" aria-label="Popularity distribution by cluster"></div></article>
               <aside class="note-card model-commentary model-commentary-below" aria-label="popularity distribution commentary"><p class="note-text">Popularity is calculated by taking the sum of the score of each recorded week divided by the total number of recorded weeks it was on the chart. Each cluster is skewed right and has significant overlap, revealing there is no relationship between spectral flux mean and popularity of a song.</p></aside>
             </section>
-            <details class="model-details model-audit"><summary>Scaling and Outliers</summary>
-              <article class="table-panel"><h4>Scaling</h4><button type="button" class="model-download" data-download="scaling">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="scaling" ></table></div><h4>Outlier Fences</h4><button type="button" class="model-download" data-download="outlier_fences">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="outlier_fences" ></table></div><h4>Excluded Rows</h4><p class="section-copy" data-preprocessing></p><button type="button" class="model-download" data-download="removed_songs">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="removed_songs" ></table></div></article>
-              <!-- Model: add preprocessing commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="preprocessing commentary"><p class="note-text">Scaling and Outliers</p></aside>
-            </details>
           </div>
         </section>
       </main>

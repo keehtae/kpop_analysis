@@ -2,7 +2,7 @@
 
 One model uses `spectral_flux_mean`; change `FEATURE` in `models.py` to edit it.
 Model names, page headings and chart labels follow the configured feature.
-The Models page switches between all songs and a one-pass 1.5-IQR outlier filter.
+The Models page always displays all songs, including outliers.
 Single-variable models use a ridgeline cluster plot with Gaussian density curves,
 song marks and centroid diamonds. The plot supports original and standardized
 values. K selection sums the silhouette and Davies–Bouldin ranks, breaking ties
