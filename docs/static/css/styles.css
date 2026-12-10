@@ -1029,11 +1029,13 @@ body[data-page="music"] .hero-panel .lede {
 .model-summary-tables {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 20px;
 }
 
 .model-summary-tables > .table-panel {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 14px;
 }
@@ -1052,10 +1054,13 @@ body[data-page="music"] .hero-panel .lede {
 }
 
 .model-summary-tables .model-table-scroll {
+  display: flex;
+  flex: 1;
   margin-top: 12px;
 }
 
 .model-summary-tables .data-table {
+  height: 100%;
   font-size: .875rem;
 }
 

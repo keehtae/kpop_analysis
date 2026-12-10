@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clustering Models | K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=clustering-4" />
+    <link rel="stylesheet" href="static/css/styles.css?v=clustering-5" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
     <script src="static/js/clustering.js?v=11" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
@@ -82,7 +82,7 @@
               <div class="section-head"><h3 class="section-title model-output-title">Cluster Counts by K</h3></div>
               <div class="chart-grid model-chart-grid"><article class="chart-card"><div class="model-chart model-counts" data-chart="candidate-sizes" aria-label="Model cluster counts for each K"></div><details class="model-details"><summary>Cluster Counts Table</summary><button type="button" class="model-download" data-download="candidate_cluster_sizes">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="candidate_cluster_sizes" ></table></div></details></article>
               <!-- Model: add cluster counts commentary in the paragraph below. -->
-              <aside class="note-card model-commentary" aria-label="cluster counts commentary"><p class="note-text">The heatmap highlights the number of songs in each cluster starting from K=2-8. As the box becomes darker, this indicates that the cluster has more songs. K=2 has the most evenly split clusters with only a difference of 29 songs. Unsurprisingly, as K increases, the likelihood that a cluster contains a small proportion of the song increases; however, the smallest cluster still contains 25 songs and this is associated with K=10.</p></aside>
+              <aside class="note-card model-commentary" aria-label="cluster counts commentary"><p class="note-text">The heatmap highlights the number of songs in each cluster for K=2–10. As the box becomes darker, this indicates that the cluster has more songs. K=2 has the most evenly split clusters with only a difference of 29 songs. Unsurprisingly, as K increases, the likelihood that a cluster contains a small proportion of the song increases; however, the smallest cluster still contains 25 songs and this is associated with K=10.</p></aside>
               </div>
             </section>
             <section class="model-output model-wide-output">
@@ -97,7 +97,7 @@
                 <div class="model-chart model-scatter" data-chart="scatter" aria-label="Feature by cluster"></div>
               </article>
               <!-- Model: add cluster profiles commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary"><p class="note-text">The heatmap and the bar chart provide greater insight into the breakdown of how the clusters were formed. Clusters 2 and 5 are the largest clusters with 330 and 355 songs respectively. Moreover, they are also the two clusters with an absolute mean z-score value below 1. Clusters 1 and 4 are similar in size as well with 185 and 159 songs respectively. Both have absolute mean z-scores between 1-2. Cluster 5 has an absolute mean z-score value of -2.28 and it only has 56 songs. The breakdown of the number of songs follows the empirical rule. Therefore the clusters with the larger absolute mean z-score have less songs. This relationship is more clearly seen in the ridge plot where the concentration of songs within each cluster is more clearly seen.</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary"><p class="note-text">The heatmap and the bar chart provide greater insight into the breakdown of how the clusters were formed. Clusters 2 and 5 are the largest clusters with 330 and 355 songs respectively. Moreover, they are also the two clusters with an absolute mean z-score value below 1. Clusters 1 and 4 are similar in size as well with 185 and 159 songs respectively. Both have absolute mean z-scores between 1-2. Cluster 3 has a mean z-score of −2.28, an absolute mean z-score of 2.28, and only 56 songs. The breakdown of the number of songs follows the empirical rule. Therefore the clusters with the larger absolute mean z-score have less songs. This relationship is more clearly seen in the ridge plot where the concentration of songs within each cluster is more clearly seen.</p></aside>
             </section>
           <section class="model-output model-wide-output">
             <div class="section-head"><h3 class="section-title model-output-title">Cluster Summary and Centroids</h3></div>
