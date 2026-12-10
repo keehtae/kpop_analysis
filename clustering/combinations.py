@@ -1,10 +1,10 @@
 """Print the top 20 Gold feature subsets for two deterministic K-means searches.
 
 Test all 63 spectral subsets and 100,000 broad subsets: 80,000 balanced across
-subset sizes, then 20,000 guided. Guided search toggles one/two features
+subset sizes 1–27, then 20,000 guided. Guided search toggles one/two features
 (add/remove/swap) in the top 1,000 retained balanced subsets, then samples
-20,000 untested neighbors with at least three features (seed=43).
-Standardize once; test K=2–10 for spectral subsets and K=3–8 for broad subsets.
+20,000 untested neighbors with at least one feature (seed=43).
+Standardize once; test K=2–8 for both searches.
 Choose K by silhouette/DB rank sum, retain the broad search's upper silhouette
 half, then rank subsets the same way. Rank 1 is best; ties share a rank.
 Checkpoints resume locally; --save writes the two website ranking snapshots.
@@ -38,8 +38,8 @@ FEATURES = (
     "dissonance_mean", *(f"mfcc_mean_{i}" for i in range(1, 14)),
 )
 SPECTRAL = tuple(feature for feature in FEATURES if feature.startswith("spectral_"))
-SEARCH_SETTINGS = {**SETTINGS, "k_values": list(range(3, 9))}
-SPECTRAL_SETTINGS = {**SETTINGS, "k_values": list(SETTINGS["k_values"])}
+SEARCH_SETTINGS = {**SETTINGS, "k_values": list(range(2, 9))}
+SPECTRAL_SETTINGS = {**SETTINGS, "k_values": list(range(2, 9))}
 SEED_MASKS = (328, 800, 2180, 2184, 2192, 2240, 2432, 3200, 4168, 4356,
               4416, 4480, 5376, 6272, 6400, 6528, 8576, 8960, 10368, 12416)
 
@@ -114,9 +114,9 @@ def upper_half(records):
 
 
 def balanced_plan(count=80_000, seed_masks=SEED_MASKS):
-    """Sample unique subsets evenly across sizes 3–27, including notebook seeds."""
+    """Sample unique subsets evenly across sizes 1–27, including notebook seeds."""
     rng = np.random.default_rng(SETTINGS["seed"])
-    quotas = {size: 0 for size in range(3, len(FEATURES) + 1)}
+    quotas = {size: 0 for size in range(1, len(FEATURES) + 1)}
     for _ in range(count):
         size = min((size for size in quotas if quotas[size] < comb(len(FEATURES), size)),
                    key=lambda size: (quotas[size], size))
@@ -141,7 +141,7 @@ def guided_plan(plan, records, count=20_000):
     moves = [1 << i for i in range(len(FEATURES))]
     moves += [(1 << i) | (1 << j) for i, j in combinations(range(len(FEATURES)), 2)]
     neighbors = {mask ^ move for mask in beam for move in moves
-                 if (mask ^ move).bit_count() >= 3 and (mask ^ move) not in seen}
+                 if (mask ^ move).bit_count() >= 1 and (mask ^ move) not in seen}
     if len(neighbors) < count:
         raise ValueError("Not enough new guided subsets for the requested budget.")
     return np.random.default_rng(SETTINGS["seed"] + 1).choice(
@@ -162,7 +162,7 @@ def run_search(data, features, cache_dir, jobs, broad=False, *, balanced_count=8
     settings = dict(features=features, model=model_settings, broad=broad,
                     balanced_count=balanced_count, guided_count=guided_count, seeds=seed_masks,
                     versions={name: version(name) for name in ("numpy", "scipy", "scikit-learn")},
-                    search_version=1)
+                    search_version=2)
     digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode() + scaled.tobytes()).hexdigest()[:20]
     directory = Path(cache_dir) / (("100k_" if broad else "spectral_") + digest)
     directory.mkdir(parents=True, exist_ok=True)
