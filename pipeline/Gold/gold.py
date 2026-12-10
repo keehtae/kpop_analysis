@@ -1,11 +1,14 @@
-"""Rebuild gold.essentia_and_rankings, dropping chart_song through filename.
+"""Rebuild Gold tables and add each song's mean recorded weekly popularity.
 
-The range is inclusive and follows the Silver table's column order.
-Run after silver.py: python3 gold.py
+Drop chart_song through filename inclusively in Silver's column order.
+Weekly scores are already merged/deduplicated in Silver. Missing scores are
+NULL and excluded from the mean; recorded zeros count as observations.
+Run after silver.py: python3 -m pipeline.Gold.gold
 """
 
 import argparse
 from pathlib import Path
+import re
 
 import duckdb
 
@@ -26,7 +29,13 @@ def run_gold(connection):
     retained = columns[:first] + columns[last + 1:]
     if not retained:
         raise ValueError("Dropping chart_song through filename would leave no Gold columns.")
+    weeks = [column for column in retained if re.fullmatch(r"\d{2}_(?:0[1-9]|[1-4]\d|5[0-3])", column)]
+    if not weeks:
+        raise ValueError("Silver's essentia_and_rankings must contain weekly score columns (YY_WW).")
     projection = ", ".join('"' + column.replace('"', '""') + '"' for column in retained)
+    # Use floating-point scores for mixed integer/decimal weekly columns.
+    # list_avg ignores NULLs, includes zeros, and returns NULL for no observations.
+    scores = ", ".join(f'CAST("{week}" AS DOUBLE)' for week in weeks)
     connection.execute("BEGIN TRANSACTION")
     try:
         connection.execute("CREATE SCHEMA IF NOT EXISTS gold")
@@ -35,7 +44,8 @@ def run_gold(connection):
         )
         connection.execute(
             f"CREATE OR REPLACE TABLE gold.essentia_and_rankings AS "
-            f"SELECT {projection} FROM silver.essentia_and_rankings"
+            f"SELECT {projection}, list_avg([{scores}]) AS mean_popularity "
+            f"FROM silver.essentia_and_rankings"
         )
         count = connection.execute("SELECT count(*) FROM gold.essentia_and_rankings").fetchone()[0]
         connection.execute("COMMIT")
@@ -43,6 +53,7 @@ def run_gold(connection):
         connection.execute("ROLLBACK")
         raise
     print(f"gold.essentia_and_rankings: {count:,} rows; dropped {', '.join(columns[first:last + 1])}")
+    print(f"Added mean_popularity from {len(weeks)} weekly columns (NULLs excluded; zeros included).")
     return count
 
 

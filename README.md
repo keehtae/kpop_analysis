@@ -47,8 +47,24 @@ The join writes these tables:
 | `quarantine.joined_review` | Review candidates with reasons, features and weekly scores |
 | `quarantine.joined_unavailable` | Unavailable song, artist and album |
 | `quarantine.joined_removed` | All four removed-tab sections, identified by `category`; preserves duplicate `action`, row numbers, score notes and section notes |
-| `gold.essentia_and_rankings` | Silver joined rows with `chart_song` through `filename` removed, inclusively |
+| `gold.essentia_and_rankings` | Silver joined rows with `chart_song` through `filename` removed, inclusively, plus `mean_popularity` |
 | `gold.rankings` | Unchanged copy of `silver.rankings` |
+
+`pipeline/Gold/gold.py` appends `mean_popularity` (`DOUBLE`) to each song row:
+the sum of its recorded weekly scores divided by the number of weeks with a
+recorded score. It uses the `YY_WW` columns in `silver.essentia_and_rankings`,
+after Silver's recording mappings and duplicate-week decisions. NULL/blank
+weeks are excluded; a recorded zero counts. A song with no recorded scores
+gets NULL. For example, scores `[30, NULL, 0, 60]` give a mean of `30`.
+New weekly columns are included automatically whenever Gold is rebuilt.
+Existing song rows, audio features and weekly columns are preserved.
+
+The public export includes this column automatically for a future Models-page
+regression target. Existing exploratory charts and clustering models select
+explicit audio features, so adding it does not change their inputs. Future
+regression code should use `mean_popularity` as the response, exclude songs
+where it is NULL, and explicitly select audio predictors. This is the mean
+over observed chart weeks, not a mean over every week in the dataset.
 
 ## GitHub Pages
 
@@ -71,3 +87,8 @@ To export already-built Gold tables without rebuilding them:
 ```sh
 python3 export_public_data.py
 ```
+
+After changing only the Gold calculation, rebuild Gold and refresh the local
+website data with `python3 -m pipeline.Gold.gold --export-public`; Silver does
+not need to be rerun. The new Models-page section must still be implemented
+to display or model `mean_popularity`.

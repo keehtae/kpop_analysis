@@ -12,7 +12,7 @@
       "table": "gold.essentia_and_rankings",
       "file": "essentia_and_rankings.json",
       "row_count": 1085,
-      "column_count": 402,
+      "column_count": 403,
       "excluded_columns": [
         "file_path"
       ]

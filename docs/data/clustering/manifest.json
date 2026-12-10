@@ -1,1 +1,1 @@
-{"source":"gold.essentia_and_rankings","source_sha256":"50cc85226a24ab4a8f3e027c7d4cf18e714e4a87bebf3f4544453124246e1e2f","models":[{"name":"Spectral Flux Mean","file":"model_1.json","features":["spectral_flux_mean"]}]}
+{"source":"gold.essentia_and_rankings","source_sha256":"48d7a0f1fd90aefe7e0c303b1b0c9a1ab37cba8887f3e32771c6521d5cf4c9e6","models":[{"name":"Spectral Flux Mean","file":"model_1.json","features":["spectral_flux_mean"]}]}
