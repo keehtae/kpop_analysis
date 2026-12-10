@@ -396,7 +396,7 @@
       const saved = await fetchJson(`data/clustering/combinations_${root.dataset.ranking}.json`);
       renderTable($(root, "[data-ranking-table]"), saved.rows);
       const ks = saved.settings.k_values;
-      status.textContent = root.dataset.ranking === "100k" ? "K=2-8" :
+      status.textContent = root.dataset.ranking === "100k" ? "Top 20 of 100,000 combinations · Current model dataset: 1,085 songs · K=2–8 tested · Rank 1 is best" :
         `Top ${saved.rows.length} of ${number(saved.evaluated)} combinations · Current model dataset: 1,085 songs · K=${Math.min(...ks)}–${Math.max(...ks)} tested · Rank 1 is best`;
       const button = $(root, "[data-ranking-download]"); button.disabled = false;
       button.addEventListener("click", () => csvDownload(saved.rows, `combinations-${root.dataset.ranking}.csv`));
