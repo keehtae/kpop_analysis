@@ -151,9 +151,9 @@
 
   function keyChart() {
     const view = document.querySelector("#key-view").value;
-    const counts = data.krumhansl[view];
+    const counts = data.bgate[view];
     const name = {key: "Key", scale: "Scale", combined: "Key + Scale"}[view];
-    const option = base(`Krumhansl ${name}`);
+    const option = base(`BGate ${name}`);
     option.xAxis = {type: "category", data: counts.map((item) => item.label),
       axisLabel: {rotate: view === "combined" ? 45 : 0, fontFamily: data.style.body, fontSize: 14, color: data.style.muted},
       axisLine: {lineStyle: {color: data.style.line}}};

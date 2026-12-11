@@ -92,11 +92,15 @@
           </div>
         </section>
 
-        <section id="krumhansl-key">
-          <div class="section-head"><h2 class="section-title">Krumhansl Key</h2></div>
+        <section id="bgate-key">
+          <div class="section-head"><h2 class="section-title">BGate Key</h2></div>
           <div class="chart-grid audio-chart-grid">
-            <article class="chart-card"><div class="audio-toolbar"><label for="key-view">View</label><select id="key-view"><option value="key">Key</option><option value="scale">Scale</option><option value="combined">Key + Scale</option></select></div><div class="chart-frame"><div class="js-chart" id="key-chart" aria-label="Krumhansl Key"></div></div></article>
-            <aside class="note-card audio-commentary" aria-label="Krumhansl Key commentary" aria-live="polite"><div class="note-text">
+            <article class="chart-card">
+              <div class="audio-toolbar"><label for="key-view">View</label><select id="key-view"><option value="key">Key</option><option value="scale">Scale</option><option value="combined">Key + Scale</option></select></div>
+              <div class="chart-frame"><div class="js-chart" id="key-chart" aria-label="BGate Key"></div></div>
+              <div class="chart-frame"><div class="js-chart audio-boxplot" data-audio-box="bgate_key_strength" data-title="BGate Key Strength" data-unit="" aria-label="BGate Key Strength"></div></div>
+            </article>
+            <aside class="note-card audio-commentary" aria-label="BGate Key commentary" aria-live="polite"><div class="note-text">
                 <p>The bar chart highlights the number of songs for each key. Krumhansl refers to the original key finding algorithm produced in the 1980s but has been adapted to be used with Harmonic Pitch Class Profile (HPCP) which ultimately determines the key and scale (major or minor) of the song. However, HPCP is less accurate compared to neural networks. Due to computational limitations and availability in essentia, HPCP was used. Consequently, the information in the following charts should not be taken as accurate. Using one’s ear to determine the key is potentially more precise and efficient. These charts are kept to shed more light on the songs but are not used in any models.</p>
                 <p>The keys of C, E, A, and F are the most popular, with each category containing over 100 songs. The key of C is the most popular with 136 songs and the keys of B and B flat are the least popular with both categories containing 61 songs.</p>
                 <p>Approximately 58% of the songs are in a major key. Taking a look at both key and scale, C major is the most popular choice with 85 songs. B flat minor and F sharp minor are the least popular with only 23 songs each.</p>
@@ -170,7 +174,7 @@
         </template>
       </main>
     </div>
-    <script src="static/js/essentia_exploratory.js?v=6"></script>
+    <script src="static/js/essentia_exploratory.js?v=7"></script>
     <script src="static/js/main.js?v=essentia-exploratory-1"></script>
   </body>
 </html>

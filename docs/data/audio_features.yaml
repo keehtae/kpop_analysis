@@ -68,6 +68,11 @@ tables:
       0, with values closer to 0 indicating a louder sound.
     frame_based: false
     documentation: https://essentia.upf.edu/reference/std_LoudnessEBUR128.html
+  - id: key
+    name: KeyExtractor
+    description: ''
+    frame_based: false
+    documentation: https://essentia.upf.edu/reference/std_KeyExtractor.html
   - id: centroid
     name: Centroid
     description: ''
@@ -174,8 +179,8 @@ tables:
     x-chart-links: []
   - name: Onset_rate
     type: number
-    x-values: Real number · Onsets per minute
-    description: The number of onsets per minute. An onset refers to the attack of a musical/percussive
+    x-values: Real number · Onsets per second
+    description: The number of onsets per second. An onset refers to the attack of a musical/percussive
       note.
     x-group: onset
     x-chart-links: []
@@ -199,6 +204,24 @@ tables:
       second windows) loudness values, the loudness range is the difference between the 95th percentile
       and 10th percentile loudness values.
     x-group: loudness
+    x-chart-links: []
+  - name: bgate_key
+    type: string
+    x-values: "12 pitch classes: C, C#, D, Eb, E, F, F#, G, Ab, A, Bb, B"
+    description: The tonic (root note) of the song’s estimated musical key.
+    x-group: key
+    x-chart-links: []
+  - name: bgate_key_scale
+    type: string
+    x-values: "\"major\" or \"minor\""
+    description: The scale of the song’s estimated musical key.
+    x-group: key
+    x-chart-links: []
+  - name: bgate_key_strength
+    type: number
+    x-values: "0 - 1"
+    description: The strength of the estimated key, measured by its correlation with the bgate key profile. Higher values indicate a closer match.
+    x-group: key
     x-chart-links: []
   - name: Spectral_centroid_mean
     type: number
@@ -260,8 +283,8 @@ tables:
     x-chart-links: []
   - name: Chords_changes_rate
     type: number
-    x-values: Real number
-    description: The rate at which chords progress.
+    x-values: 0 - 1
+    description: A value of 0 indicates no chord changes and a value of 1 indicates a chord change every frame.
     x-group: tonal
     x-chart-links: []
   - name: Chords_number_rate

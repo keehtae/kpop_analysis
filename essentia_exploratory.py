@@ -21,7 +21,7 @@ CHORDS = ("chords_changes_rate", "chords_number_rate")
 SPECTRAL = tuple(f"spectral_{feature}_{stat}" for feature in ("centroid", "rolloff", "flux")
                  for stat in ("mean", "stdev"))
 MFCC = tuple(f"mfcc_mean_{index}" for index in range(1, 14))
-BOXPLOTS = ("duration_sec", *AUDIO, *CHORDS, *SPECTRAL, "dissonance_mean", *MFCC)
+BOXPLOTS = ("duration_sec", *AUDIO, "bgate_key_strength", *CHORDS, *SPECTRAL, "dissonance_mean", *MFCC)
 STYLE = {
     "ink": "#111111", "accent": "#a67c52", "muted": "#676158", "line": "#d6cdc0",
     "fill": "rgba(166,124,82,0.15)",
@@ -102,7 +102,7 @@ def five_number_summary_table(rows, columns):
 def key_counts(rows):
     counts = {"key": Counter(), "scale": Counter(), "combined": Counter()}
     for row in rows:
-        key, scale = row.get("krumhansl_key"), row.get("krumhansl_key_scale")
+        key, scale = row.get("bgate_key"), row.get("bgate_key_scale")
         if key:
             counts["key"][str(key)] += 1
         if scale:
@@ -116,7 +116,7 @@ def key_counts(rows):
 def build_exploratory_data(input_path=DATA_DIR / "essentia_and_rankings.json",
                            output_path=DATA_DIR / "essentia_exploratory.json"):
     source = json.loads(Path(input_path).read_text(encoding="utf-8"))
-    required = {*BOXPLOTS, "beats_count", "tempo_bpm", "krumhansl_key", "krumhansl_key_scale",
+    required = {*BOXPLOTS, "beats_count", "tempo_bpm", "bgate_key", "bgate_key_scale",
                 "song", "artist", "album"}
     missing = required - set(source["columns"])
     if missing:
@@ -127,7 +127,7 @@ def build_exploratory_data(input_path=DATA_DIR / "essentia_and_rankings.json",
         "boxplots": {column: make_boxplot(rows, column) for column in BOXPLOTS},
         "histograms": {"beats_count": make_histogram(rows, "beats_count", bin_width=15),
                        "tempo_bpm": make_histogram(rows, "tempo_bpm")},
-        "krumhansl": key_counts(rows),
+        "bgate": key_counts(rows),
         "summaries": {"audio": five_number_summary_table(rows, AUDIO),
                       "chords": five_number_summary_table(rows, CHORDS),
                       "mfcc": five_number_summary_table(rows, MFCC)},
