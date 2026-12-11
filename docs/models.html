@@ -6,7 +6,7 @@
     <title>Clustering Models | K-pop Data Atlas</title>
     <link rel="stylesheet" href="static/css/styles.css?v=clustering-6" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=15" defer></script>
+    <script src="static/js/clustering.js?v=16" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -167,7 +167,11 @@
                   </div>
                 </div>
               </article>
-              <aside class="note-card model-commentary model-commentary-below" aria-label="popularity distribution commentary"><p class="note-text">Popularity is calculated by taking the sum of the score of each recorded week divided by the total number of recorded weeks it was on the chart. Each cluster is skewed right and has significant overlap, revealing there is no relationship between spectral flux mean and popularity of a song.</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="popularity distribution commentary">
+                <p class="note-text">Popularity is calculated by taking the sum of the score of each recorded week divided by the total number of recorded weeks it was on the chart. Each cluster is skewed right and has significant overlap, revealing there is no relationship between spectral flux mean and popularity of a song.</p>
+                <p class="note-text">Popularity is calculated by dividing the sum of its recorded scores by the number of recorded weeks. The calculation removes missing values. The histograms are normalized allowing for comparison across clusters.</p>
+                <p class="note-text">All five clusters have a popularity distribution that is skewed right and significant overlap exists between them. The majority of songs have a mean popularity score between 2 and 4 million while a minority of songs are scattered between 10 and 16 million. Cluster 4 has the highest median at 3.56 million followed by clusters 2, 3, 5, and 1. Cluster 4 has the least overlap with another cluster’s boxplot while clusters 1 and 5 are nearly identical. Cluster 3 is unique as it has the lowest maximum value at 7.23 million; however, this may be due to the small sample size. While there is slight variation in skewness and outliers, the clusters do not form distinct popularity groups: The distinct groups formed by spectral flux did not directly translate to distinct popularity groups. However, cluster 4 had the highest spectral flux distribution across any cluster and it also has a greater exposure to songs with higher popularity scores as evidenced by the higher Q3 (5.95 million) and upper fence values (9.91 million). Therefore, a slight relationship is potentially present between spectral flux and popularity.</p>
+              </aside>
             </section>
           </div>
         </section>

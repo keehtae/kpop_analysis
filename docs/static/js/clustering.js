@@ -14,6 +14,7 @@
     p95_distance: "95th Percentile Distance", song_id: "Song ID", davies_bouldin: "Davies–Bouldin"};
   const label = (key) => labels[key] || key.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
   const number = (value) => value == null ? "—" : Number(value).toLocaleString(undefined, {maximumFractionDigits: 4});
+  const twoDecimals = (value) => value == null ? "—" : Number(value).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const config = {responsive: true, displaylogo: false, scrollZoom: false};
   const $ = (root, selector) => root.querySelector(selector);
   const select = (state, key) => $(state.root, `[data-control="${key}"]`);
@@ -47,7 +48,7 @@
     state.pending.push(Promise.resolve(promise));
   }
 
-  function renderTable(host, rows, {sortableColumns = [], sort, onSort} = {}) {
+  function renderTable(host, rows, {sortableColumns = [], sort, onSort, formatNumber = number} = {}) {
     host.replaceChildren();
     if (!rows.length) {
       const row = document.createElement("tr"), cell = document.createElement("td");
@@ -81,14 +82,14 @@
           summary.textContent = value.map((choice) => `K=${choice.k}`).join(", "); details.append(summary);
           for (const choice of value) {
             const text = document.createElement("p");
-            text.textContent = `K=${choice.k} · Silhouette ${number(choice.silhouette)} · DB ${number(choice.davies_bouldin)} · Counts: ${choice.counts.join(", ")}`;
+            text.textContent = `K=${choice.k} · Silhouette ${formatNumber(choice.silhouette)} · DB ${formatNumber(choice.davies_bouldin)} · Counts: ${choice.counts.join(", ")}`;
             details.append(text);
           }
           cell.append(details); row.append(cell); continue;
         }
-        cell.textContent = value == null ? "—" : column === "proportion" ? `${number(value * 100)}%` :
+        cell.textContent = value == null ? "—" : column === "proportion" ? `${formatNumber(value * 100)}%` :
           column === "feature" || column === "feature_1" || column === "feature_2" ? label(value) :
-          typeof value === "number" ? number(value) : Array.isArray(value) ? value.map((item) => typeof item === "string" ? label(item) : item).join(", ") :
+          typeof value === "number" ? formatNumber(value) : Array.isArray(value) ? value.map((item) => typeof item === "string" ? label(item) : item).join(", ") :
           typeof value === "boolean" ? (value ? "Yes" : "No") : String(value);
         row.append(cell);
       }
@@ -331,11 +332,11 @@
     const boxes = result.cluster_summary.map(({cluster}) => {
       const values = popularity.filter((value, i) => points.cluster[i] === cluster && Number.isFinite(value));
       const color = popularityColors[(cluster - 1) % popularityColors.length];
-      return {type: "box", y: values, name: String(cluster), quartilemethod: "linear", boxpoints: "outliers",
+      return {type: "box", y: values, name: String(cluster), quartilemethod: "linear", boxpoints: "outliers", yhoverformat: ",.2f",
         marker: {color, size: 5}, line: {color}, fillcolor: color, opacity: .65, showlegend: false};
     });
     draw(state, "popularity-boxplot", boxes, {...layout(""), margin: {l: 65, r: 15, t: 20, b: 65},
-      xaxis: {...axis("Cluster"), type: "category"}, yaxis: {...axis("Mean Popularity"), tickformat: "~s"},
+      xaxis: {...axis("Cluster"), type: "category"}, yaxis: {...axis("Mean Popularity"), tickformat: "~s", hoverformat: ",.2f"},
       uirevision: "popularity-boxes-all"});
   }
 
@@ -372,7 +373,8 @@
   async function render(state) {
     state.pending = []; state.tables = tableData(state); metrics(state);
     state.root.querySelectorAll("[data-model-table]").forEach((host) => {
-      if (host.dataset.modelTable !== "assignments") renderTable(host, state.tables[host.dataset.modelTable]);
+      if (host.dataset.modelTable !== "assignments") renderTable(host, state.tables[host.dataset.modelTable],
+        host.dataset.modelTable === "popularity_summary" ? {formatNumber: twoDecimals} : {});
     });
     assignmentsTable(state); distributions(state); scatterplot(state);
     diagnostics(state); clusterCharts(state); profiles(state); popularityDistribution(state); popularityBoxplot(state);
