@@ -9,7 +9,7 @@
   const labels = {danceability: "Danceability", spectral_flux_mean: "Spectral Flux", spectral_centroid_mean: "Spectral Centroid",
     loudness_ebu128_loudness_range: "Loudness Range", tempo_bpm: "Tempo", dissonance_mean: "Dissonance",
     spectral_rolloff_mean: "Spectral Rolloff Mean", combined_rank: "Rank", model_id: "Model ID",
-    n_songs: "Songs", counts: "Cluster Counts", next_best_ks: "Next K Choices",
+    n_songs: "Songs", stdev: "Standard Deviation", counts: "Cluster Counts", next_best_ks: "Next K Choices",
     rank_sum: "Rank Sum", silhouette_rank: "Silhouette Rank", davies_bouldin_rank: "DB Rank", k: "K", within_cluster_SSE: "Within-cluster SSE", covariance_eigenvalue_ratio: "Covariance Eigenvalue Ratio",
     p95_distance: "95th Percentile Distance", song_id: "Song ID", davies_bouldin: "Davies–Bouldin"};
   const label = (key) => labels[key] || key.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -124,7 +124,8 @@
       cluster: song.cluster, song: song.song, artist: song.artist, album: song.album,
       ...Object.fromEntries(state.report.features.map((feature) => [feature, song[feature]])),
       distance_to_centroid: song.distance_to_centroid}));
-    return {...result, assignments, analysis_songs, centroids: result[`centroids_${select(state, "centroid-scale").value}`],
+    return {...result, assignments, analysis_songs, popularity_summary: popularitySummary(result),
+      centroids: result[`centroids_${select(state, "centroid-scale").value}`],
       diagnostics: [{k: 1, inertia: result.baseline_inertia, silhouette: null, davies_bouldin: null, rank_sum: null},
         ...result.diagnostics]};
   }
@@ -306,6 +307,23 @@
     draw(state, "profile-density", density, {...layout(label(feature)), barmode: "overlay", bargap: 0,
       xaxis: axis(label(feature)), yaxis: axis("Density")});
     draw(state, "profile-boxes", boxes, {...layout("Boxplots by Cluster"), xaxis: {...axis("Cluster"), type: "category"}, yaxis: axis(label(feature))});
+  }
+
+  function popularitySummary(result) {
+    const {points} = result, popularity = points.mean_popularity || [];
+    return result.cluster_summary.map(({cluster}) => {
+      const values = popularity.filter((value, i) => points.cluster[i] === cluster && Number.isFinite(value)).sort((a, b) => a - b);
+      const n = values.length;
+      const quantile = (p) => {
+        if (!n) return null;
+        const index = (n - 1) * p, lower = Math.floor(index), upper = Math.ceil(index);
+        return values[lower] + (values[upper] - values[lower]) * (index - lower);
+      };
+      const mean = n ? values.reduce((sum, value) => sum + value, 0) / n : null;
+      const stdev = n > 1 ? Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (n - 1)) : null;
+      return {cluster, n_songs: n, minimum: values[0] ?? null, q1: quantile(.25), median: quantile(.5),
+        q3: quantile(.75), maximum: values[n - 1] ?? null, mean, stdev};
+    });
   }
 
   function popularityDistribution(state) {
