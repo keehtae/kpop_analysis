@@ -12,6 +12,8 @@ the two Cluster Profiles charts, and compact summary/centroid tables share a sec
 Below Song Assignments, overlaid density histograms compare `mean_popularity`
 across clusters. Click a legend entry to hide/show a cluster, or double-click
 to isolate it. Popularity is carried as aligned display data, not used to fit K-means.
+Below the popularity distribution, boxplots sit to the left of the per-cluster
+five-number summary, mean and sample standard deviation table. They stack on narrow screens.
 
 From the repository root:
 

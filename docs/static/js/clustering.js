@@ -326,6 +326,19 @@
     });
   }
 
+  function popularityBoxplot(state) {
+    const result = run(state), points = result.points, popularity = points.mean_popularity || [];
+    const boxes = result.cluster_summary.map(({cluster}) => {
+      const values = popularity.filter((value, i) => points.cluster[i] === cluster && Number.isFinite(value));
+      const color = popularityColors[(cluster - 1) % popularityColors.length];
+      return {type: "box", y: values, name: String(cluster), quartilemethod: "linear", boxpoints: "outliers",
+        marker: {color, size: 5}, line: {color}, fillcolor: color, opacity: .65, showlegend: false};
+    });
+    draw(state, "popularity-boxplot", boxes, {...layout(""), margin: {l: 65, r: 15, t: 20, b: 65},
+      xaxis: {...axis("Cluster"), type: "category"}, yaxis: {...axis("Mean Popularity"), tickformat: "~s"},
+      uirevision: "popularity-boxes-all"});
+  }
+
   function popularityDistribution(state) {
     const result = run(state), points = result.points, popularity = points.mean_popularity || [];
     const values = popularity.filter(Number.isFinite);
@@ -362,7 +375,7 @@
       if (host.dataset.modelTable !== "assignments") renderTable(host, state.tables[host.dataset.modelTable]);
     });
     assignmentsTable(state); distributions(state); scatterplot(state);
-    diagnostics(state); clusterCharts(state); profiles(state); popularityDistribution(state);
+    diagnostics(state); clusterCharts(state); profiles(state); popularityDistribution(state); popularityBoxplot(state);
     await Promise.all(state.pending);
   }
 

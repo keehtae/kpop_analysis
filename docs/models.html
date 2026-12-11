@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clustering Models | K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=clustering-5" />
+    <link rel="stylesheet" href="static/css/styles.css?v=clustering-6" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=14" defer></script>
+    <script src="static/js/clustering.js?v=15" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -158,9 +158,14 @@
               <div class="section-head"><h3 class="section-title model-output-title">Popularity Distribution by Cluster</h3></div>
               <article class="chart-card">
                 <div class="model-chart model-counts" data-chart="popularity-distribution" aria-label="Popularity distribution by cluster"></div>
-                <button type="button" class="model-download" data-download="popularity_summary">Download Summary CSV</button>
-                <p class="section-copy">Q1 and Q3 are the 25th and 75th percentiles. Standard deviation uses the sample formula (n − 1).</p>
-                <div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="popularity_summary" aria-label="Popularity summary by cluster"></table></div>
+                <div class="model-popularity-details">
+                  <div class="model-chart" data-chart="popularity-boxplot" aria-label="Mean popularity boxplots by cluster"></div>
+                  <div class="model-popularity-summary">
+                    <button type="button" class="model-download" data-download="popularity_summary">Download Summary CSV</button>
+                    <p class="section-copy">Q1 and Q3 are the 25th and 75th percentiles. Standard deviation uses the sample formula (n − 1).</p>
+                    <div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="popularity_summary" aria-label="Popularity summary by cluster"></table></div>
+                  </div>
+                </div>
               </article>
               <aside class="note-card model-commentary model-commentary-below" aria-label="popularity distribution commentary"><p class="note-text">Popularity is calculated by taking the sum of the score of each recorded week divided by the total number of recorded weeks it was on the chart. Each cluster is skewed right and has significant overlap, revealing there is no relationship between spectral flux mean and popularity of a song.</p></aside>
             </section>
