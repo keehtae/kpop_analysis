@@ -33,7 +33,6 @@ The hard-coded `bts_non_song_recording` rule in
 BTS's `No. 29` (a bell field recording) and `Skit` (a verbal track).
 Their chart rows go to quarantine instead of Silver, so neither song enters
 `gold.rankings` or `gold.essentia_and_rankings` after rebuilding Silver and Gold.
-This reduces the current model dataset from 1,087 to **1,085 songs**.
 
 "Butter" maps both chart album entries to one recording. The original `Butter`
 single's scores take precedence in overlapping weeks; other weeks are merged
