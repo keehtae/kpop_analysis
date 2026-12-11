@@ -30,11 +30,22 @@
             <div class="eyebrow">Artist-facing readout</div>
             <h1 class="page-title">Music</h1>
             <p class="lede">
-              The popularity scores and other song metadata comes from Circle Chart, South Korea's national music chart. Specifically, the data comes from the digital chart which tracks domestic song popularity based on an aggregate of streaming, downloads, BGM (background music sales), and V coloring (video ringback tone usage). The information was scraped and loaded into a bronze layer table. Afterwards, the rows were filtered to only include Kpop groups.
+              The popularity scores and other song metadata comes from Circle Chart, South Korea's national music chart. Specifically, the data comes from the digital chart which tracks domestic song popularity based on an aggregate of streaming, downloads, BGM (background music sales), and V coloring (video ringback tone usage) (Circle Chart, n.d.). The information was scraped and loaded into a bronze layer table. Afterwards, the rows were filtered to only include Kpop groups.
             </p>
             <p class="lede">
               For the sake of this analysis, a Kpop group is closely defined with idol culture in Korea. Choreography and fan engagement should be key components of these groups. As a result, groups such as 2am or Day6 are not included because they are a Korean rock band: greater focus on vocals and dance elements are absent. Additionally, sub-units of a Kpop group are not included. Any artist who leaves a Kpop group or maintains a separate solo artist career is not included; however, solos included as songs within albums from a Kpop group are included. For example, Up by Karina is a solo but is included in Synk: Parallel Line, an album released by the Kpop group aespa. These solo songs were retained as they are published under the group's brand rather than the individual. Moreoever, any song with a featuring or with the name of a producer in the title is removed as well. Having a featured artist or specifying the producer may increase a song's awareness, and subsequently popularity, than otherwise may have been the case. These restrictions are enforced to minimize the impact of external variables impacting a song's popularity.</p> 
             </p>
+            <p class="lede">
+              The following artists were removed from this analysis even though they had songs on the chart because of issues purchasing the songs off iTunes:
+            </p>
+            <ul class="lede">
+              <li>tripleS</li>
+              <li>WINNER</li>
+              <li>THE BOYZ</li>
+              <li>WJSN (우주소녀)</li>
+              <li>Brave Girls</li>
+              <li>KiiiKiii</li>
+            </ul>
           </article>
           <aside class="hero-panel">
             <h2 class="section-title music-limitations-title">Limitations and Future Direction</h2>
