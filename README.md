@@ -73,6 +73,13 @@ The website lives in `docs/`. Its data comes only from `gold.rankings` and
 input workbooks are not copied into that folder or uploaded by the Pages workflow.
 Every file in the deployed website, including its JSON datasets, is public.
 
+The home page's supporting label breakdowns, counting methods, distribution
+agreements, exclusions, and source links are preserved in
+[`reference/chart-groupings.md`](reference/chart-groupings.md). This reference
+is outside `docs/`, so it is not included in the GitHub Pages deployment.
+It remains accessible to anyone who can read this repository; the JSON
+configuration and chart data under `docs/data/` remain public.
+
 ### Refresh the public data
 
 Close any open DuckDB connection, then run:

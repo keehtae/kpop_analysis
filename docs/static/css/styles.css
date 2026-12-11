@@ -624,6 +624,16 @@ img {
 .production-comparison .js-chart { min-height: 450px; }
 @media (max-width: 600px) { .production-comparison { grid-template-columns: 1fr; } }
 
+/* Compact distribution charts share a row beside their commentary. */
+.distribution-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.distribution-comparison > .chart-frame { min-width: 0; margin-top: 0; }
+.distribution-comparison .js-chart { height: 450px; min-height: 450px; }
+@media (max-width: 700px) { .distribution-comparison { grid-template-columns: 1fr; } }
+
 /* Commentary scrolls independently while remaining inside its chart section. */
 .longevity-commentary .note-text:first-child { margin-top: 0; }
 .longevity-commentary .note-text:last-child { margin-bottom: 0; }

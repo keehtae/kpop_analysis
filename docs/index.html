@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>K-pop Data Atlas</title>
-    <link rel="stylesheet" href="static/css/styles.css?v=essentia-exploratory-1" />
+    <link rel="stylesheet" href="static/css/styles.css?v=distribution-comparison-8" />
     <style>
       .artist-commentary { padding: 16px 20px; }
       .artist-commentary .note-text { margin: 0; }
@@ -82,8 +82,8 @@
               </div>
             </article>
             <aside class="note-card longevity-commentary" aria-label="Distribution and longest runs commentary" tabindex="0"><div class="commentary-scroll" tabindex="0" role="region" aria-label="Scrollable commentary">
-              <p class="note-text">The distribution of the total number of weeks a song is on Circle Charts is heavily skewed left, with 891 songs being on the charts for less than 25 weeks. The presence of outliers causes the mean to be shifted to the right, coming in at about 15 weeks compared to the median of 3 weeks. Since there are many Kpop groups and each group releases a few songs each year, it makes sense that the majority of these songs would only maintain a chart presence for a couple of weeks. </p>
-              <p class="note-text">The horizontal bar chart highlights the top ten songs with the most number of weeks on the chart. We can see that BTS leads the chart with their two songs 봄날 (bomnal; Spring Day) and Dynamite with 337 and 265 weeks on the chart respectively. Removing these two songs, the remaining songs have a tighter spread with a range of 54 weeks compared to 178 weeks. The great success of BTS likely contributed to their consistent popularity. Interestingly, BTS is the only male group out of the four groups (BTS, NewJeans, IVE, aespa) represented in the top 10, corresponding to a general trend in the Kpop industry where girl groups are targeted towards the general public while male groups are fandom oriented. </p>
+              <p class="note-text">The distribution of the total number of weeks a song is on Circle Charts is heavily skewed right, with 898 songs being on the charts for 25 weeks or less. The presence of outliers causes the mean to be shifted to the right, coming in at about 15.45 weeks compared to the median of 3 weeks. As there are many Kpop groups, and each group releases multiple songs each year, it is likely that the competition for a listener's attention causes a song to only be on the chart for a couple of weeks. However, this cannot be supported from the data in the chart. Additionally, a song's total number of weeks on the chart does not necessarily imply the weeks were consecutive.</p>
+              <p class="note-text">The horizontal bar chart highlights the ten songs with the most number of weeks on the chart. BTS leads the chart with their two songs 봄날 (bomnal; Spring Day) and Dynamite at 337 and 265 weeks respectively. Removing these two songs, the remaining songs have a tighter spread (213 to 159 weeks) with a range of 54 weeks compared to 178 weeks across all ten songs. Outside of BTS, NewJeans has four songs in the top ten followed by IVE (three songs) and aespa (one song). Interestingly, out of the four artists (BTS, NewJeans, IVE, aespa), BTS is the only male group.</p>
             </div></aside>
           </div>
         </section>
@@ -101,7 +101,7 @@
 
             </div></article>
             <aside class="note-card longevity-commentary" tabindex="0" aria-label="Rank #1 commentary"><div class="commentary-scroll" tabindex="0" role="region" aria-label="Scrollable commentary">
-              <p class="note-text">This chart showcases the songs with the most number of weeks at the #1 rank spot on Circle Charts. Unlike the previous bar chart, there is a greater variety of groups represented: 4 vs 8 groups. Ditto by NewJeans held the number one rank spot for 12 weeks followed closely by Supernova by aespa and Dynamite by BTS. As mentioned previously, the large number of groups alongside the hundreds of songs released each year make it impressive that a single song would stay at the number one rank spot for an extended period of time. While external factors such as group popularity and virality play a component, it is interesting to see if there are any shared audio features within the songs that have held the number one spot for an extended period of time. </p>
+              <p class="note-text">This chart showcases the songs with the most recorded weeks at rank number one on Circle Charts. Unlike the previous bar chart, there are more groups represented: eight compared to four. Ditto by NewJeans held the number one rank spot for 12 weeks followed closely by Supernova by aespa and Dynamite by BTS with 11 weeks each. While the previous chart measures a song's chart longetivity, this chart focuses on the most popular songs. While external factors such as group popularity and virality play a component, these songs have shared audio features that are distinct to other songs; this is a potential future area of research.</p>
             </div></aside>
           </div>
           <div class="chart-grid chart-grid-sticky-notes agency-commentary-row" data-longevity-section>
@@ -110,22 +110,19 @@
                 <div class="chart-frame"><div class="js-chart js-chart-agency-wide" data-echart="agency-production" aria-label="Top production agencies by unique songs"></div></div>
                   <div class="chart-frame"><div class="js-chart js-chart-agency-wide" data-echart="big-four" aria-label="Big 4 production groups by unique songs"></div></div>
                 </div>
-                <details class="section-copy"><summary>Big 4 label breakdown and counting method</summary>
-                  <p>Current subsidiary groupings, reviewed September 14, 2026, applied across all chart years. Each artist–title pair counts once per group, including songs appearing under multiple labels. Minority investments and distribution deals are excluded.</p>
-                  <div data-big-four-breakdown></div>
-                  <p>THEBLACKLABEL is excluded from YG; Woollim is excluded because current SM control was not established. <a href="data/production_groups.json">View label mappings, exclusions, and sources</a>.</p>
-                </details>
 
             </div></article>
             <aside class="note-card longevity-commentary" tabindex="0" aria-label="Production agencies commentary"><div class="commentary-scroll" tabindex="0" role="region" aria-label="Scrollable commentary">
-              <p class="note-text">In terms of production agencies, SM Entertainment leads the charge with 313 songs that have been placed on Circle Charts. Founded in 1995, SM dominated the Kpop scene in the late 90s and early 2000s and have been able to maintain a strong presence through groups such as aespa, RIIZE, and NCT. After SM, there is a sharp drop to 플레디스 (Pledis) and various other labels. </p>
-              <p class="note-text">The chart titled “Big 4” highlights the breakdown of songs for the Big 4 production agencies in Korea: SM, JYP, YG, and HYBE. HYBE is composed of many sublabels such as 플레디스 (Pledis), BIGHIT MUSIC, and 쏘스뮤직 (Source Music). This chart provides a much more accurate breakdown of the Kpop industry. While SM still maintains the lead, HYBE is a close second, with a difference of only 37 songs, housing many popular groups such as LE SSERAFIM, NewJeans, TXT, and many more. JYP and YG lag far behind the others. Formed in 1997 and 1996 respectively, JYP and YG have a long history within the industry; however, they maintain stronger international presences rather than in Korea. Since the Circle Charts Digital chart focuses on Korean streaming, it makes sense YG and JYP are underrepresented.  </p>
+              <p class="note-text">In terms of production agencies, SM Entertainment leads the charge with 313 unique songs appearing on Circle Charts. After SM, there is a sharp drop to 플레디스 (Pledis) with 98 songs and various other labels, such as BIGHIT MUSIC (87 songs) and JYP Entertainment (65 songs). This chart lists agencies even if they are part of parent corporation. This helps to explain the steep drop after SM.</p>
+              <p class="note-text">The chart titled “Big 4” highlights the breakdown of songs for the Big 4 production agencies in Korea: SM, JYP, YG, and HYBE. HYBE is composed of many sublabels such as 쏘스뮤직 (Source Music), 플레디스 (Pledis), and BIGHIT MUSIC (HYBE, n.d.). This chart provides a more accurate breakdown of the Kpop industry. SM grows it lead to 317 songs due to the addition of four songs with shared credits. However, HYBE is a close second at 280 songs, a difference of only 37 songs. HYBE's success can be attributed to its popular such as LE SSERAFIM, NewJeans, and TXT (HYBE, n.d.). JYP and YG lag far behind the others with only 65 and 56 songs respectively</p>
             </div></aside>
           </div>
           <div class="chart-grid chart-grid-sticky-notes agency-commentary-row" data-longevity-section>
             <article class="chart-card chart-card-tall"><div class="chart-column chart-column-spacious">
-                <div class="chart-frame"><div class="js-chart js-chart-agency-wide" data-echart="agency-distribution" aria-label="Top distribution agencies by unique songs"></div></div>
-                <div class="chart-frame"><div class="js-chart js-chart-agency-wide" data-echart="distribution-big-four" aria-label="Big 4 distribution groups by unique songs"></div></div>
+                <div class="distribution-comparison">
+                  <div class="chart-frame"><div class="js-chart" data-echart="agency-distribution" aria-label="Top distribution agencies by unique songs"></div></div>
+                  <div class="chart-frame"><div class="js-chart" data-echart="distribution-big-four" aria-label="Big 4 distribution groups by unique songs"></div></div>
+                </div>
                 <details class="section-copy"><summary>Distribution groupings, agreements, and exclusions</summary>
                   <p>Counts use the distributor credited in the CSV. Genie Music and Stone Music form the requested CJ ENM alliance; this is not a corporate ownership claim. International partnerships are not applied to unrelated recordings. Each song counts once per group, but may appear in multiple groups over time.</p>
                   <div data-distribution-group-breakdown></div>
@@ -133,7 +130,7 @@
                 </details>
             </div></article>
             <aside class="note-card longevity-commentary" tabindex="0" aria-label="Distribution agencies commentary"><div class="commentary-scroll" tabindex="0" role="region" aria-label="Scrollable commentary">
-              <p class="note-text">Similarly to the production agencies, four main players dominate the space: Kakao Entertainment, YG PLUS, Dreamus, and CJ ENM Alliance. The Top Distribution Agencies chart includes all distributors, including smaller corporations and international agreements with US companies, explaining the sharp cutoff after Dreamus. Kakao Entertainment is a subsidiary of Kakao which also owns SM. As a result they are the sole distributor for all SM songs. Coupled with other deals with other labels, Kakao Entertainment is the largest digital streaming distributor in Korea, maintaining about 38%. YG Plus maintains about 24% of the market and is the main distributor for YG and HYBE. In third is CJ ENM Alliance which is between 지미뮤직 and Stone Music Entertainment. Despite holding a larger market share than Dreamus, Dreamus is the main distributor for all JYP groups as well as ____ which are very popular, bringing them into third. </p>
+              <p class="note-text">Similarly to the production agencies, four main players dominate the distribution space: Kakao Entertainment (381 songs), YG PLUS (306 songs), Dreamus (266 songs), and CJ ENM Alliance (112). The Top Distribution Agencies chart includes all distributors, including smaller corporations and international agreements with US companies, explaining the presence of firms such as Sony Music and Warner Music with 23 and 11 songs respectively. The second chart titled Big 4 Distribution combines Stone Music Entertainment with Genie music (지니뮤직), forming CJ ENM Alliance which is not a new parent company. Kakao Entertainment is a subsidiary of Kakao which also owns SM. As a result they are the sole distributor for all SM songs. As Kakao Entertainment with deals with other labels, this explains why they are the largest distributor for the songs in this dataset.</p>
             </div></aside>
           </div>
         </section>
@@ -186,7 +183,7 @@
 
     </div>
 
-    <script src="static/js/exploratory.js?v=chart-label-spacing-7"></script>
+    <script src="static/js/exploratory.js?v=distribution-comparison-8"></script>
     <script src="static/js/main.js?v=essentia-exploratory-1"></script>
   </body>
 </html>

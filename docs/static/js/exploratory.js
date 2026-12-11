@@ -131,6 +131,7 @@
       minHeight = 520,
       labelWidth = 140,
       labelLength = 24,
+      labelFormatter = null,
       gridLeft = 160,
       gridRight = 40,
       splitNumber = 5,
@@ -177,7 +178,7 @@
           ...axisLabel(),
           width: labelWidth,
           overflow: "truncate",
-          formatter: (value) => truncateLabel(value, labelLength),
+          formatter: labelFormatter || ((value) => truncateLabel(value, labelLength)),
         },
         axisTick: { show: false },
         axisLine: { show: false },
@@ -223,53 +224,24 @@
         compact: true,
       },
     );
-    const host = document.querySelector("[data-echart='agency-distribution']");
-    if (!host) return;
-    const agencies = [...data.distribution].sort((a, b) => b.unique_song_count - a.unique_song_count);
-    const chart = registerChart(host);
-    chart.setOption({
-      backgroundColor: "transparent",
-      animationDuration: 700,
-      title: chartText("Top Distribution Agencies", "Unique charting songs"),
-      tooltip: {
-        trigger: "item",
-        backgroundColor: "rgba(17,17,17,0.94)",
-        borderWidth: 0,
-        textStyle: { color: "#ffffff" },
-        formatter: (params) => `${params.name}<br>${params.value.toLocaleString()} songs`,
+    renderHorizontalBar(
+      "[data-echart='agency-distribution']",
+      "Top Distribution Agencies",
+      "Unique charting songs",
+      data.distribution.map((item) => item.distribution_agency),
+      data.distribution.map((item) => item.unique_song_count),
+      "#111111",
+      {
+        minHeight: 450,
+        labelWidth: 124,
+        labelFormatter: (name) => name.replace(/\s+Entertainment\b/g, "\nEntertainment").replace(/\s*\/\s*/g, " /\n"),
+        gridLeft: 4,
+        gridRight: 28,
+        splitNumber: 3,
+        barWidth: 16,
+        compact: true,
       },
-      grid: gridBase({ left: 32, right: 18, top: 82, bottom: 22 }),
-      xAxis: {
-        type: "category",
-        data: agencies.map((item) => item.distribution_agency),
-        axisLabel: {
-          ...axisLabel(),
-          fontSize: 12,
-          interval: 0,
-          rotate: 60,
-          lineHeight: 16,
-          margin: 10,
-          formatter: (name) => name.replace(/\s+Entertainment\b/g, "\nEntertainment").replace(/\s*\/\s*/g, " /\n"),
-        },
-        axisTick: { alignWithLabel: true },
-        axisLine: { lineStyle: { color: "#b7aea2" } },
-      },
-      yAxis: {
-        type: "value",
-        name: "Count",
-        minInterval: 1,
-        axisLabel: axisLabel(),
-        splitLine: splitLine(),
-      },
-      series: [{
-        name: "Songs",
-        type: "bar",
-        barCategoryGap: "25%",
-        itemStyle: { color: "#111111", borderRadius: [4, 4, 0, 0] },
-        label: { show: false },
-        data: agencies.map((item) => item.unique_song_count),
-      }],
-    });
+    );
   }
 
 
@@ -278,11 +250,14 @@
     if (!host) return;
     const groups = [...data.groups].sort((a, b) => b.unique_song_count - a.unique_song_count);
     registerChart(host).setOption({
-      title: chartText("Big 4 Distribution", "Unique songs by distributor / alliance"),
+      title: {
+        ...chartText("Big 4 Distribution", "Unique songs by distributor / alliance"),
+        textStyle: { ...chartText().textStyle, width: 240, fontSize: 15 },
+      },
       tooltip: { trigger: "item", formatter: (item) => `${item.name}<br>${item.value.toLocaleString()} songs` },
       grid: gridBase({ left: 12, right: 18, top: 82, bottom: 24 }),
       xAxis: { type: "category", data: groups.map((g) => g.group),
-        axisLabel: { ...axisLabel(), fontSize: 12, interval: 0,
+        axisLabel: { ...axisLabel(), fontSize: 11, lineHeight: 14, interval: 0,
           formatter: (name) => name === "Kakao Entertainment" ? "Kakao\nEntertainment" : name === "CJ ENM Alliance" ? "CJ ENM Alliance\n(Genie + Stone)" : name },
         axisTick: { alignWithLabel: true } },
       yAxis: { type: "value", name: "Count", minInterval: 1, axisLabel: axisLabel(), splitLine: splitLine() },
