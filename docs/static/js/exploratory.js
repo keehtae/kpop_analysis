@@ -282,6 +282,22 @@
     }));
   }
 
+  function addMissingWeeks(points, weekStep) {
+    const timeline = [];
+    let previous;
+    for (const point of points) {
+      const position = typeof point.value[0] === "string" ? Date.parse(point.value[0]) : point.value[0];
+      if (previous !== undefined) {
+        for (let missing = previous + weekStep; missing < position; missing += weekStep) {
+          timeline.push({ value: [missing, null] });
+        }
+      }
+      timeline.push(point);
+      previous = position;
+    }
+    return timeline;
+  }
+
   function renderArtistExplorer(data) {
     const root = document.querySelector("[data-artist-explorer]");
     if (!root) return;
@@ -340,15 +356,16 @@
         showSymbol: true,
         symbolSize: 7,
         smooth: true,
+        connectNulls: false,
         lineStyle: { width: 3, color: COLORS[index % COLORS.length] },
         itemStyle: { color: COLORS[index % COLORS.length] },
-        data: (data.artist_year_map[artist]?.[state.year] || []).map((point) => ({
+        data: addMissingWeeks((data.artist_year_map[artist]?.[state.year] || []).map((point) => ({
           value: [point.week, point.mean_rank],
           artist,
           week: point.week,
           mean_rank: point.mean_rank,
           songs: point.songs,
-        })),
+        })), 1),
       })).filter((entry) => entry.data.length > 0);
 
       chart.off("mouseover");
@@ -374,7 +391,7 @@
         xAxis: {
           type: "value",
           min: 1,
-          max: 53,
+          max: 52,
           axisLabel: { ...axisLabel(), formatter: "W{value}" },
           splitLine: splitLine(),
         },
@@ -387,7 +404,7 @@
           splitLine: splitLine(),
         },
         series,
-      });
+      }, { replaceMerge: ["series"] });
 
       updateDetail(null);
       chart.on("mouseover", (params) => {
@@ -468,13 +485,14 @@
           showSymbol: true,
           symbolSize: 6,
           smooth: false,
+          connectNulls: false,
           lineStyle: { width: 3, color: COLORS[index % COLORS.length] },
           itemStyle: { color: COLORS[index % COLORS.length] },
-          data: (data.series_map[key] || []).map((point) => ({
+          data: addMissingWeeks((data.series_map[key] || []).map((point) => ({
             value: [point.date, point.rank],
             week_label: point.week_label,
             rank: point.rank,
-          })),
+          })), 7 * 24 * 60 * 60 * 1000),
         };
       }).filter((entry) => entry.data.length > 0);
 
@@ -514,7 +532,7 @@
           splitLine: splitLine(),
         },
         series,
-      });
+      }, { replaceMerge: ["series"] });
 
       toolbar.querySelector("[data-add-song]").addEventListener("click", () => {
         if (state.selections.length >= 4) return;
