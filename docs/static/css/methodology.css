@@ -17,6 +17,8 @@
 .bibliography-title { font-family: var(--display); font-size: 1.6rem; font-weight: 400; margin: 32px 0 16px; }
 .bibliography-text { min-height: 80px; }
 .literature-review .note-text { margin: 0; }
+.literature-review .note-text + .note-text { margin-top: 1rem; }
+.bibliography-text a { overflow-wrap: anywhere; }
 .dictionary-heading { margin-top: 0; }
 .dictionary-intro { max-width: 92ch; font-size: .94rem; }
 .dictionary-outline { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 24px 0; padding: 16px 0; }
