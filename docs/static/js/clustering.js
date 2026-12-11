@@ -261,7 +261,7 @@
       draw(state, metric, [{type: "scatter", mode: "lines+markers", x, y,
         marker: {size: 7, color: accent}, line: {color: accent, width: 2}, hovertemplate: `K=%{x}<br>${label(metric)}: %{y:.5g}<extra></extra>`}],
         {...layout(metric === "silhouette" ? "Silhouette Score" : label(metric)),
-          xaxis: {...axis("K"), tickmode: "array", tickvals: x}, yaxis: axis(),
+          xaxis: {...axis("K"), tickmode: "array", tickvals: x, range: [withBaseline ? 1 : 2, 8]}, yaxis: axis(),
           shapes: lines.map((value, index) => ({type: "line", x0: value, x1: value, y0: 0, y1: 1, yref: "paper", line: {color: index ? muted : ink, dash: index ? "dot" : "dash", width: 1}})),
           annotations: [{x: result.k_used, y: 1, yref: "paper", text: `K=${result.k_used}`, showarrow: false, yshift: 10, font: {size: 14, color: ink}}]});
     }

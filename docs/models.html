@@ -6,7 +6,7 @@
     <title>Clustering Models | K-pop Data Atlas</title>
     <link rel="stylesheet" href="static/css/styles.css?v=clustering-5" />
     <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
-    <script src="static/js/clustering.js?v=12" defer></script>
+    <script src="static/js/clustering.js?v=13" defer></script>
     <script src="static/js/main.js?v=clustering-1" defer></script>
   </head>
   <body data-page="models">
@@ -54,6 +54,7 @@
           <aside class="note-card model-commentary model-commentary-below" aria-label="Spectral-only Combinations commentary">
             <p class="note-text">The table also reveals another trend: every combination contains at least one spectral feature and 19 have at least two or more. This finding is consistent with genre classification research where spectral features and MFCC values are commonly used in models (Seo et. al, 2024). However, the 20 models all had k=2 and had over 95% of the songs in a single cluster, revealing further analysis was required. As a result, combinations only using spectral values were analyzed.</p>
             <p class="note-text">Out of the 63 combinations, the model with spectral centroid mean, spectral centroid standard deviation (stdev), and spectral rolloff stdev produced the highest rank with a silhouette score of 0.8067, a Davies-Bouldin index of 0.5008, and a combined rank of 5. However, it produced k=2 and the majority of songs were grouped in one cluster. After analyzing cluster counts, I chose spectral flux mean as my model which is tied at rank 8. Its combined rank of 17 is not much larger than the combined ranks of the models above (5, 7, 10, 12, 13). More importantly, the smallest cluster has 56 songs and the largest has 355 songs, providing large enough groups to examine popularity. Other models, such as spectral centroid and spectral rolloff stdev, have clusters with only a couple of songs which makes interpretation limited due to the small size. Due to its metrics and relatively even-spread across its clusters, spectral flux mean was chosen.</p>
+            <p class="note-text">The following sections examine the spectral flux mean model in more depth. First its distribution and the k selection process will be analzyed. Afterwards, I will delve into the clusters themselves. Finally, I will analyze whether there is a difference in popularity among the clusters. </p>
           </aside>
         </section>
         <section class="clustering-model" id="model-1" data-model="1">
@@ -75,7 +76,9 @@
                 </div>
               </article>
               <!-- Model: add distributions commentary in the paragraph below. -->
-              <aside class="note-card model-commentary" aria-label="distributions commentary"><p class="note-text">The distribution of spectral flux mean is approximately normal. The mean and median are nearly identical with only a 0.001 difference. As seen in the boxplot, there are only a handful of outliers, with slightly more low outliers. 50% of the songs have a spectral flux mean between 0.24 and 0.30.</p></aside>
+              <aside class="note-card model-commentary" aria-label="distributions commentary">
+                <p class="note-text">The distribution of spectral flux mean is approximately normal. The mean of 0.2672 and median of 0.2682 are nearly identical with only a 0.001 difference. 50% of the songs fall within 0.24 and 0.30. The boxplot reveals 23 outliers: 20 low outliers and three high outliers. Since the majority of songs are consolidated towards the distribution’s center, this suggests cluster size will depend on the spectral flux mean value of the songs: songs in the extremes will be part of smaller clusters while songs with values closer to the mean will be in larger clusters.</p>
+              </aside>
               </div>
             </section>
             <section class="model-output model-wide-output">
@@ -83,15 +86,17 @@
               <article class="chart-card"><div class="model-diagnostics"><div class="model-chart model-short-chart" data-chart="inertia" aria-label="Model inertia"></div><div class="model-chart model-short-chart" data-chart="silhouette" aria-label="Model silhouette scores"></div><div class="model-chart model-short-chart" data-chart="davies_bouldin" aria-label="Model Davies Bouldin scores"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="diagnostics" ></table></div></article>
               <!-- Model: add k selection commentary in the paragraph below. -->
               <aside class="note-card model-commentary model-commentary-below" aria-label="k selection commentary">
-                <p class="note-text">When examining the silhouette and Davies-Bouldin charts, K = 5 is not the optimized K. However, in both instances it is the second best choice. In terms of inertia, K = 5 is the optimal selection. Overall, there is minimal difference in silhouette score for the various values of K as the range is only 0.0227. On the other hand, there is greater variation in values for Davies-Bouldin as it has a range of 0.1233.</p>
-                <p class="note-text">While both K = 5 and K = 6 have the same combined rank, K = 5 is chosen because it is the smaller value. Moreover, the differences in silhouette and davies-bouldin values are minimal.</p>
+                <p class="note-text">K = 5 produces the second best metrics for silhouette score and Davies-Bouldin index. Across all k values, silhouette scores vary by 0.0190 while Davies-Bouldin indices vary by 0.1099. Inertia also continues to decrease for every additional K. Overall, K = 5 results in the best choice across all metrics rather than optimizing a single one.</p>
+                <p class="note-text">K = 5 is chosen because it is the smaller value even though K = 6 also has the same rank. The difference between their individual metrics is minimal: 0.026 for silhouette score and 0.0116 for Davies-Bouldin index.</p>
               </aside>
             </section>
             <section class="model-output">
               <div class="section-head"><h3 class="section-title model-output-title">Cluster Counts by K</h3></div>
               <div class="chart-grid model-chart-grid"><article class="chart-card"><div class="model-chart model-counts" data-chart="candidate-sizes" aria-label="Model cluster counts for each K"></div><details class="model-details"><summary>Cluster Counts Table</summary><button type="button" class="model-download" data-download="candidate_cluster_sizes">Download CSV</button><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="candidate_cluster_sizes" ></table></div></details></article>
               <!-- Model: add cluster counts commentary in the paragraph below. -->
-              <aside class="note-card model-commentary" aria-label="cluster counts commentary"><p class="note-text">The heatmap highlights the number of songs in each cluster for K=2–10. As the box becomes darker, this indicates that the cluster has more songs. K=2 has the most evenly split clusters with only a difference of 29 songs. Unsurprisingly, as K increases, the likelihood that a cluster contains a small proportion of the song increases; however, the smallest cluster still contains 25 songs and this is associated with K=10.</p></aside>
+              <aside class="note-card model-commentary" aria-label="cluster counts commentary">
+                <p class="note-text">The heatmap shows the number of songs assigned to each cluster from K=2-8. Darker cells indicate larger clusters. K=2 has the most evenly split clusters with a difference of only 29 songs (557 and 528 respectively). Smaller groups as K increases, with the smallest cluster appearing when K = 8 where one cluster has 35 songs. At k = 5, there are two sets of clusters with approximately the same size (330 and 355; 185 and 159) with one small cluster containing 56 songs. While there is size variation, the unequal groups avoid scenarios where only a handful of songs are present in a single cluster or a cluster contains more than 50% of all the songs. Although K = 6 has a more even spread of songs among its clusters (range of 253 vs 299), it adds an extra group which increases complexity.</p>
+              </aside>
               </div>
             </section>
             <section class="model-output model-wide-output">
@@ -106,7 +111,9 @@
                 <div class="model-chart model-scatter" data-chart="scatter" aria-label="Feature by cluster"></div>
               </article>
               <!-- Model: add cluster profiles commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary"><p class="note-text">The heatmap and the bar chart provide greater insight into the breakdown of how the clusters were formed. Clusters 2 and 5 are the largest clusters with 330 and 355 songs respectively. Moreover, they are also the two clusters with an absolute mean z-score value below 1. Clusters 1 and 4 are similar in size as well with 185 and 159 songs respectively. Both have absolute mean z-scores between 1-2. Cluster 3 has a mean z-score of −2.28, an absolute mean z-score of 2.28, and only 56 songs. The breakdown of the number of songs follows the empirical rule. Therefore the clusters with the larger absolute mean z-score have less songs. This relationship is more clearly seen in the ridge plot where the concentration of songs within each cluster is more clearly seen.</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="cluster profiles commentary">
+                <p class="note-text">The heatmat, bar chart, and ridge plot demonstrate the differences in size and spectral flux mean across the clusters. Clusters 2 and 5 are the largest, with 330 and 355 songs respectively, and their centroids lie within one standard deviation of the overall mean. Clusters 1 and 4 contain 185 and 159 songs with centroid z-scores between one and two standard deviations from the mean. Cluster 3 is the smallest and has the lowest centroid z-score of -2.28. The breakdown of song count is associated with the distribution of spectral flux mean: clusters with centroids closer to the mean contain more songs.</p>
+              </aside>
             </section>
           <section class="model-output model-wide-output">
             <div class="section-head"><h3 class="section-title model-output-title">Cluster Summary and Centroids</h3></div>
@@ -122,15 +129,16 @@
               </article>
             </div>
             <aside class="note-card model-commentary model-commentary-below" aria-label="cluster summary and centroids commentary">
-              <p class="note-text">The cluster summary provides information regarding each individual cluster. The mean silhouette score for each cluster is between 0.527-0.5548. Cluster three has the highest mean distance but has the lowest sum of square errors (SSE). Cluster four has the highest within cluster SSE. Both cluster three and four contain a negative silhouette. A data point receives a negative silhouette score if it is closer to another cluster than it is to its assigned cluster. Since there are only two negative silhouette scores, overall the clusters are well assigned.</p>
-              <p class="note-text">The centroid table provides the z-score of each centroid for each cluster. The table also provides a toggle between the original and standardized values.</p>
-            </aside>
+                <p class="note-text">The centroid table shows the location of each cluster’s centroid. Since there is only one variable, the centroid’s location corresponds to the mean spectral flux value of all the songs in a cluster. The centroid can be viewed in terms of spectral flux values or z-scores.</p>
+              </aside>
           </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Feature Profiles</h3><button type="button" class="model-download" data-download="feature_profiles">Download CSV</button></div>
               <article class="chart-card"><div class="model-paired-plots"><div class="model-chart" data-chart="profile-density" aria-label="Model cluster feature distributions"></div><div class="model-chart" data-chart="profile-boxes" aria-label="Model feature boxplots by cluster"></div></div><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="feature_profiles" ></table></div></article>
               <!-- Model: add feature profiles commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="feature profiles commentary"><p class="note-text">This section provides another look at the individual clusters with the two charts and summary table. While the clusters have some overlap, each cluster has its own individual spectral flux mean characteristic. Cluster 3 and 4 have the low and high ends respectively and cluster 5 has the most overlap overall since it is in the middle. The boxplot provides another example. Cluster four is the only cluster with outliers. The boxplot also reveals how there is minimal overlap between the clusters.</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="feature profiles commentary">
+                <p class="note-text">The feature profile section shows the distributions of spectral flux mean by cluster. Cluster 3 contains the lowest values while Cluster 4 contains the highest values. Moreover, Cluster 4 is the only group with outliers relative to its own distribution. While the barchart suggests some of the clusters overlap, taking a look at the fences for each cluster’s boxplot reveals they do not overlap.</p>
+              </aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Songs Chosen for Analysis</h3><button type="button" class="model-download" data-download="analysis_songs">Download CSV</button></div>
@@ -142,7 +150,9 @@
               <div class="section-head"><h3 class="section-title model-output-title">Song Assignments</h3><button type="button" class="model-download" data-download="assignments">Download CSV</button></div>
               <article class="table-panel"><label class="model-control">Search<input type="search" data-control="search" placeholder="Song or artist" autocomplete="off"></label><div class="table-scroll table-scroll-medium model-table-scroll"><table class="data-table" data-model-table="assignments" ></table></div><div class="model-pagination"><button type="button" data-page="previous">Previous</button><span data-assignment-page role="status"></span><button type="button" data-page="next">Next</button></div></article>
               <!-- Model: add assignments commentary in the paragraph below. -->
-              <aside class="note-card model-commentary model-commentary-below" aria-label="assignments commentary"><p class="note-text">The song assignment table provides information on which song is assigned to which cluster, its spectral flux mean value, distance to the centroid, and its silhouette score.</p></aside>
+              <aside class="note-card model-commentary model-commentary-below" aria-label="assignments commentary">
+                <p class="note-text">The song assignment table provides information on each song: its cluster, spectral flux mean, distance to the centroid, and silhouette score. This table allows for analysis on how well each song is assigned to its cluster.</p>
+              </aside>
             </section>
             <section class="model-output model-wide-output">
               <div class="section-head"><h3 class="section-title model-output-title">Popularity Distribution by Cluster</h3></div>
