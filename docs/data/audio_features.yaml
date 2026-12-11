@@ -40,7 +40,7 @@ tables:
     name: Song duration
     description: ''
     frame_based: false
-    documentation: null
+    documentation: https://essentia.upf.edu/reference/std_Duration.html
   - id: rhythm
     name: RhythmExtractor2013
     description: ''

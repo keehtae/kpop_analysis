@@ -9,8 +9,10 @@
 .methodology-navigation { margin-bottom: 32px; }
 .methodology-page .methodology-navigation a { text-decoration: none; }
 .methodology-navigation a:hover { background: var(--panel-strong); }
-.literature-review { margin-top: 48px; }
-.literature-review .note-card { position: static; }
+.clustering-definitions, .literature-review { margin-top: 48px; }
+.clustering-definitions .note-card, .literature-review .note-card { position: static; }
+.clustering-definitions .note-text:first-child { margin-top: 0; }
+.clustering-definitions .note-text:last-child { margin-bottom: 0; }
 .literature-review-text { min-height: 160px; }
 .bibliography-title { font-family: var(--display); font-size: 1.6rem; font-weight: 400; margin: 32px 0 16px; }
 .bibliography-text { min-height: 80px; }
@@ -50,7 +52,7 @@
 .frame-note p { color: #514a41; line-height: 1.8; font-size: .92rem; margin-bottom: 0; max-width: 110ch; }
 .empty-state { padding: 40px 24px; border: 1px solid var(--line); text-align: center; color: var(--muted); }
 .empty-state h3 { font-family: var(--display); font-weight: 400; font-size: 1.8rem; color: var(--ink); }
-#dictionary, #literature-review, .dictionary-group, [data-variable] { scroll-margin-top: 130px; }
+#dictionary, #clustering-definitions, #literature-review, .dictionary-group, [data-variable] { scroll-margin-top: 130px; }
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link:focus { position: fixed; z-index: 50; top: 10px; left: 10px; background: var(--panel-strong); padding: 14px; }
 [data-page="methodology"] :focus-visible { outline: 2px solid #805b38; outline-offset: 4px; }
@@ -70,7 +72,7 @@
  .dictionary-table td::before { content: attr(data-label); display: block; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-size: .64rem; }
  .dictionary-table th[scope="row"] { padding-bottom: 12px; }
  .frame-note { padding: 24px 20px; }
- #dictionary, #literature-review, .dictionary-group, [data-variable] { scroll-margin-top: 220px; }
+ #dictionary, #clustering-definitions, #literature-review, .dictionary-group, [data-variable] { scroll-margin-top: 220px; }
  .group-heading { padding: 18px; }
  .group-heading h3 { font-size: 1.35rem; }
 }
