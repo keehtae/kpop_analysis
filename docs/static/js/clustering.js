@@ -180,7 +180,7 @@
 
   function ridgeplot(state) {
     const result = run(state), points = result.points, scale = select(state, "scale").value;
-    const colored = select(state, "color").value === "clusters", feature = state.report.features[0];
+    const feature = state.report.features[0];
     const title = label(feature) + (scale === "standardized" ? " (z-score)" : "");
     const values = points[scale].map((row) => row[0]);
     const minimum = Math.min(...values), maximum = Math.max(...values), span = maximum - minimum || 1;
@@ -200,7 +200,7 @@
     }
     const peak = Math.max(...groups.flatMap((group) => group.density)), traces = [];
     groups.forEach(({cluster, indices, density}, row) => {
-      const color = colored ? colors[(cluster - 1) % colors.length] : muted;
+      const color = colors[(cluster - 1) % colors.length];
       const name = `Cluster ${cluster} (n=${indices.length})`, base = row + 1;
       traces.push({type: "scatter", mode: "lines", name, showlegend: false,
         x: [x[0], ...x, x[x.length - 1]], y: [base, ...density.map((value) => base + .8 * value / peak), base],
@@ -212,7 +212,7 @@
         customdata: indices.map((i) => [points.songs[i].song, points.songs[i].artist]),
         marker: {symbol: "line-ns", size: 6, opacity: .35, color},
         hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${title}: %{x:.5g}<br>Cluster ${cluster}<extra></extra>`});
-      if (colored) traces.push({type: "scatter", mode: "markers", showlegend: false,
+      traces.push({type: "scatter", mode: "markers", showlegend: false,
         x: [result[`centroids_${scale}`].find((centroid) => centroid.cluster === cluster)[feature]], y: [base],
         marker: {size: 11, symbol: "diamond", color, line: {color: ink, width: 2}},
         hovertemplate: `Centroid ${cluster}<br>${title}: %{x:.5g}<extra></extra>`});
@@ -229,20 +229,20 @@
   function scatterplot(state) {
     if (state.report.features.length === 1) { ridgeplot(state); return; }
     const result = run(state), points = result.points, scale = select(state, "scale").value;
-    const values = points[scale], colored = select(state, "color").value === "clusters";
+    const values = points[scale];
     const feature = state.report.features[0], title = label(feature) + (scale === "standardized" ? " (z-score)" : "");
     const secondFeature = state.report.features[1];
     const secondTitle = label(secondFeature) + (scale === "standardized" ? " (z-score)" : "");
     const traces = [];
     for (const cluster of result.cluster_summary.map((row) => row.cluster)) {
       const indices = points.cluster.flatMap((value, index) => value === cluster ? [index] : []);
-      const color = colored ? colors[(cluster - 1) % colors.length] : muted;
+      const color = colors[(cluster - 1) % colors.length];
       traces.push({type: "scatter", mode: "markers", name: `Cluster ${cluster} (n=${indices.length})`,
         x: indices.map((i) => values[i][0]), y: indices.map((i) => values[i][1]),
         customdata: indices.map((i) => [points.songs[i].song, points.songs[i].artist]),
         marker: {size: 6, opacity: .55, color}, showlegend: false,
         hovertemplate: `%{customdata[0]}<br>%{customdata[1]}<br>${title}: %{x:.5g}<br>${secondTitle}: %{y:.5g}<br>Cluster ${cluster}<extra></extra>`});
-      if (colored) traces.push({type: "scatter", mode: "markers", showlegend: false,
+      traces.push({type: "scatter", mode: "markers", showlegend: false,
         x: [result[`centroids_${scale}`].find((row) => row.cluster === cluster)[feature]],
         y: [result[`centroids_${scale}`].find((row) => row.cluster === cluster)[secondFeature]],
         marker: {size: 13, symbol: "diamond", color, line: {color: ink, width: 2}},
@@ -393,7 +393,7 @@
       $(root, "[data-model-features]").textContent = state.report.features.map(label).join(" · ");
       $(root, ".model-results").hidden = false;
       await render(state); $(root, "[data-model-status]").hidden = true;
-      for (const key of ["scale", "color"]) select(state, key).addEventListener("change", () => {state.pending = []; scatterplot(state);});
+      select(state, "scale").addEventListener("change", () => {state.pending = []; scatterplot(state);});
       select(state, "centroid-scale").addEventListener("change", () => {state.tables = tableData(state); renderTable($(root, '[data-model-table="centroids"]'), state.tables.centroids);});
       select(state, "search").addEventListener("input", () => {state.page = 0; assignmentsTable(state);});
       $(root, '[data-page="previous"]').addEventListener("click", () => {state.page--; assignmentsTable(state);});
